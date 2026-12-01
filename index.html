@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400;100..125,900&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Noto+Serif+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400;100..125,900&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Noto+Serif+TC:wght@500;700;900&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 /* Layout: sticky bar → split hero (thesis + level ladder) → stacked study sections, each a working tool */
 :root{
@@ -646,7 +646,7 @@ footer .bar{flex-wrap:wrap}
 .vmain{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);align-items:center;gap:10px;padding:14px 12px}
 .stage{min-width:0;min-height:0;height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 /* ===== slide HTML (đồng bộ web, chữ thật) ===== */
-.slh{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:#fff;overflow:hidden;color:#111;--fa:"Be Vietnam Pro",Arial,"Noto Sans TC",sans-serif;--fs:Georgia,"Times New Roman","Noto Serif TC",serif;--fk:"LXGW WenKai TC","BiauKai","DFKai-SB","Kaiti TC","Noto Serif TC",serif}
+.slh{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:#fff;overflow:hidden;color:#111;--fa:"Be Vietnam Pro",Arial,"Noto Sans TC",sans-serif;--fs:"Noto Serif",Georgia,"Times New Roman","Noto Serif TC",serif;--fk:"LXGW WenKai TC","BiauKai","DFKai-SB","Kaiti TC","Noto Serif TC",serif}
 .slh .slx-sp{position:absolute;box-sizing:border-box}
 .slh .slx-tx{position:absolute;inset:0;display:flex;flex-direction:column;box-sizing:border-box;overflow:visible}
 .slh .slx-tx p{margin:0;white-space:pre-wrap;overflow-wrap:break-word}
@@ -659,7 +659,7 @@ footer .bar{flex-wrap:wrap}
 
 /* bài giảng dạng web */
 .slh-stage.rf-mode{width:100%!important;max-width:1040px;align-self:center;flex:1 1 auto;min-height:0;max-height:calc(100% - 28px);overflow:auto;cursor:auto;padding:clamp(16px,3vw,36px);color:#111;-webkit-overflow-scrolling:touch}
-.rf{display:grid;gap:14px;--fa:"Be Vietnam Pro",Arial,"Noto Sans TC",sans-serif;--fs:Georgia,"Times New Roman","Noto Serif TC",serif;--fk:"LXGW WenKai TC","BiauKai","DFKai-SB","Kaiti TC","Noto Serif TC",serif}
+.rf{display:grid;gap:14px;--fa:"Be Vietnam Pro",Arial,"Noto Sans TC",sans-serif;--fs:"Noto Serif",Georgia,"Times New Roman","Noto Serif TC",serif;--fk:"LXGW WenKai TC","BiauKai","DFKai-SB","Kaiti TC","Noto Serif TC",serif}
 .rf p{margin:0 0 .25em;line-height:1.55;overflow-wrap:anywhere}
 .rf p:last-child{margin-bottom:0}
 .rf-stack{display:grid;gap:12px;min-width:0}
@@ -1683,6 +1683,21 @@ body.embed .toc-fab,body.embed .toc-panel,body.embed .readbar{display:none!impor
 
 .hz-dr{display:none;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600}
 @media (max-width:560px){header .hd-act>.hz-btn{display:none}.hz-dr{display:flex}}
+
+/* khung cần đăng nhập */
+.pg-gate{padding:clamp(40px,8vw,96px) 0}
+.gate-card{max-width:640px;margin:0 auto;text-align:center;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,48px) clamp(20px,5vw,48px)}
+.gate-ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--jade-soft);color:var(--jade);display:grid;place-items:center}
+.gate-ic svg{width:30px;height:30px}
+.gate-card h2{margin:6px 0 10px}
+.gate-card .lead{margin:0 auto 22px;max-width:52ch}
+.gate-target{margin:0 0 12px;color:var(--ink)}
+.gate-act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.gate-btn{min-height:48px;padding:12px 24px;border-radius:10px;border:1.5px solid var(--jade);background:var(--surface);color:var(--jade);font:700 1rem/1 var(--f-body);cursor:pointer}
+.gate-btn.pri{background:var(--jade);color:#fff}
+.gate-btn:hover{filter:brightness(1.08)}
+.gate-alt{margin:20px 0 0;font-size:.92rem;color:var(--muted)}
+body[data-page="gate"] #pgPager{display:none}
 </style>
 
 <div class="mb-top"><div class="wrap">
@@ -1852,6 +1867,22 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
 
 <main id="top">
   <nav class="pg-crumb pg-keep" id="pgCrumb" aria-label="Đường dẫn" hidden></nav>
+  <section id="pgGate" class="pg-gate pg-keep" hidden aria-labelledby="gateTitle">
+    <div class="wrap">
+      <div class="gate-card">
+        <div class="gate-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <div class="eyebrow">Dành cho học viên</div>
+        <h2 id="gateTitle">Đăng nhập để vào học</h2>
+        <p class="gate-target" id="gateTarget" hidden></p>
+        <p class="lead">Tạo tài khoản <b>miễn phí</b> để mở toàn bộ bài giảng, từ vựng, ngữ pháp và đề luyện TOCFL. Tài khoản còn lưu tiến độ học, chuỗi ngày học và điểm trên bảng xếp hạng của bạn.</p>
+        <div class="gate-act">
+          <button type="button" class="gate-btn pri" id="gateUp">Đăng ký miễn phí</button>
+          <button type="button" class="gate-btn" id="gateIn">Tôi đã có tài khoản</button>
+        </div>
+        <p class="gate-alt">Khi chưa đăng nhập, bạn vẫn xem được <a href="#capdo">Trang chủ</a>, các mục <a href="#baihoc">Từ vựng</a> và mục Thêm (<a href="#xephang">bảng xếp hạng</a>, <a href="#gopy">góp ý</a>, <a href="#moicafe">mời cà phê &amp; liên hệ</a>).</p>
+      </div>
+    </div>
+  </section>
   <div class="xcover" id="capdo">
     <div class="wrap xcover-in">
       <h1 class="cv-zh" lang="zh-Hant-TW">如何通過華語文能力測驗？</h1>
@@ -3369,7 +3400,7 @@ const LESSONS = [
 ];
 
 /* ===== slide HTML renderer (bài giảng hiển thị bằng chữ thật) ===== */
-const SLV="2";
+const SLV="3";
 const slFam=(l,e)=>{ const m={a:"var(--fa)",s:"var(--fs)",k:"var(--fk)"}; const L=l||e||"a", E=e||l||"a"; if(L===E) return m[L]; const first={a:"'Be Vietnam Pro',Arial",s:"Georgia,'Times New Roman'",k:"'LXGW WenKai TC'"}[L]; return first+","+m[E]; };
 const cq=v=>`${(+v).toFixed(3)}cqw`;
 const ptq=pt=>cq(pt/960*100);
@@ -4428,7 +4459,7 @@ if(fb){
 function fillFb(){ if(me && g("fbEmail") && !g("fbEmail").value) g("fbEmail").value = me.email||""; if(me && g("fbName") && !g("fbName").value) g("fbName").value = me.u; }
 
 /* ---------- render + public API ---------- */
-function renderAll(){ renderBtn(); renderMe(); renderBoard(); fillFb(); }
+function renderAll(){ renderBtn(); renderMe(); renderBoard(); fillFb(); try{ document.dispatchEvent(new CustomEvent("xingg-auth")); }catch(e){} }
 backfill();
 window.XACC = { done, score, sync, open: openDlg, pts: myPts, api: LIVE ? call : null, get user(){ return me; } };
 visit();
@@ -4999,9 +5030,26 @@ function pageOfHash(h){
   if(typeof LESSONS!=="undefined"&&LESSONS.some(l=>l.id===h)) return "baigiang";
   return pageOfEl(document.getElementById(h));
 }
+/* trang xem được khi chưa đăng nhập: Trang chủ, nhóm 02 Từ vựng, nhóm 05 Thêm */
+const OPEN_GROUPS=["g2","g5"];
+function authed(){ try{ return !!(window.XACC&&XACC.user); }catch(e){ return false; } }
+function isOpen(p){ return p==="home" || (BYID[p] && OPEN_GROUPS.includes(BYID[p].g.g)); }
+function locked(p){ return !!p && !isOpen(p) && !authed(); }
+function showGate(p){
+  const g=$("pgGate"); if(!g) return;
+  cur="gate";
+  [...main.children].forEach(el=>{ if(el.classList.contains("pg-keep")) return; if(pageOfEl(el)) el.classList.add("pg-off"); });
+  const o=BYID[p], t=$("gateTarget");
+  if(o){ t.hidden=false; t.innerHTML=`Bạn đang mở: <b>${o.no}&ensp;${E(o.t)}</b>`; } else t.hidden=true;
+  g.hidden=false;
+  document.body.dataset.page="gate";
+  renderChrome();
+  window.scrollTo(0,0);
+}
 function show(p){
   if(!p) return;
   if(p===cur) return;
+  if($("pgGate")) $("pgGate").hidden=true;
   cur=p;
   [...main.children].forEach(el=>{ if(el.classList.contains("pg-keep")) return; const k=pageOfEl(el); if(k) el.classList.toggle("pg-off",k!==p); });
   document.body.dataset.page=p;
@@ -5009,7 +5057,8 @@ function show(p){
 }
 function routeFromHash(scroll){
   const h=decodeURIComponent(location.hash.slice(1));
-  const p=pageOfHash(h)||cur||"home";
+  const p=pageOfHash(h)||(cur==="gate"?"home":cur)||"home";
+  if(locked(p)){ showGate(p); return; }
   const changed=p!==cur;
   show(p);
   /* đường dẫn tới cấp ngữ pháp trong menu */
@@ -5023,10 +5072,14 @@ function routeFromHash(scroll){
   }
 }
 addEventListener("hashchange",()=>{ if(silent){ silent=false; return; } routeFromHash(); closeDD(); renderChrome(); });
+/* đăng nhập xong thì mở trang đang muốn vào; đăng xuất thì khoá lại */
+document.addEventListener("xingg-auth",()=>{ if(cur==="gate"&&authed()) routeFromHash(); else if(!authed()&&cur&&locked(cur)) routeFromHash(); });
+$("pgGate")&&($("gateUp").onclick=()=>window.XACC&&XACC.open("up"), $("gateIn").onclick=()=>window.XACC&&XACC.open("in"));
 /* mã cũ gọi scrollIntoView tới một phần đang ẩn: mở trang đó trước */
 const origSIV=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(a){
   const p=pageOfEl(this);
+  if(p&&p!==cur&&locked(p)){ if(location.hash.slice(1)!==p) location.hash=p; else routeFromHash(); return; }
   if(p&&p!==cur){ show(p); if(location.hash.slice(1)!==p&&p!=="home"){ silent=true; location.hash=p; } }
   return origSIV.call(this,a);
 };
