@@ -1169,7 +1169,7 @@ function paperHTML(id,n,pages,pageH){
     const cnt=Math.min(4,pages-(c-1)*4), h=cnt*pageH;
     let marks="";
     for(let k=0;k<cnt;k++){ const top=(k*100/cnt).toFixed(4); marks+=(k?`<span class="pline" style="top:${top}%"></span>`:"")+`<span class="pmark" style="top:calc(${top}% + 6px)">Trang ${p++}/${pages}</span>`; }
-    html+=`<div class="chunk"><img src="exams/${id}-${c}.jpg" width="860" height="${h}" alt="Trang ${p-cnt}–${p-1}" loading="${c===1?'eager':'lazy'}">${marks}</div>`;
+    html+=`<div class="chunk"><img src="${id}-${c}.jpg" width="860" height="${h}" alt="Trang ${p-cnt}–${p-1}" loading="${c===1?'eager':'lazy'}">${marks}</div>`;
   }
   return html+'</div></div>';
 }
@@ -1530,16 +1530,16 @@ renderLevels();
   else { const f=listPoints()[0]; st.n=f?f.n:null; renderList(); renderDetail(); } }
 })();
 </script>
-<script src="cat/t01.js"></script>
-<script src="cat/t02.js"></script>
-<script src="cat/t03.js"></script>
-<script src="cat/t04.js"></script>
-<script src="cat/t05.js"></script>
-<script src="cat/t06.js"></script>
-<script src="cat/t07.js"></script>
-<script src="cat/t08.js"></script>
-<script src="cat/t09.js"></script>
-<script src="cat/t10.js"></script>
+<script src="t01.js"></script>
+<script src="t02.js"></script>
+<script src="t03.js"></script>
+<script src="t04.js"></script>
+<script src="t05.js"></script>
+<script src="t06.js"></script>
+<script src="t07.js"></script>
+<script src="t08.js"></script>
+<script src="t09.js"></script>
+<script src="t10.js"></script>
 <script src="cat-engine.js"></script>
 
 <script>document.body.classList.add("only");document.getElementById("nguphap").classList.add("keep");</script>

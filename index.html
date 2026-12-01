@@ -1,3 +1,7 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>XING.G TOCFL Khum?</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3209,7 +3213,7 @@ function slFit(root){
     for(let i=0;i<10&&el.scrollHeight>el.clientHeight+1;i++){ k*=0.92; el.style.setProperty("--k",k.toFixed(3)); } });
 }
 const SLL={};
-function slLoad(id){ return SLL[id]||(SLL[id]=new Promise((ok,no)=>{ if(window.SLH&&SLH[id]) return ok(); const sc=document.createElement("script"); sc.src=`slh/${id}.js?v=${SLV}`; sc.onload=()=>ok(); sc.onerror=()=>{ delete SLL[id]; no(); }; document.head.appendChild(sc); })); }
+function slLoad(id){ return SLL[id]||(SLL[id]=new Promise((ok,no)=>{ if(window.SLH&&SLH[id]) return ok(); const sc=document.createElement("script"); sc.src=`${id}.js?v=${SLV}`; sc.onload=()=>ok(); sc.onerror=()=>{ delete SLL[id]; no(); }; document.head.appendChild(sc); })); }
 function slSize(){ const st=$("vStage"), b=$("vImg"); if(!st||!b) return; if(RFMODE==="web"){ b.style.width=""; return; } const W=st.clientWidth, H=st.clientHeight-28; const w=Math.max(200,Math.min(W,H*16/9)); b.style.width=w+"px"; }
 addEventListener("resize",()=>{ if(!$("viewer").hidden){ slSize(); slFit($("vImg")); } });
 
@@ -3497,8 +3501,8 @@ function xpHTML(e){
         else if(t==="]") h+=`<div class="xp-box" lang="zh-Hant-TW">${xpPara(v)}</div>`;
         else if(t==="^") h+=`<h4 class="xp-h" lang="zh-Hant-TW">${zh(v)}</h4>`;
         else if(t==="!"){ const m=(window.EXIMG||{})[v];
-          if(m){ const [sid,y,w,hh,W,H]=m; h+=`<div class="xp-img xp-spr" role="img" aria-label="Tư liệu đọc ${zh(g.t)}" style="width:100%;max-width:min(${w}px,660px);aspect-ratio:${w}/${hh};background-image:url(exams/img/sheet-${sid}.webp?v=2);background-size:${(W/w*100).toFixed(3)}% auto;background-position:0 ${H===hh?0:(y/(H-hh)*100).toFixed(4)}%"></div>`; }
-          else h+=`<img class="xp-img" src="exams/img/${esc(v)}.webp" alt="Tư liệu đọc ${zh(g.t)}" loading="lazy">`; }
+          if(m){ const [sid,y,w,hh,W,H]=m; h+=`<div class="xp-img xp-spr" role="img" aria-label="Tư liệu đọc ${zh(g.t)}" style="width:100%;max-width:min(${w}px,660px);aspect-ratio:${w}/${hh};background-image:url(sheet-${sid}.webp?v=2);background-size:${(W/w*100).toFixed(3)}% auto;background-position:0 ${H===hh?0:(y/(H-hh)*100).toFixed(4)}%"></div>`; }
+          else h+=`<img class="xp-img" src="${esc(v)}.webp" alt="Tư liệu đọc ${zh(g.t)}" loading="lazy">`; }
       });
       if(picQ){ h+=`<div class="xp-q" id="xpq-${g.q[0].n}" style="border-top:0;padding-top:0">${xpOpts(g.q[0])}</div>`; }
       else {
@@ -3522,7 +3526,7 @@ function paperHTML(id,n,pages,pageH){
     const cnt=Math.min(4,pages-(c-1)*4), h=cnt*pageH;
     let marks="";
     for(let k=0;k<cnt;k++){ const top=(k*100/cnt).toFixed(4); marks+=(k?`<span class="pline" style="top:${top}%"></span>`:"")+`<span class="pmark" style="top:calc(${top}% + 6px)">Trang ${p++}/${pages}</span>`; }
-    html+=`<div class="chunk"><img src="exams/${id}-${c}.jpg" width="860" height="${h}" alt="Trang ${p-cnt}–${p-1}" loading="${c===1?'eager':'lazy'}">${marks}</div>`;
+    html+=`<div class="chunk"><img src="${id}-${c}.jpg" width="860" height="${h}" alt="Trang ${p-cnt}–${p-1}" loading="${c===1?'eager':'lazy'}">${marks}</div>`;
   }
   return html+'</div></div>';
 }
@@ -3889,16 +3893,16 @@ renderLevels();
   else { const f=listPoints()[0]; st.n=f?f.n:null; renderList(); renderDetail(); } }
 })();
 </script>
-<script src="cat/t01.js"></script>
-<script src="cat/t02.js"></script>
-<script src="cat/t03.js"></script>
-<script src="cat/t04.js"></script>
-<script src="cat/t05.js"></script>
-<script src="cat/t06.js"></script>
-<script src="cat/t07.js"></script>
-<script src="cat/t08.js"></script>
-<script src="cat/t09.js"></script>
-<script src="cat/t10.js"></script>
+<script src="t01.js"></script>
+<script src="t02.js"></script>
+<script src="t03.js"></script>
+<script src="t04.js"></script>
+<script src="t05.js"></script>
+<script src="t06.js"></script>
+<script src="t07.js"></script>
+<script src="t08.js"></script>
+<script src="t09.js"></script>
+<script src="t10.js"></script>
 <script src="cat-engine.js?v=tts"></script>
 <!-- ACCT-JS -->
 <div id="acctFloat" class="acct-wrap"></div>
@@ -4286,7 +4290,7 @@ async function openDoc(id){
   toc.innerHTML=""; body.innerHTML=`<p class="loading">Đang mở tài liệu…</p>`; q("dvScroll").scrollTop=0;
   q("dvClose").focus();
   try{
-    if(!docCache[id]){ const r=await fetch("docs/"+id+".html"); if(!r.ok) throw 0; docCache[id]=await r.text(); }
+    if(!docCache[id]){ const r=await fetch(id+".html"); if(!r.ok) throw 0; docCache[id]=await r.text(); }
     if(box.hidden) return;
     body.innerHTML=docCache[id];
   }catch(e){ body.innerHTML=`<p class="loading">Chưa tải được tài liệu. Kiểm tra kết nối mạng rồi thử lại.</p>`; return; }
