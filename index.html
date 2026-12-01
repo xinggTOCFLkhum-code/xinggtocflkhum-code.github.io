@@ -1225,6 +1225,13 @@ body.embed #acctFloat{display:block}
 .cv-btn svg{width:22px;height:22px;flex:none}
 .cv-alt{margin:22px 0 0;font-size:.92rem;color:rgb(255 255 255/.82)}
 .cv-alt a{color:#fff;font-weight:600;text-underline-offset:3px}
+.cv-visit{margin:26px 0 0;display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.25);color:#fff;font-size:.95rem;line-height:1.4;font-variant-numeric:tabular-nums;backdrop-filter:blur(4px)}
+.cv-visit svg{width:18px;height:18px;flex:none;color:#F6CFC9}
+.cv-visit span{display:inline-flex;flex-wrap:wrap;justify-content:center;column-gap:6px}
+.cv-visit b{font-weight:800}
+.cv-visit i{font-style:normal;opacity:.5}
+.cv-visit em{font-style:normal;white-space:nowrap}
+@media (max-width:640px){.cv-visit{border-radius:16px;font-size:.88rem;padding:10px 14px}}
 .cv-stats{background:var(--surface);border-bottom:1px solid var(--line)}
 .cv-stats .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .cv-stats a{display:grid;gap:2px;justify-items:center;text-align:center;padding:22px 8px;text-decoration:none;color:var(--muted);font-size:.86rem;border-left:1px solid var(--line)}
@@ -1804,6 +1811,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <p class="cv-sub">XING.G sắp xếp bài giảng, từ vựng, ngữ pháp và đề luyện theo đúng cấp độ của bạn. Giải thích bằng tiếng Việt, chữ phồn thể kèm pinyin, học theo lộ trình rõ ràng từng bước.</p>
       <a class="cv-btn" href="#lotrinh">Bắt đầu lộ trình theo cấp độ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M13 8l4 4-4 4"/></svg></a>
       <p class="cv-alt">Chưa biết trình độ? <a href="#thicat">Làm bài kiểm tra trên máy</a> hoặc <a href="#baigiang">xem thư viện bài giảng</a></p>
+      <p class="cv-visit" id="vcHero" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></p>
     </div>
   </div>
   <section id="khampha" class="pg-home">
@@ -4362,7 +4370,7 @@ if("IntersectionObserver" in window){
 /* ---------- lượt truy cập ---------- */
 const fmt=n=>Number(n||0).toLocaleString("vi-VN");
 document.addEventListener("xingg-stats",e=>{ const s=e.detail||{};
-  [["vcTop",`<b>${fmt(s.total)}</b> lượt truy cập <b>${fmt(s.today)}</b> hôm nay`],["vcFoot",`${fmt(s.total)} lượt truy cập ${fmt(s.visitors)} người đã ghé`],["vcHero",`<strong>${fmt(s.total)}</strong>lượt truy cập`]]
+  [["vcTop",`<b>${fmt(s.total)}</b> lượt truy cập <b>${fmt(s.today)}</b> hôm nay`],["vcFoot",`${fmt(s.total)} lượt truy cập ${fmt(s.visitors)} người đã ghé`],["vcHero",`<em><b>${fmt(s.total)}</b> lượt truy cập</em><i>·</i><em><b>${fmt(s.today)}</b> hôm nay</em><i>·</i><em><b>${fmt(s.visitors)}</b> người đã ghé</em>`]]
     .forEach(([id,h])=>{ const el=q(id); if(el){ (el.querySelector("span")||el).innerHTML=h; el.hidden=false; } }); });
 if(window.XSTATS) document.dispatchEvent(new CustomEvent("xingg-stats",{detail:window.XSTATS}));
 
