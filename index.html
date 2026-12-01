@@ -1636,6 +1636,53 @@ html{scroll-padding-top:84px}
 @media (max-width:640px){.toc-fab em{display:none}.toc-fab{padding:9px 13px}}
 @media print{.toc-fab,.toc-panel,.readbar{display:none}}
 body.embed .toc-fab,body.embed .toc-panel,body.embed .readbar{display:none!important}
+
+/* phồn thể / giản thể */
+#phongian .hz-card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:20px 22px}
+#phongian .hz-card h3{margin:0 0 8px;font-size:1.15rem}
+#phongian .hz-card h4{margin:0 0 6px;font:700 1rem/1.3 var(--f-body)}
+#phongian .hz-card p{margin:0 0 8px;color:var(--muted)}
+#phongian .hz-card ul{margin:8px 0 0;padding-left:20px}#phongian .hz-card li{margin:4px 0}
+#phongian [lang^="zh"]{font-family:var(--f-han)}
+#phongian [lang="zh-Hans"]{font-family:"Noto Serif SC","Noto Serif TC","Songti SC",serif}
+.hz-try{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin:24px 0;border-color:var(--jade)!important;background:var(--jade-soft)!important}
+.hz-try-tx{flex:1 1 420px}.hz-try-act{display:flex;gap:10px;flex-wrap:wrap}
+.hz-state{font-weight:700;color:var(--jade)!important;margin:6px 0 0!important}
+.hz-big{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px 8px 10px;border-radius:999px;border:1.5px solid var(--jade);background:var(--surface);color:var(--jade);font:700 .95rem/1 var(--f-body);cursor:pointer}
+.hz-big span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--jade);color:#fff;font-size:1.05rem}
+.hz-big:hover{background:var(--jade);color:#fff}.hz-big:hover span{background:#fff;color:var(--jade)}
+.hz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hz-big-han{font:900 2.4rem/1.1 var(--f-han);color:var(--jade);margin-bottom:6px}
+#phongian .hz-big-han[lang="zh-Hans"]{font-family:"Noto Serif SC","Noto Serif TC",serif}
+.hz-h{display:flex;align-items:center;gap:12px;margin:44px 0 10px;font-size:1.35rem}
+.hz-h span{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--jade);color:#fff;font-size:1rem}
+.hz-sub{margin:0 0 14px;color:var(--muted);max-width:70ch}
+.hz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hz-grid2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.hz-ex{font-size:1.05rem;padding:6px 0;border-top:1px dashed var(--line)}
+.hz-ex [lang="zh-Hant"]{color:var(--ink);font-weight:700}.hz-ex [lang="zh-Hans"]{color:var(--jade);font-weight:700}
+.hz-note{background:var(--jade-soft)!important}
+.hz-tb{width:100%;border-collapse:collapse;background:var(--surface);border:1.5px solid var(--line);font-size:.95rem}
+.hz-tb th{text-align:left;padding:10px 14px;background:var(--jade-soft);color:var(--ink);font-weight:700;white-space:nowrap}
+.hz-tb td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:middle}
+#phongian .hz-s{font:900 1.8rem/1 "Noto Serif SC","Noto Serif TC",serif;color:var(--jade);text-align:center;width:90px;background:var(--bg)}
+.hz-t{font:700 1.3rem/1.2 var(--f-han);white-space:nowrap}
+.hz-voc b{display:block;font:700 1.15rem/1.3 var(--f-han)}#phongian .hz-voc b[lang="zh-Hans"]{color:var(--jade)}
+.hz-voc small,.hz-py2{color:var(--muted);font-size:.85rem}.hz-py{color:var(--ink);font-weight:700;font-size:.9rem}
+.hz-search{display:block;max-width:420px;margin:0 0 12px}
+.hz-search input{width:100%;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.hz-empty{color:var(--muted)}
+.hz-more{margin:12px 0 0;font-weight:600}
+#phongian .scroll{overflow-x:auto;max-width:100%}
+#phongian .hz-tb{min-width:0}
+#phongian .hz-tb td{white-space:normal;overflow-wrap:anywhere}
+#phongian .hz-tb td.hz-t{white-space:nowrap}
+.hz-tip{margin-top:44px;border-color:var(--jade)!important}
+@media (max-width:860px){.hz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.hz-two,.hz-grid,.hz-grid2{grid-template-columns:minmax(0,1fr)}.hz-h{font-size:1.15rem}.hz-tb{font-size:.88rem}.hz-tb th,.hz-tb td{padding:8px 10px}#phongian .hz-s{width:56px}}
+
+.hz-dr{display:none;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600}
+@media (max-width:560px){header .hd-act>.hz-btn{display:none}.hz-dr{display:flex}}
 </style>
 
 <div class="mb-top"><div class="wrap">
@@ -1761,7 +1808,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
     <nav class="mbnav" aria-label="Mục chính">
       <a href="#capdo" data-grp="home">Trang chủ</a>
       <div class="dd" data-grp="g1"><button type="button" aria-expanded="false" aria-haspopup="true">Bài giảng<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#baigiang" role="menuitem"><span class="ic" aria-hidden="true">課</span><b>Tất cả bài giảng</b><small>7 bài, 379 slide</small></a><a href="#baigiang-a" role="menuitem"><span class="ic" aria-hidden="true">A</span><b>Band A Sơ cấp</b><small>Lv1 入門級, Lv2 基礎級</small></a><a href="#baigiang-b" role="menuitem"><span class="ic" aria-hidden="true">B</span><b>Band B Trung cấp</b><small>Lv3 進階級, Lv4 高階級</small></a><a href="#baigiang-c" role="menuitem"><span class="ic" aria-hidden="true">C</span><b>Band C Cao cấp</b><small>Lv5 流利級, Lv6 精通級</small></a><a href="#lotrinh" role="menuitem"><span class="ic" aria-hidden="true">路</span><b>Lộ trình học theo cấp</b><small>7 bước cho từng cấp A1 đến C2</small></a><a href="#tailieu" role="menuitem"><span class="ic" aria-hidden="true">書</span><b>Tài liệu giáo trình</b><small>Đọc trực tiếp trên web</small></a></div></div>
-      <div class="dd" data-grp="g2"><button type="button" aria-expanded="false" aria-haspopup="true">Từ vựng<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#baihoc" role="menuitem"><span class="ic" aria-hidden="true">學</span><b>Bài học từ vựng theo cấp</b><small>234 bài, mỗi cấp 20 đến 50 bài</small></a><a href="#khotuvung" role="menuitem"><span class="ic" aria-hidden="true">詞</span><b>Kho từ vựng 8000</b><small>7.517 từ theo cấp, luyện và phân biệt</small></a><a href="#tuvung" role="menuitem"><span class="ic" aria-hidden="true">卡</span><b>Thẻ ghi nhớ</b><small>Ôn từ theo chủ đề</small></a><a href="#doisong" role="menuitem"><span class="ic" aria-hidden="true">話</span><b>Tiếng Trung đời sống</b><small>3.443 câu người Đài hay nói</small></a></div></div>
+      <div class="dd" data-grp="g2"><button type="button" aria-expanded="false" aria-haspopup="true">Từ vựng<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#baihoc" role="menuitem"><span class="ic" aria-hidden="true">學</span><b>Bài học từ vựng theo cấp</b><small>234 bài, mỗi cấp 20 đến 50 bài</small></a><a href="#khotuvung" role="menuitem"><span class="ic" aria-hidden="true">詞</span><b>Kho từ vựng 8000</b><small>7.517 từ theo cấp, luyện và phân biệt</small></a><a href="#tuvung" role="menuitem"><span class="ic" aria-hidden="true">卡</span><b>Thẻ ghi nhớ</b><small>Ôn từ theo chủ đề</small></a><a href="#doisong" role="menuitem"><span class="ic" aria-hidden="true">話</span><b>Tiếng Trung đời sống</b><small>3.443 câu người Đài hay nói</small></a><a href="#phongian" role="menuitem"><span class="ic" aria-hidden="true">繁</span><b>Phồn thể và giản thể</b><small>Khác nhau về chữ, từ, cách đọc</small></a></div></div>
       <div class="dd" data-grp="g3"><button type="button" aria-expanded="false" aria-haspopup="true">Ngữ pháp<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#nguphap" role="menuitem"><span class="ic" aria-hidden="true">法</span><b>Tất cả điểm ngữ pháp</b><small>496 điểm kèm bài tập</small></a><a href="#nguphap-c1" role="menuitem"><span class="ic" aria-hidden="true">一</span><b>Cấp 1</b><small>15 điểm ngữ pháp, Band A</small></a><a href="#nguphap-c2" role="menuitem"><span class="ic" aria-hidden="true">二</span><b>Cấp 2</b><small>92 điểm ngữ pháp, Band A</small></a><a href="#nguphap-c3" role="menuitem"><span class="ic" aria-hidden="true">三</span><b>Cấp 3</b><small>134 điểm ngữ pháp, Band A</small></a><a href="#nguphap-c4" role="menuitem"><span class="ic" aria-hidden="true">四</span><b>Cấp 4</b><small>149 điểm ngữ pháp, Band B</small></a><a href="#nguphap-c5" role="menuitem"><span class="ic" aria-hidden="true">五</span><b>Cấp 5</b><small>106 điểm ngữ pháp, Band B</small></a><a href="#nguphap-doan" role="menuitem"><span class="ic" aria-hidden="true">文</span><b>Điền đoạn văn</b><small>Bài tổng hợp cuối mỗi cấp</small></a></div></div>
       <div class="dd" data-grp="g4"><button type="button" aria-expanded="false" aria-haspopup="true">Luyện thi<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#dethi" role="menuitem"><span class="ic" aria-hidden="true">構</span><b>Cấu trúc đề TBC và CAT</b><small>Thi phân Band, không phân Band, cách tính điểm</small></a><a href="#thicat" role="menuitem"><span class="ic" aria-hidden="true">機</span><b>Luyện tập trên máy (CAT)</b><small>10 đề, máy tự chọn độ khó</small></a><a href="#khode" role="menuitem"><span class="ic" aria-hidden="true">卷</span><b>Kho đề đọc hiểu</b><small>Đề thi thử có chiến lược</small></a><a href="#b1de" role="menuitem"><span class="ic" aria-hidden="true">B</span><b>Luyện đề theo chủ đề</b><small>B1, B2, C1, mỗi cấp 30 bài</small></a><a href="#thithu" role="menuitem"><span class="ic" aria-hidden="true">試</span><b>Thi thử nhanh</b><small>Chọn từ điền chỗ trống</small></a></div></div>
       <div class="dd" data-grp="g5"><button type="button" aria-expanded="false" aria-haspopup="true">Thêm<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#xephang" role="menuitem"><span class="ic" aria-hidden="true">榜</span><b>Bảng xếp hạng</b><small>Giờ học, bài tập, điểm thi</small></a><a href="#gopy" role="menuitem"><span class="ic" aria-hidden="true">言</span><b>Góp ý</b><small>Gửi ý kiến cho XING.G</small></a></div></div>
@@ -1769,6 +1816,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <div class="dd" data-grp="g6"><button type="button" aria-expanded="false" aria-haspopup="true">Vui học<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#truyen" role="menuitem"><span class="ic" aria-hidden="true">書</span><b>Truyện cổ tích</b><small>12 truyện phồn thể A2–B1</small></a><a href="#trasua" role="menuitem"><span class="ic" aria-hidden="true">茶</span><b>Tiệm trà sữa</b><small>Trò chơi pha chế, gọi món</small></a></div></div>
     </nav>
     <div class="hd-act">
+      <button class="hz-btn" type="button" data-hz-keep aria-pressed="false" aria-label="Đang xem chữ phồn thể. Bấm để xem chữ giản thể"><span class="t" lang="zh-Hant">繁</span><span class="s" lang="zh-Hans">简</span></button>
       <button class="stk-btn" type="button" id="stkBtn" aria-haspopup="dialog" aria-expanded="false" title="Chuỗi ngày học"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="currentColor"/><path d="M12 21a2.6 2.6 0 0 1-2.6-2.6c0-1.6 1.4-2.4 2.6-4 1.2 1.6 2.6 2.4 2.6 4A2.6 2.6 0 0 1 12 21z" fill="var(--surface)" opacity=".85"/></svg><span id="stkN">0</span></button>
 <!-- ACCT-BTN -->      <div class="acct-wrap" id="acctBox"></div>
 <!-- /ACCT-BTN -->
@@ -1785,11 +1833,12 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
 </header>
 <div class="drawer" id="mbDrawer" hidden><div class="pn" role="dialog" aria-modal="true" aria-label="Menu">
   <button class="icbtn x" type="button" id="mbDrawerX" aria-label="Đóng menu">✕</button>
+  <div class="hz-dr"><span>Kiểu chữ</span><button class="hz-btn" type="button" data-hz-keep aria-pressed="false" aria-label="Đang xem chữ phồn thể. Bấm để xem chữ giản thể"><span class="t" lang="zh-Hant">繁</span><span class="s" lang="zh-Hans">简</span></button></div>
   <a href="#capdo">Trang chủ</a>
   <h6>01 Khóa học</h6>
   <a href="#lotrinh"><span class="dn">1.1</span>Lộ trình học theo cấp</a><a href="#baigiang"><span class="dn">1.2</span>Bài giảng</a><a href="#tailieu"><span class="dn">1.3</span>Tài liệu giáo trình</a>
   <h6>02 Từ vựng</h6>
-  <a href="#baihoc"><span class="dn">2.1</span>Bài học từ vựng</a><a href="#khotuvung"><span class="dn">2.2</span>Kho từ vựng 8000</a><a href="#tuvung"><span class="dn">2.3</span>Thẻ ghi nhớ</a><a href="#doisong"><span class="dn">2.4</span>Tiếng Trung đời sống</a>
+  <a href="#baihoc"><span class="dn">2.1</span>Bài học từ vựng</a><a href="#khotuvung"><span class="dn">2.2</span>Kho từ vựng 8000</a><a href="#tuvung"><span class="dn">2.3</span>Thẻ ghi nhớ</a><a href="#doisong"><span class="dn">2.4</span>Tiếng Trung đời sống</a><a href="#phongian"><span class="dn">2.5</span>Phồn thể và giản thể</a>
   <h6>03 Ngữ pháp</h6>
   <a href="#nguphap"><span class="dn">3.1</span>Ngữ pháp theo cấp</a>
   <h6>04 Luyện thi</h6>
@@ -2026,6 +2075,171 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <nav class="phr-pager" id="phrPager" aria-label="Phân trang"></nav>
     </div>
   </section>
+
+  <section id="phongian" data-hz-keep>
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Phồn thể và giản thể</div>
+        <h2>Chữ phồn thể và giản thể khác nhau thế nào?</h2>
+        <p class="lead" style="margin:0">Cùng là tiếng Trung, nhưng Đài Loan viết chữ phồn thể (繁體字, ở Đài gọi là 正體字), còn Trung Quốc đại lục viết chữ giản thể (简体字). Ngoài mặt chữ, hai nơi còn khác nhau ở một số từ vựng, cách đọc và cách chấm câu. Trang này tóm tắt những điểm người học TOCFL hay nhầm.</p>
+      </div>
+
+      <div class="hz-card hz-try">
+        <div class="hz-try-tx">
+          <h3>Nút 繁 / 简 để đổi kiểu chữ</h3>
+          <p>Bấm nút <b lang="zh-Hant">繁</b>/<b lang="zh-Hans">简</b> ở góc trên (trên điện thoại: mở menu ☰, dòng "Kiểu chữ") để xem toàn bộ bài học bằng chữ giản thể, bấm lần nữa để quay về phồn thể. Nút chỉ đổi <b>mặt chữ</b>: từ vựng, cách dùng từ và pinyin vẫn giữ theo Đài Loan. Riêng trang so sánh này luôn giữ nguyên cả hai loại chữ.</p>
+          <p class="hz-state" id="hzState" role="status">Cả web đang hiện chữ phồn thể (繁體).</p>
+        </div>
+        <div class="hz-try-act">
+          <button type="button" class="hz-big" data-hz-set="tc"><span lang="zh-Hant">繁</span>Xem phồn thể</button>
+          <button type="button" class="hz-big" data-hz-set="sc"><span lang="zh-Hans">简</span>Xem giản thể</button>
+        </div>
+      </div>
+
+      <div class="hz-two">
+        <div class="hz-card">
+          <div class="hz-big-han" lang="zh-Hant">繁體字</div>
+          <h3>Chữ phồn thể · fántǐzì</h3>
+          <ul>
+            <li>Dùng ở <b>Đài Loan</b>, Hồng Kông, Ma Cao và nhiều cộng đồng Hoa kiều.</li>
+            <li>Giữ nhiều nét hơn, giữ được bộ phận gợi nghĩa: 愛 có 心 (tim), 麵 có 麥 (lúa mì).</li>
+            <li>Sách, báo, biển hiệu, giấy tờ ở Đài Loan đều dùng phồn thể.</li>
+            <li>Ở Đài Loan học phát âm bằng chú âm (ㄅㄆㄇㄈ), người nước ngoài thường học kèm pinyin.</li>
+          </ul>
+        </div>
+        <div class="hz-card">
+          <div class="hz-big-han" lang="zh-Hans">简体字</div>
+          <h3>Chữ giản thể · jiǎntǐzì</h3>
+          <ul>
+            <li>Dùng ở <b>Trung Quốc đại lục</b>, Singapore, Malaysia.</li>
+            <li>Được giản hóa chính thức từ những năm 1950, ít nét hơn, viết nhanh hơn.</li>
+            <li>Kỳ thi HSK của Trung Quốc dùng chữ giản thể.</li>
+            <li>Một chữ giản thể đôi khi thay cho hai, ba chữ phồn thể (xem mục 2).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="hz-h"><span>1</span>Chữ được giản hóa theo những cách nào?</h3>
+      <div class="hz-grid">
+        <div class="hz-card"><h4>Giản hóa bộ thủ</h4><p>Một bộ phận viết gọn lại, mọi chữ có bộ đó đổi theo.</p><div class="hz-ex"><span lang="zh-Hant">言</span>→<span lang="zh-Hans">讠</span>：<span lang="zh-Hant">語說</span>→<span lang="zh-Hans">语说</span></div><div class="hz-ex"><span lang="zh-Hant">金</span>→<span lang="zh-Hans">钅</span>：<span lang="zh-Hant">錢鐘</span>→<span lang="zh-Hans">钱钟</span></div><div class="hz-ex"><span lang="zh-Hant">門</span>→<span lang="zh-Hans">门</span>：<span lang="zh-Hant">問間</span>→<span lang="zh-Hans">问间</span></div><div class="hz-ex"><span lang="zh-Hant">食</span>→<span lang="zh-Hans">饣</span>：<span lang="zh-Hant">飯館</span>→<span lang="zh-Hans">饭馆</span></div></div>
+        <div class="hz-card"><h4>Giữ lại một phần chữ</h4><p>Bỏ bớt, chỉ giữ một bộ phận hoặc đường viền của chữ cũ.</p><div class="hz-ex"><span lang="zh-Hant">飛</span>→<span lang="zh-Hans">飞</span>　<span lang="zh-Hant">習</span>→<span lang="zh-Hans">习</span></div><div class="hz-ex"><span lang="zh-Hant">業</span>→<span lang="zh-Hans">业</span>　<span lang="zh-Hant">聲</span>→<span lang="zh-Hans">声</span></div><div class="hz-ex"><span lang="zh-Hant">開</span>→<span lang="zh-Hans">开</span>　<span lang="zh-Hant">廣</span>→<span lang="zh-Hans">广</span></div></div>
+        <div class="hz-card"><h4>Lấy từ lối viết thảo</h4><p>Dùng dáng chữ viết nhanh (thảo thư) làm chữ chuẩn.</p><div class="hz-ex"><span lang="zh-Hant">書</span>→<span lang="zh-Hans">书</span>　<span lang="zh-Hant">東</span>→<span lang="zh-Hans">东</span></div><div class="hz-ex"><span lang="zh-Hant">長</span>→<span lang="zh-Hans">长</span>　<span lang="zh-Hant">為</span>→<span lang="zh-Hans">为</span></div><div class="hz-ex"><span lang="zh-Hant">樂</span>→<span lang="zh-Hans">乐</span>　<span lang="zh-Hant">車</span>→<span lang="zh-Hans">车</span></div></div>
+        <div class="hz-card"><h4>Mượn chữ cùng âm</h4><p>Thay bằng một chữ đồng âm ít nét hơn, nên một chữ giản có thể mang nhiều nghĩa.</p><div class="hz-ex"><span lang="zh-Hant">後</span>→<span lang="zh-Hans">后</span>　<span lang="zh-Hant">幾</span>→<span lang="zh-Hans">几</span></div><div class="hz-ex"><span lang="zh-Hant">裡</span>→<span lang="zh-Hans">里</span>　<span lang="zh-Hant">麵</span>→<span lang="zh-Hans">面</span></div><div class="hz-ex"><span lang="zh-Hant">穀</span>→<span lang="zh-Hans">谷</span>　<span lang="zh-Hant">鬆</span>→<span lang="zh-Hans">松</span></div></div>
+        <div class="hz-card"><h4>Tạo chữ ghép nghĩa mới</h4><p>Ghép hai bộ phận nói lên nghĩa của chữ.</p><div class="hz-ex"><span lang="zh-Hant">從</span>→<span lang="zh-Hans">从</span>（hai người nối nhau）</div><div class="hz-ex"><span lang="zh-Hant">眾</span>→<span lang="zh-Hans">众</span>（ba người）</div><div class="hz-ex"><span lang="zh-Hant">體</span>→<span lang="zh-Hans">体</span>（人＋本）　<span lang="zh-Hant">塵</span>→<span lang="zh-Hans">尘</span>（小＋土）</div></div>
+        <div class="hz-card hz-note"><h4>Mẹo nhận mặt chữ</h4><p>Nhớ khoảng 14 bộ thủ hay bị giản hóa (訁金門食糸貝見車馬魚鳥頁長風) là đọc được phần lớn chữ giản thể. Đọc được phồn thể thì nhận ra giản thể dễ hơn nhiều so với chiều ngược lại.</p></div>
+      </div>
+
+      <h3 class="hz-h"><span>2</span>Một chữ giản thể, nhiều chữ phồn thể</h3>
+      <p class="hz-sub">Đây là chỗ dễ sai nhất khi chuyển từ giản thể sang phồn thể. Trong bài thi phồn thể, viết nhầm chữ là sai nghĩa.</p>
+      <div class="scroll"><table class="hz-tb">
+        <thead><tr><th>Giản thể</th><th>Phồn thể</th><th>Nghĩa và ví dụ</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">发</td><td class="hz-t" lang="zh-Hant">發</td><td>phát, nảy ra: <span lang="zh-Hant">發現</span> fāxiàn phát hiện</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">髮</td><td>tóc: <span lang="zh-Hant">頭髮</span> tóufǎ</td></tr>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">后</td><td class="hz-t" lang="zh-Hant">後</td><td>sau: <span lang="zh-Hant">以後</span> yǐhòu, <span lang="zh-Hant">後面</span> hòumiàn</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">后</td><td>hoàng hậu: <span lang="zh-Hant">皇后</span> huánghòu</td></tr>
+          <tr><td rowspan="3" class="hz-s" lang="zh-Hans">干</td><td class="hz-t" lang="zh-Hant">乾</td><td>khô, sạch: <span lang="zh-Hant">乾淨</span> gānjìng</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">幹</td><td>làm: <span lang="zh-Hant">幹嘛</span> gànmá, <span lang="zh-Hant">能幹</span> nénggàn</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">干</td><td>can dự: <span lang="zh-Hant">干擾</span> gānrǎo</td></tr>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">面</td><td class="hz-t" lang="zh-Hant">麵</td><td>mì, bột: <span lang="zh-Hant">麵包</span> miànbāo, <span lang="zh-Hant">泡麵</span> pàomiàn</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">面</td><td>mặt: <span lang="zh-Hant">見面</span> jiànmiàn</td></tr>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">里</td><td class="hz-t" lang="zh-Hant">裡</td><td>trong: <span lang="zh-Hant">這裡</span> zhèlǐ, <span lang="zh-Hant">家裡</span> jiālǐ</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">里</td><td>dặm: <span lang="zh-Hant">公里</span> gōnglǐ</td></tr>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">只</td><td class="hz-t" lang="zh-Hant">隻</td><td>lượng từ con vật: <span lang="zh-Hant">一隻貓</span> yì zhī māo</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">只</td><td>chỉ: <span lang="zh-Hant">只有</span> zhǐyǒu</td></tr>
+          <tr><td rowspan="3" class="hz-s" lang="zh-Hans">台</td><td class="hz-t" lang="zh-Hant">臺 / 台</td><td>đài, Đài Loan: <span lang="zh-Hant">臺灣</span> (văn bản chính thức) / <span lang="zh-Hant">台灣</span> (thường ngày)</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">颱</td><td>bão: <span lang="zh-Hant">颱風</span> táifēng</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">檯</td><td>bàn: <span lang="zh-Hant">檯燈</span> táidēng đèn bàn</td></tr>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">复</td><td class="hz-t" lang="zh-Hant">復</td><td>lại, trở lại: <span lang="zh-Hant">復習</span> fùxí ôn tập</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">複</td><td>kép, phức: <span lang="zh-Hant">複雜</span> fùzá, <span lang="zh-Hant">重複</span> chóngfù</td></tr>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">历</td><td class="hz-t" lang="zh-Hant">歷</td><td>trải qua: <span lang="zh-Hant">歷史</span> lìshǐ, <span lang="zh-Hant">經歷</span> jīnglì</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">曆</td><td>lịch: <span lang="zh-Hant">日曆</span> rìlì, <span lang="zh-Hant">農曆</span> nónglì</td></tr>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">钟</td><td class="hz-t" lang="zh-Hant">鐘</td><td>chuông, đồng hồ: <span lang="zh-Hant">三點鐘</span>, <span lang="zh-Hant">鬧鐘</span> nàozhōng</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">鍾</td><td>chung tình, họ Chung: <span lang="zh-Hant">鍾情</span> zhōngqíng</td></tr>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">松</td><td class="hz-t" lang="zh-Hant">鬆</td><td>lỏng, thả lỏng: <span lang="zh-Hant">放鬆</span> fàngsōng</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">松</td><td>cây thông: <span lang="zh-Hant">松樹</span> sōngshù</td></tr>
+          <tr><td rowspan="2" class="hz-s" lang="zh-Hans">制</td><td class="hz-t" lang="zh-Hant">製</td><td>chế tạo: <span lang="zh-Hant">製造</span> zhìzào</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">制</td><td>chế độ: <span lang="zh-Hant">制度</span> zhìdù</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 class="hz-h"><span>3</span>Cùng nghĩa, khác từ: Đài Loan và Đại lục</h3>
+      <p class="hz-sub">Nút 繁/简 không đổi những từ này. Đề TOCFL dùng từ vựng Đài Loan, nên hãy học cột Đài Loan.</p>
+      <label class="search hz-search" for="hzFind"><span class="sr">Tìm từ</span><input id="hzFind" type="search" autocomplete="off" placeholder="Tìm: taxi, 軟體, dua, video…"></label>
+      <div class="scroll"><table class="hz-tb hz-voc" id="hzVoc">
+        <thead><tr><th>Nghĩa</th><th>Đài Loan</th><th>Đại lục</th></tr></thead>
+        <tbody>
+          <tr><td>phần mềm</td><td><b lang="zh-Hant">軟體</b><small>ruǎntǐ</small></td><td><b lang="zh-Hans">软件</b><small>ruǎnjiàn</small></td></tr>
+          <tr><td>mạng internet</td><td><b lang="zh-Hant">網路</b><small>wǎnglù</small></td><td><b lang="zh-Hans">网络</b><small>wǎngluò</small></td></tr>
+          <tr><td>video, phim ngắn</td><td><b lang="zh-Hant">影片</b><small>yǐngpiàn</small></td><td><b lang="zh-Hans">视频</b><small>shìpín</small></td></tr>
+          <tr><td>thông tin</td><td><b lang="zh-Hant">資訊</b><small>zīxùn</small></td><td><b lang="zh-Hans">信息</b><small>xìnxī</small></td></tr>
+          <tr><td>tin nhắn SMS</td><td><b lang="zh-Hant">簡訊</b><small>jiǎnxùn</small></td><td><b lang="zh-Hans">短信</b><small>duǎnxìn</small></td></tr>
+          <tr><td>chuột máy tính</td><td><b lang="zh-Hant">滑鼠</b><small>huáshǔ</small></td><td><b lang="zh-Hans">鼠标</b><small>shǔbiāo</small></td></tr>
+          <tr><td>máy in</td><td><b lang="zh-Hant">印表機</b><small>yìnbiǎojī</small></td><td><b lang="zh-Hans">打印机</b><small>dǎyìnjī</small></td></tr>
+          <tr><td>USB</td><td><b lang="zh-Hant">隨身碟</b><small>suíshēndié</small></td><td><b lang="zh-Hans">U盘</b><small>U pán</small></td></tr>
+          <tr><td>blog</td><td><b lang="zh-Hant">部落格</b><small>bùluògé</small></td><td><b lang="zh-Hans">博客</b><small>bókè</small></td></tr>
+          <tr><td>taxi</td><td><b lang="zh-Hant">計程車</b><small>jìchéngchē</small></td><td><b lang="zh-Hans">出租车</b><small>chūzūchē</small></td></tr>
+          <tr><td>tàu điện ngầm, MRT</td><td><b lang="zh-Hant">捷運</b><small>jiéyùn</small></td><td><b lang="zh-Hans">地铁</b><small>dìtiě</small></td></tr>
+          <tr><td>xe buýt</td><td><b lang="zh-Hant">公車</b><small>gōngchē</small></td><td><b lang="zh-Hans">公交车</b><small>gōngjiāochē</small></td></tr>
+          <tr><td>xe đạp</td><td><b lang="zh-Hant">腳踏車</b><small>jiǎotàchē</small></td><td><b lang="zh-Hans">自行车</b><small>zìxíngchē</small></td></tr>
+          <tr><td>xe máy</td><td><b lang="zh-Hant">機車</b><small>jīchē</small></td><td><b lang="zh-Hans">摩托车</b><small>mótuōchē</small></td></tr>
+          <tr><td>máy lạnh, điều hòa</td><td><b lang="zh-Hant">冷氣</b><small>lěngqì</small></td><td><b lang="zh-Hans">空调</b><small>kōngtiáo</small></td></tr>
+          <tr><td>chất lượng</td><td><b lang="zh-Hant">品質</b><small>pǐnzhí</small></td><td><b lang="zh-Hans">质量</b><small>zhìliàng</small></td></tr>
+          <tr><td>quả dứa</td><td><b lang="zh-Hant">鳳梨</b><small>fènglí</small></td><td><b lang="zh-Hans">菠萝</b><small>bōluó</small></td></tr>
+          <tr><td>khoai tây</td><td><b lang="zh-Hant">馬鈴薯</b><small>mǎlíngshǔ</small></td><td><b lang="zh-Hans">土豆</b><small>tǔdòu</small></td></tr>
+          <tr><td>bắp cải</td><td><b lang="zh-Hant">高麗菜</b><small>gāolìcài</small></td><td><b lang="zh-Hans">卷心菜</b><small>juǎnxīncài</small></td></tr>
+          <tr><td>cà chua</td><td><b lang="zh-Hant">番茄</b><small>fānqié</small></td><td><b lang="zh-Hans">西红柿</b><small>xīhóngshì</small></td></tr>
+          <tr><td>sữa chua</td><td><b lang="zh-Hant">優格</b><small>yōugé</small></td><td><b lang="zh-Hans">酸奶</b><small>suānnǎi</small></td></tr>
+          <tr><td>mì gói</td><td><b lang="zh-Hant">泡麵</b><small>pàomiàn</small></td><td><b lang="zh-Hans">方便面</b><small>fāngbiànmiàn</small></td></tr>
+          <tr><td>cơm hộp</td><td><b lang="zh-Hant">便當</b><small>biàndāng</small></td><td><b lang="zh-Hans">盒饭</b><small>héfàn</small></td></tr>
+        </tbody>
+      </table></div>
+      <p class="hz-empty" id="hzVocEmpty" hidden>Không tìm thấy từ này trong bảng.</p>
+      <p class="hz-more">Muốn xem nhiều từ hơn? <a href="#khotuvung" data-open-diff>Mở tab "Từ Đài Loan – Đại lục" trong Kho từ vựng →</a></p>
+
+      <h3 class="hz-h"><span>4</span>Cùng chữ, khác cách đọc</h3>
+      <p class="hz-sub">Pinyin trên XING.G theo cách đọc Đài Loan. Khi gặp tài liệu Đại lục, bạn sẽ thấy cách đọc ở cột bên phải.</p>
+      <div class="scroll"><table class="hz-tb">
+        <thead><tr><th>Từ</th><th>Đài Loan</th><th>Đại lục</th><th>Nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td class="hz-t" lang="zh-Hant">垃圾</td><td class="hz-py">lèsè</td><td class="hz-py2">lājī</td><td>rác</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">星期</td><td class="hz-py">xīngqí</td><td class="hz-py2">xīngqī</td><td>tuần, thứ</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">企業</td><td class="hz-py">qìyè</td><td class="hz-py2">qǐyè</td><td>doanh nghiệp</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">危險</td><td class="hz-py">wéixiǎn</td><td class="hz-py2">wēixiǎn</td><td>nguy hiểm</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">研究</td><td class="hz-py">yánjiù</td><td class="hz-py2">yánjiū</td><td>nghiên cứu</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">品質</td><td class="hz-py">pǐnzhí</td><td class="hz-py2">pǐnzhì</td><td>chất lượng</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">法國</td><td class="hz-py">Fàguó</td><td class="hz-py2">Fǎguó</td><td>nước Pháp</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">寂寞</td><td class="hz-py">jímò</td><td class="hz-py2">jìmò</td><td>cô đơn</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">綜合</td><td class="hz-py">zònghé</td><td class="hz-py2">zōnghé</td><td>tổng hợp</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">液體</td><td class="hz-py">yìtǐ</td><td class="hz-py2">yètǐ</td><td>chất lỏng</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">頭髮</td><td class="hz-py">tóufǎ</td><td class="hz-py2">tóufa</td><td>tóc</td></tr>
+          <tr><td class="hz-t" lang="zh-Hant">東西</td><td class="hz-py">dōngxī</td><td class="hz-py2">dōngxi</td><td>đồ vật</td></tr>
+        </tbody>
+      </table></div>
+      <div class="hz-grid hz-grid2">
+        <div class="hz-card"><h4>Ít dùng thanh nhẹ</h4><p>Người Đài thường đọc rõ thanh của âm tiết sau: <span lang="zh-Hant">東西</span> dōngxī, <span lang="zh-Hant">衣服</span> yīfú. Giọng Bắc Kinh hay đọc nhẹ: dōngxi, yīfu.</p></div>
+        <div class="hz-card"><h4>Gần như không có âm 兒 cuối</h4><p>Đài Loan nói <span lang="zh-Hant">哪裡</span>, <span lang="zh-Hant">一點</span>, <span lang="zh-Hant">玩</span>; phía Bắc Trung Quốc hay nói <span lang="zh-Hans">哪儿</span>, <span lang="zh-Hans">一点儿</span>, <span lang="zh-Hans">玩儿</span>.</p></div>
+      </div>
+
+      <h3 class="hz-h"><span>5</span>Khác nhau khi viết và chấm câu</h3>
+      <div class="hz-grid">
+        <div class="hz-card"><h4>Dấu ngoặc kép</h4><p>Đài Loan dùng <b lang="zh-Hant">「」</b> và <b lang="zh-Hant">『』</b>: <span lang="zh-Hant">他說：「好啊。」</span><br>Đại lục dùng <b lang="zh-Hans">“”</b> và <b lang="zh-Hans">‘’</b>: <span lang="zh-Hans">他说：“好啊。”</span></p></div>
+        <div class="hz-card"><h4>Vị trí dấu câu</h4><p>Trong văn bản Đài Loan, dấu <b lang="zh-Hant">，。、</b> thường nằm giữa ô chữ. Văn bản Đại lục đặt chúng ở góc dưới bên trái ô.</p></div>
+        <div class="hz-card"><h4>Chữ hay gặp ở Đài Loan</h4><p><span lang="zh-Hant">裡</span> (trong), <span lang="zh-Hant">著</span> (trợ từ: <span lang="zh-Hant">看著</span>), <span lang="zh-Hant">臺/台</span> đều đúng; đề thi và văn bản chính thức hay dùng <span lang="zh-Hant">臺</span>.</p></div>
+      </div>
+
+      <div class="hz-card hz-tip">
+        <h3>Lời khuyên cho người thi TOCFL</h3>
+        <ul>
+          <li>Khi đăng ký TOCFL, bạn được chọn bản đề <b>chữ phồn thể (正體字)</b> hoặc <b>chữ giản thể (簡體字)</b>.</li>
+          <li>Nếu định du học, làm việc ở Đài Loan, hãy chọn học và thi bằng phồn thể: biển hiệu, giấy tờ, sách giáo trình đều là phồn thể.</li>
+          <li>Đã quen giản thể? Dùng nút <b lang="zh-Hans">简</b> để học bài trước, rồi chuyển dần sang <b lang="zh-Hant">繁</b> để làm quen mặt chữ trước ngày thi.</li>
+          <li>Khi viết, chú ý các chữ ở mục 2: viết <span lang="zh-Hant">頭髮</span> chứ không phải <span lang="zh-Hant">頭發</span>, <span lang="zh-Hant">麵包</span> chứ không phải <span lang="zh-Hant">面包</span>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
 
   <section id="tailieu">
     <div class="wrap">
@@ -4745,7 +4959,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 /* ---------- 1. bản đồ trang ---------- */
 const MAP=[
   {g:"g1",no:"01",name:"Khóa học",han:"課",desc:"Bắt đầu từ lộ trình theo cấp, học bài giảng có slide và đọc tài liệu giáo trình.",secs:[["lotrinh","1.1","Lộ trình học theo cấp"],["baigiang","1.2","Bài giảng"],["tailieu","1.3","Tài liệu giáo trình"]]},
-  {g:"g2",no:"02",name:"Từ vựng",han:"詞",desc:"234 bài học từ vựng theo cấp, kho 7.517 từ TOCFL, thẻ ghi nhớ và 3.443 câu người Đài Loan nói hằng ngày.",secs:[["baihoc","2.1","Bài học từ vựng"],["khotuvung","2.2","Kho từ vựng 8000"],["tuvung","2.3","Thẻ ghi nhớ"],["doisong","2.4","Tiếng Trung đời sống"]]},
+  {g:"g2",no:"02",name:"Từ vựng",han:"詞",desc:"234 bài học từ vựng theo cấp, kho 7.517 từ TOCFL, thẻ ghi nhớ và 3.443 câu người Đài Loan nói hằng ngày.",secs:[["baihoc","2.1","Bài học từ vựng"],["khotuvung","2.2","Kho từ vựng 8000"],["tuvung","2.3","Thẻ ghi nhớ"],["doisong","2.4","Tiếng Trung đời sống"],["phongian","2.5","Phồn thể và giản thể"]]},
   {g:"g3",no:"03",name:"Ngữ pháp",han:"法",desc:"496 điểm ngữ pháp theo 華語文能力基準, có ví dụ, câu hỏi, sắp xếp câu và dịch.",secs:[["nguphap","3.1","Ngữ pháp theo cấp"]]},
   {g:"g4",no:"04",name:"Luyện thi",han:"考",desc:"Hiểu cấu trúc đề, luyện trên máy theo hình thức CAT, làm đề đọc hiểu rồi thi thử.",secs:[["dethi","4.1","Cấu trúc đề TBC và CAT"],["thicat","4.2","Luyện tập trên máy (CAT)"],["khode","4.3","Kho đề đọc hiểu"],["b1de","4.4","Luyện đề theo chủ đề"],["thithu","4.5","Thi thử nhanh"]]},
   {g:"g5",no:"05",name:"Thêm",han:"友",desc:"Bảng xếp hạng học viên, hộp thư góp ý, mời cà phê và liên hệ với cô Hạnh.",secs:[["xephang","5.1","Bảng xếp hạng"],["gopy","5.2","Góp ý"],["moicafe","5.3","Mời cà phê & Liên hệ"]]},
@@ -4958,3 +5172,4 @@ if(location.hash&&cur!=="home"){ window.scrollTo(0,0); const h=location.hash.sli
 })();
 
 </script>
+<script src="xingg-hanzi.js" defer></script>
