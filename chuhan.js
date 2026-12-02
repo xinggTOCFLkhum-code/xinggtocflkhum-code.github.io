@@ -82,6 +82,7 @@
       '<div class="ch-grids' + (multi ? " two" : "") + '">' + c.c.split("").map(function (ch, k) { return '<div class="ch-grid" id="chW' + k + '"><span class="ch-fallback" lang="zh-Hant">' + esc(ch) + "</span></div>"; }).join("") + "</div>" +
       '<div class="ch-wbtn"><button type="button" class="sx-btn pri" data-w="play">▶ Xem cách viết</button><button type="button" class="sx-btn" data-w="quiz">✍ Tự viết thử</button></div>' +
       '<p class="ch-wmsg" id="chWmsg" role="status">Màu đỏ là bộ thủ. Bấm "Tự viết thử" rồi dùng ngón tay hoặc chuột viết từng nét vào ô.</p>' +
+      (/[草華花苗苞莫暮幕墓慕摸]/.test(c.c) ? '<p class="ch-twnote">Chuẩn Đài Loan viết bộ 艹 thành <b>4 nét</b> (hai chữ 十 nhỏ), nên số nét bên cạnh tính theo cách này. Hình động đang vẽ 艹 bằng 3 nét.</p>' : "") +
       "</div>" +
       '<div class="ch-info">' +
       '<div class="ch-top"><span class="ch-big" lang="zh-Hant">' + esc(c.c) + '</span><div><div class="ch-py">' + esc(c.py) + spk(c.c, c.c) + '</div><div class="ch-hv">Hán Việt: <b>' + esc(c.hv) + "</b></div></div></div>" +
