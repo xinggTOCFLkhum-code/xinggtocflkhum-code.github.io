@@ -983,7 +983,7 @@ header.mb .logo{flex:none}
 .icbtn svg{width:18px;height:18px}
 #mbBurger{display:none}
 @media (max-width:1300px){.mbnav .m2{display:none}}
-@media (max-width:1339px){.mbnav{display:none}#mbBurger{display:grid}header.mb .bar{justify-content:space-between}}
+@media (max-width:1419px){.mbnav{display:none}#mbBurger{display:grid}header.mb .bar{justify-content:space-between}}
 @media (max-width:480px){.acct-btn{padding:6px 10px 6px 6px;font-size:.82rem}.acct-btn.out{padding-left:10px}}
 
 /* search panel */
@@ -1210,6 +1210,26 @@ footer.mbf .bot .wrap{padding-block:16px;display:flex;justify-content:space-betw
 body.embed .mb-top,body.embed header.mb,body.embed .crumbs,body.embed footer.mbf{display:none}
 body.embed #acctFloat{display:block}
 @media (prefers-reduced-motion:reduce){.mc .th img{transition:none}}
+
+
+/* ===== linh vật + số liệu chữ to ===== */
+.mv-sec{background:var(--bg);padding-block:56px}
+.mv-sec .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:36px;align-items:center}
+.mv-fig{position:relative;margin:0;padding-top:78px;max-width:420px;justify-self:center;width:100%}
+.mv-fig::before{content:"";position:absolute;left:8%;right:8%;bottom:2%;aspect-ratio:1;border-radius:50%;background:var(--jade-soft)}
+.mv-fig img{position:relative;display:block;width:100%;height:auto;animation:mvBob 3.6s ease-in-out infinite}
+.mv-say{position:absolute;top:0;left:0;z-index:2;margin:0;max-width:260px;padding:14px 20px;border-radius:18px;background:var(--surface);color:var(--ink);font:700 1.02rem/1.5 var(--f-body);box-shadow:0 8px 24px rgb(0 0 0/.10);animation:mvPop .5s .3s both}
+.mv-say::after{content:"";position:absolute;left:38px;bottom:-9px;width:18px;height:18px;background:var(--surface);transform:rotate(45deg);border-radius:0 0 4px 0}
+@keyframes mvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes mvPop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.mv-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;background:#F2F4F8;border-radius:28px;padding:48px 32px}
+.mv-card div{text-align:center;min-width:0}
+.mv-card b{display:block;font:800 clamp(2.2rem,3.3vw,3.4rem)/1.05 var(--f-display);letter-spacing:-.02em;color:#141B2D;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mv-card span{display:block;margin-top:10px;color:#4A5262;font-size:.98rem;line-height:1.45;text-wrap:balance}
+@media (prefers-color-scheme:dark){.mv-card{background:var(--surface)}.mv-card b{color:var(--ink)}.mv-card span{color:var(--muted)}}
+@media (max-width:1100px){.mv-sec .wrap{grid-template-columns:1fr;gap:20px}.mv-fig{max-width:360px}.mv-card{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
+@media (max-width:640px){.mv-sec{padding-block:36px}.mv-fig{max-width:300px;padding-top:58px}.mv-say{font-size:.92rem;max-width:220px;padding:11px 15px}.mv-card{padding:30px 14px;border-radius:22px;gap:26px 10px}.mv-card b{font-size:clamp(1.9rem,9vw,2.6rem)}.mv-card span{font-size:.86rem}}
+@media (prefers-reduced-motion:reduce){.mv-fig img,.mv-say{animation:none}}
 
 /* ===== trang bìa: ảnh nền, câu hỏi ở giữa, một nút chính ===== */
 .xcover{position:relative;min-height:clamp(460px,74vh,660px);display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:#2a1a1a;isolation:isolate}
@@ -1682,7 +1702,12 @@ body.embed .toc-fab,body.embed .toc-panel,body.embed .readbar{display:none!impor
 @media (max-width:600px){.hz-two,.hz-grid,.hz-grid2{grid-template-columns:minmax(0,1fr)}.hz-h{font-size:1.15rem}.hz-tb{font-size:.88rem}.hz-tb th,.hz-tb td{padding:8px 10px}#phongian .hz-s{width:56px}}
 
 .hz-dr{display:none;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:600}
-@media (max-width:560px){header .hd-act>.hz-btn{display:none}.hz-dr{display:flex}}
+.mb-top .tl{align-items:center}
+.mb-top .hz-mini{height:26px;padding:2px;border-color:rgb(255 255 255/.45);background:transparent;margin-left:-4px}
+.mb-top .hz-mini span{width:22px;height:22px;font-size:12px;color:rgb(255 255 255/.85)}
+.mb-top .hz-mini[aria-pressed="false"] .t,.mb-top .hz-mini[aria-pressed="true"] .s{background:#982A2B;color:#fff}
+.mb-top .hz-mini:hover{border-color:#fff}
+@media (max-width:640px){.mb-top .hz-mini{display:none}#mbDrawer .hz-dr{display:flex}}
 
 /* khung cần đăng nhập */
 .pg-gate{padding:clamp(40px,8vw,96px) 0}
@@ -1703,7 +1728,7 @@ body[data-page="gate"] #pgPager{display:none}
 <div class="mb-top"><div class="wrap">
   <span class="tx">Tiếng Trung phồn thể Luyện thi TOCFL cho người Việt</span>
   <span class="vc" id="vcTop" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></span>
-  <span class="tl"><a href="#xephang">Bảng xếp hạng</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cà phê</a><a href="#lienhe">Liên hệ</a></span>
+  <span class="tl"><a href="#xephang">Bảng xếp hạng</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cà phê</a><a href="#lienhe">Liên hệ</a><button class="hz-btn hz-mini" type="button" data-hz-keep aria-pressed="false" aria-label="Đang xem chữ phồn thể. Bấm để xem chữ giản thể"><span class="t" lang="zh-Hant">繁</span><span class="s" lang="zh-Hans">简</span></button></span>
 </div></div>
 <div class="stk-pop" id="stkPop" role="dialog" aria-label="Chuỗi ngày học" hidden></div>
 <script>
@@ -1831,7 +1856,6 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <div class="dd" data-grp="g6"><button type="button" aria-expanded="false" aria-haspopup="true">Vui học<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#truyen" role="menuitem"><span class="ic" aria-hidden="true">書</span><b>Truyện cổ tích</b><small>12 truyện phồn thể A2–B1</small></a><a href="#trasua" role="menuitem"><span class="ic" aria-hidden="true">茶</span><b>Tiệm trà sữa</b><small>Trò chơi pha chế, gọi món</small></a></div></div>
     </nav>
     <div class="hd-act">
-      <button class="hz-btn" type="button" data-hz-keep aria-pressed="false" aria-label="Đang xem chữ phồn thể. Bấm để xem chữ giản thể"><span class="t" lang="zh-Hant">繁</span><span class="s" lang="zh-Hans">简</span></button>
       <button class="stk-btn" type="button" id="stkBtn" aria-haspopup="dialog" aria-expanded="false" title="Chuỗi ngày học"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="currentColor"/><path d="M12 21a2.6 2.6 0 0 1-2.6-2.6c0-1.6 1.4-2.4 2.6-4 1.2 1.6 2.6 2.4 2.6 4A2.6 2.6 0 0 1 12 21z" fill="var(--surface)" opacity=".85"/></svg><span id="stkN">0</span></button>
 <!-- ACCT-BTN -->      <div class="acct-wrap" id="acctBox"></div>
 <!-- /ACCT-BTN -->
@@ -1894,6 +1918,20 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <p class="cv-visit" id="vcHero" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></p>
     </div>
   </div>
+  <section class="mv-sec pg-home" id="solieu" aria-label="XING.G bằng con số">
+    <div class="wrap">
+      <figure class="mv-fig">
+        <p class="mv-say">Chào bạn! Cùng XING.G chinh phục TOCFL nhé 👋</p>
+        <img src="linhvat-vit.webp" width="1200" height="961" alt="Linh vật XING.G: chú vịt cầm biển XING.G TOCFL, ôm bạn mèo chạy tới tấm chứng chỉ TOCFL" loading="lazy">
+      </figure>
+      <div class="mv-card">
+        <div><b data-mv-to="240" data-mv-plus>240+</b><span>học viên đã học cùng XING.G</span></div>
+        <div><b data-mv-to="7517" data-mv-plus>7.517+</b><span>từ vựng TOCFL có lộ trình</span></div>
+        <div><b data-mv-to="496">496</b><span>điểm ngữ pháp kèm bài tập</span></div>
+        <div><b data-mv-to="234" data-mv-plus>234+</b><span>bài học từ vựng theo cấp độ</span></div>
+      </div>
+    </div>
+  </section>
   <section id="khampha" class="pg-home">
     <div class="wrap">
       <h2 class="fe-title">Vì sao nên học cùng XING.G?</h2>
@@ -5226,3 +5264,20 @@ if(location.hash&&cur!=="home"){ window.scrollTo(0,0); const h=location.hash.sli
 
 </script>
 <script src="xingg-hanzi.js" defer></script>
+
+<script>
+(function(){
+  const nf=n=>Math.round(n).toLocaleString("vi-VN");
+  const card=document.querySelector(".mv-card"); if(!card) return;
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function run(el,to){ const plus=el.hasAttribute("data-mv-plus")?"+":""; if(reduce){el.textContent=nf(to)+plus;return;}
+    const t0=performance.now(),d=1400; (function f(t){ const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3); el.textContent=nf(to*e)+(k===1?plus:""); if(k<1) requestAnimationFrame(f); })(t0); }
+  let seen=false, live=null;
+  function liveSet(){ const el=card.querySelector("[data-mv-live]"); if(live==null||!el) return; if(seen) run(el,live); else el.textContent=nf(live); }
+  document.addEventListener("xingg-stats",e=>{ const v=(e.detail||{}).visitors; if(v!=null){ live=+v; liveSet(); } });
+  if(window.XSTATS&&window.XSTATS.visitors!=null){ live=+window.XSTATS.visitors; }
+  const go=()=>{ if(seen) return; seen=true; card.querySelectorAll("[data-mv-to]").forEach(el=>run(el,+el.dataset.mvTo)); liveSet(); };
+  if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ go(); io.disconnect(); } },{threshold:.4}); io.observe(card); } else go();
+  setTimeout(()=>{ const el=card.querySelector("[data-mv-live]"); if(el&&live==null&&el.textContent==="…"){ el.removeAttribute("data-mv-live"); el.nextElementSibling.textContent="câu người Đài Loan nói hằng ngày"; run(el,3443); } },12000);
+})();
+</script>
