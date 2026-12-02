@@ -6,7 +6,9 @@
   var $ = function (s, el) { return (el || root).querySelector(s); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var st = { b: 1, l: 0, i: 0, mode: "hoc", fc: 0, flip: false, order: null, quiz: null };
-  try { var sv = JSON.parse(localStorage.getItem("xingg-chuhan") || "null"); if (sv) { st.b = sv.b || 1; st.l = sv.l || 0; } } catch (e) {}
+  var firstVisit = true;
+  try { var sv = JSON.parse(localStorage.getItem("xingg-chuhan") || "null"); if (sv) { firstVisit = false; st.b = sv.b == null ? 1 : sv.b; st.l = sv.l || 0; } } catch (e) {}
+  if (firstVisit) st.b = 0;
   var loaded = {}, writers = [];
 
   function load(src) {
@@ -43,7 +45,7 @@
 
   /* ---------- khung chính ---------- */
   function renderBooks() {
-    $("#chBooks").innerHTML = window.CHUHAN.map(function (bk) {
+    $("#chBooks").innerHTML = '<button type="button" class="ch-book rule" data-book="0" aria-pressed="' + (st.b === 0) + '"><b>Quy tắc viết</b><span>8 nét cơ bản, 18 nét biến thể, 7 quy tắc</span></button>' + window.CHUHAN.map(function (bk) {
       var n = bk.ls.reduce(function (a, l) { return a + l.cs.length; }, 0);
       var d = bk.ls.filter(function (l, i) { return isDone(bk.b, i); }).length;
       return '<button type="button" class="ch-book" data-book="' + bk.b + '" aria-pressed="' + (bk.b === st.b) + '"><b>Tập ' + bk.b + '</b><span>' + n + " chữ, 12 bài" + (d ? ", ✓ " + d : "") + "</span></button>";
@@ -64,7 +66,12 @@
   }
   function render() {
     stopWriters();
-    renderBooks(); renderLessons(); renderHead();
+    renderBooks();
+    var rulesOn = st.b === 0;
+    $("#chRules").hidden = !rulesOn;
+    ["#chLessons", "#chHead", "#chBody"].forEach(function (q) { $(q).hidden = rulesOn; });
+    if (rulesOn) return;
+    renderLessons(); renderHead();
     var box = $("#chBody");
     if (st.mode === "hoc") renderLearn(box);
     else if (st.mode === "the") renderCards(box);
@@ -194,7 +201,7 @@
   root.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t || !root.contains(t)) return;
     if (t.dataset.say) { say(t.dataset.say); return; }
-    if (t.dataset.book) { st.b = +t.dataset.book; st.l = 0; st.i = 0; st.fc = 0; st.order = null; st.quiz = null; st.flip = false; save(); render(); return; }
+    if (t.dataset.book != null) { st.b = +t.dataset.book; st.l = 0; st.i = 0; st.fc = 0; st.order = null; st.quiz = null; st.flip = false; save(); render(); return; }
     if (t.dataset.les != null) { st.l = +t.dataset.les; st.i = 0; st.fc = 0; st.order = null; st.quiz = null; st.flip = false; save(); render(); return; }
     if (t.dataset.mode) { st.mode = t.dataset.mode; st.quiz = null; st.flip = false; render(); return; }
     if (t.dataset.i != null) { st.i = +t.dataset.i; render(); return; }
@@ -226,7 +233,7 @@
     $("#chBody").innerHTML = '<p class="sx-note">Đang tải bài học…</p>';
     load("chuhan-data.js").then(function () {
       if (st.b > window.CHUHAN.length) st.b = 1;
-      if (st.l >= book().ls.length) st.l = 0;
+      if (st.b && st.l >= book().ls.length) st.l = 0;
       render();
     }).catch(function () { started = false; $("#chBody").innerHTML = '<p class="sx-note">Không tải được bài học. Kiểm tra mạng rồi tải lại trang nhé.</p>'; });
   }

@@ -1325,11 +1325,14 @@ body.embed #acctFloat{display:block}
 .sx-zoom a{position:absolute;bottom:14px;color:#fff;font-weight:600}
 
 /* ===== Câu chuyện chữ Hán ===== */
-.ch-books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.ch-books{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
+.ch-book.rule{background:var(--jade-soft);border-color:transparent}.ch-book.rule b{color:var(--jade)}
+.ch-book.rule[aria-pressed=true]{background:var(--jade);border-color:var(--jade)}.ch-book.rule[aria-pressed=true] b{color:#fff}
+@media (max-width:900px){.ch-books{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ch-book{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--f-body)}
 .ch-book b{font:800 1.15rem var(--f-display)}.ch-book span{font-size:.82rem;color:var(--muted)}
 .ch-book[aria-pressed=true]{border-color:var(--jade);background:var(--jade);color:#fff}.ch-book[aria-pressed=true] span{color:rgb(255 255 255/.85)}
-@media (max-width:640px){.ch-books{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ch-books{grid-template-columns:repeat(2,minmax(0,1fr))}.ch-book.rule{grid-column:1/-1}}
 .ch-lessons{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:10px;overflow-x:auto;padding:14px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .ch-les{scroll-snap-align:start;display:grid;gap:4px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--f-body)}
 .ch-les small{color:var(--muted);font-weight:600;font-size:.76rem}
@@ -1417,14 +1420,15 @@ body.embed #acctFloat{display:block}
 .ch-res{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px}
 .ch-res>b{font:800 3rem var(--f-display);color:var(--jade)}
 
-.ch-rules{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.ch-rules{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.ch-rules[hidden]{display:none}
 .ch-rules summary{display:grid;gap:2px;padding:16px 20px;cursor:pointer;list-style:none;position:relative;padding-right:48px}
 .ch-rules summary::-webkit-details-marker{display:none}
 .ch-rules summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font:700 1.5rem var(--f-body);color:var(--jade)}
 .ch-rules[open] summary::after{content:"−"}
 .ch-rules summary span{font-size:.76rem;font-weight:700;color:var(--jade);text-transform:uppercase;letter-spacing:.06em}
 .ch-rules summary b{font:800 1.1rem var(--f-display)}
-.cr-in{padding:0 20px 20px}
+.cr-in{padding:6px 20px 20px}
 .cr-in h3{margin:14px 0 6px;font:800 1.15rem var(--f-display)}
 .cr-lead,.cr-note{margin:0 0 12px;color:var(--muted);font-size:.9rem}
 .cr-note{margin-top:14px}
@@ -2546,10 +2550,10 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <div class="head">
         <div class="eyebrow">Câu chuyện chữ Hán</div>
         <h2>Học chữ Hán phồn thể qua câu chuyện</h2>
-        <p class="lead" style="margin:0">223 chữ chia thành 4 tập, mỗi tập 12 bài theo chủ đề. Mỗi chữ có pinyin, âm Hán Việt, nghĩa, mẹo nhớ, hình động thứ tự nét, ô tập viết, từ thường dùng và câu ví dụ có phát âm.</p>
+        <p class="lead" style="margin:0">Bắt đầu với phần Quy tắc viết: 8 nét cơ bản, 18 nét biến thể và 7 quy tắc thứ tự nét. Sau đó học 223 chữ chia thành 4 tập, mỗi tập 12 bài theo chủ đề. Mỗi chữ có pinyin, âm Hán Việt, nghĩa, mẹo nhớ, hình động thứ tự nét, ô tập viết, từ thường dùng và câu ví dụ có phát âm.</p>
       </div>
-      <details class="ch-rules" id="chRules">
-        <summary><span>Trước khi học</span><b>Quy tắc viết chữ: 8 nét cơ bản, nét biến thể và 7 quy tắc thứ tự nét</b></summary>
+      <div class="ch-books" id="chBooks" role="group" aria-label="Chọn tập"></div>
+      <div class="ch-rules" id="chRules" hidden>
         <div class="cr-in">
           <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="crArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5E5655"/></marker></defs></svg>
           <div class="cr-yongw">
@@ -2565,9 +2569,9 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
           <h3>7 quy tắc thứ tự nét</h3>
           <ol class="cr-rules"><li><span class="cr-n">1</span><b>Ngang trước, sổ sau</b><span class="cr-ex" lang="zh-Hant">十</span></li><li><span class="cr-n">2</span><b>Phẩy trước, mác sau</b><span class="cr-ex" lang="zh-Hant">人 八</span></li><li><span class="cr-n">3</span><b>Trên trước, dưới sau</b><span class="cr-ex" lang="zh-Hant">三 京</span></li><li><span class="cr-n">4</span><b>Trái trước, phải sau</b><span class="cr-ex" lang="zh-Hant">明 川</span></li><li><span class="cr-n">5</span><b>Ngoài trước, trong sau</b><span class="cr-ex" lang="zh-Hant">月 同</span></li><li><span class="cr-n">6</span><b>Vào nhà trước, đóng cửa sau</b><span class="cr-ex" lang="zh-Hant">日 國</span></li><li><span class="cr-n">7</span><b>Giữa trước, hai bên sau</b><span class="cr-ex" lang="zh-Hant">小 水</span></li></ol>
           <p class="cr-note">Đài Loan dùng chuẩn của Bộ Giáo dục (教育部《常用國字標準字體筆順手冊》). Một số chữ có thứ tự nét hoặc số nét khác Trung Quốc đại lục, ví dụ bộ 艹 ở Đài Loan viết thành 4 nét. Hình nét lấy từ dữ liệu mở Make Me a Hanzi. Khi tập viết, bạn bấm "Xem cách viết" ở từng chữ để xem từng nét.</p>
+          <div class="ch-nav"><button type="button" class="sx-btn pri" data-book="1">Bắt đầu học Tập 1 →</button></div>
         </div>
-      </details>
-      <div class="ch-books" id="chBooks" role="group" aria-label="Chọn tập"></div>
+      </div>
       <div class="ch-lessons" id="chLessons" role="group" aria-label="Chọn bài"></div>
       <div class="ch-head" id="chHead"></div>
       <div id="chBody"><p class="sx-note">Đang tải bài học…</p></div>
