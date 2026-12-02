@@ -1231,6 +1231,99 @@ body.embed #acctFloat{display:block}
 @media (max-width:640px){.mv-sec{padding-block:36px}.mv-fig{max-width:300px;padding-top:58px}.mv-say{font-size:.92rem;max-width:220px;padding:11px 15px}.mv-card{padding:30px 14px;border-radius:22px;gap:26px 10px}.mv-card b{font-size:clamp(1.9rem,9vw,2.6rem)}.mv-card span{font-size:.86rem}}
 @media (prefers-reduced-motion:reduce){.mv-fig img,.mv-say{animation:none}}
 
+
+/* linh vật + số liệu đặt trong ảnh bìa */
+.xcover-in{max-width:1160px}
+.xcover .mv-in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;width:100%;margin-top:44px;text-align:center}
+.xcover .mv-fig{max-width:300px;padding-top:70px}
+.xcover .mv-fig::before{background:rgb(255 255 255/.16)}
+.xcover .mv-say{text-align:left;font-size:.95rem;max-width:240px;color:#161313;background:#fff}
+.xcover .mv-say::after{background:#fff}
+.xcover .mv-card{background:rgb(255 255 255/.10);border:1px solid rgb(255 255 255/.24);backdrop-filter:blur(6px);padding:38px 24px;border-radius:24px}
+.xcover .mv-card b{color:#fff;font-size:clamp(1.8rem,2.6vw,2.7rem);text-shadow:0 2px 14px rgb(0 0 0/.3)}
+.xcover .mv-card span{color:rgb(255 255 255/.86)}
+@media (max-width:1100px){.xcover .mv-in{grid-template-columns:1fr;gap:16px}.xcover .mv-fig{justify-self:center;max-width:280px}}
+@media (max-width:640px){.xcover .mv-fig{max-width:250px;padding-top:58px}.xcover .mv-card{padding:26px 12px}.xcover .mv-card b{font-size:clamp(1.8rem,8.5vw,2.4rem)}}
+
+
+/* ===== Thành tích & Trao đổi ===== */
+.sx-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start;margin-top:26px}
+.sx-side{position:sticky;top:90px}
+@media (max-width:900px){.sx-wrap{grid-template-columns:minmax(0,1fr)}.sx-side{position:static;order:-1}}
+.sx-main{display:grid;gap:18px;min-width:0}
+.sx-btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 .95rem/1.2 var(--f-body);cursor:pointer}
+.sx-btn:hover{border-color:var(--jade);color:var(--jade)}
+.sx-btn.pri{background:var(--jade);border-color:var(--jade);color:#fff}.sx-btn.pri:hover{background:var(--brand-2);color:#fff}
+.sx-btn:disabled{opacity:.6;cursor:wait}
+.sx-btn svg{width:18px;height:18px}
+.sx-lnk{background:none;border:0;padding:0;color:var(--jade);font:600 .85rem var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.sx-note{color:var(--muted);margin:0}
+.sx-login,.sx-form,.sx-post,.sx-empty{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sx-login{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--jade-soft);border-color:transparent}
+.sx-login p{margin:0;max-width:52ch}.sx-login div{display:flex;gap:10px;flex-wrap:wrap}
+.sx-form{display:grid;gap:14px}
+.sx-form label{display:grid;gap:6px;font-size:.86rem;font-weight:600}
+.sx-form textarea{min-height:110px;resize:vertical}
+.sx-form textarea,.sx-form input,.sx-form select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 .95rem/1.5 var(--f-body)}
+.sx-who{display:flex;align-items:center;gap:10px}
+.sx-kinds,.sx-filter{display:flex;gap:8px;flex-wrap:wrap}
+.sx-filter .chip span:not(:empty){margin-left:6px;font-size:.78rem;opacity:.7}
+.sx-ach{display:grid;grid-template-columns:160px 1fr;gap:12px}
+.sx-ach[hidden]{display:none}
+@media (max-width:520px){.sx-ach{grid-template-columns:1fr}}
+.sx-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sx-form label.sx-attach{display:inline-flex;font-size:.95rem;cursor:pointer}
+.sx-form{min-width:0}.sx-main>*{min-width:0}
+.sx-priv{margin:0;font-size:.82rem;color:var(--muted)}
+.sx-files{display:grid;gap:8px}.sx-files:empty{display:none}
+.sx-fp{display:flex;align-items:center;gap:12px;padding:8px;border:1px dashed var(--line);border-radius:12px}
+.sx-fp img{width:54px;height:54px;object-fit:cover;border-radius:8px}
+.sx-fp button{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:var(--jade-soft);color:var(--jade);font-size:1.2rem;cursor:pointer}
+.sx-fn{display:grid;min-width:0;font-size:.9rem;font-weight:600;overflow-wrap:anywhere}.sx-fn small{font-weight:400;color:var(--muted)}
+.sx-pdfic{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:8px;background:#B3261E;color:#fff;font:800 .8rem var(--f-body);letter-spacing:.05em}
+.sx-av{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--jade);color:#fff;font:800 1rem var(--f-display)}
+.sx-av.s{width:30px;height:30px;font-size:.8rem}
+.sx-post{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sx-form{grid-template-columns:minmax(0,1fr)}
+.sx-ph{display:flex;align-items:center;gap:12px}
+.sx-ph div{display:grid;min-width:0}.sx-ph small{color:var(--muted);font-size:.82rem}
+.sx-ph em{color:#A0620A;font-style:normal;font-weight:600}
+.sx-ph .sx-lnk{margin-left:auto}
+.sx-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.sx-badge{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,var(--jade-soft),transparent)}
+.sx-badge .lv{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--jade);color:#fff;font:800 1.35rem var(--f-display);box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--jade)}
+.sx-badge b{display:block;font-size:1.05rem}.sx-badge small{color:var(--muted)}
+.sx-gal{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sx-gal.n1{grid-template-columns:1fr}
+.sx-im{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--bg);aspect-ratio:4/3}
+.sx-gal.n1 .sx-im{aspect-ratio:auto;max-height:520px;display:flex;justify-content:center}
+.sx-im img{display:block;width:100%;height:100%;object-fit:cover}
+.sx-gal.n1 .sx-im img{object-fit:contain;max-height:520px;width:auto;max-width:100%;height:auto}
+.sx-gal.n3 .sx-im:first-child{grid-row:span 2;aspect-ratio:auto}
+.sx-pdf{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.sx-pdf:hover{border-color:var(--jade)}
+.sx-pdf img{width:54px;height:70px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line);background:#fff}
+.sx-pdf img+.sx-pdfic{display:none}
+.sx-pf{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.sx-act{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:0;background:transparent;color:var(--muted);font:600 .9rem var(--f-body);cursor:pointer}
+.sx-act:hover{background:var(--jade-soft);color:var(--jade)}
+.sx-act.on{background:var(--jade-soft);color:var(--jade)}
+.sx-act span:not(:empty){font-variant-numeric:tabular-nums}
+.sx-reps ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:12px}
+.sx-reps li{display:flex;gap:10px}
+.sx-reps li p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.93rem}
+.sx-reps time{color:var(--muted);font-size:.78rem}
+.sx-rf{display:flex;gap:8px}
+.sx-rf .sx-btn{flex:none}
+.sx-rf input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 .93rem var(--f-body)}
+.sx-empty{text-align:center;color:var(--muted)}.sx-empty p{margin:4px 0}
+.sx-more{justify-self:center}
+.sx-zoom{position:fixed;inset:0;z-index:1000;background:rgb(10 6 6/.9);display:grid;place-items:center;padding:56px 16px 48px}
+.sx-zoom[hidden]{display:none}
+.sx-zoom img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:8px;background:#fff}
+.sx-zoom .x{position:absolute;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#000;font-size:1.6rem;cursor:pointer}
+.sx-zoom a{position:absolute;bottom:14px;color:#fff;font-weight:600}
+
 /* ===== trang bìa: ảnh nền, câu hỏi ở giữa, một nút chính ===== */
 .xcover{position:relative;min-height:clamp(460px,74vh,660px);display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;background:#2a1a1a;isolation:isolate}
 .xcover::before{content:"";position:absolute;inset:-12px;background:url(hero-bg.webp) center/cover no-repeat;z-index:-2}
@@ -1321,7 +1414,7 @@ header.mb .acct-btn.out:hover{color:var(--jade);background:none}
 header.mb #mbSearchBtn{border:0;width:36px;height:36px}
 header.mb #mbSearchBtn svg{width:21px;height:21px}
 .drawer a.on{background:var(--jade-soft);color:var(--jade)}
-@media (max-width:1560px){.mbnav > a,.mbnav .dd > button{padding:0 9px;font-size:.95rem}}
+@media (max-width:1800px){.mbnav > a,.mbnav .dd > button{padding:0 9px;font-size:.95rem}}
 .mbnav .dd:last-child .dd-menu{left:auto;right:0}
 /* màn hình vừa: thanh menu xuống hàng thứ hai thay vì ẩn vào nút ☰ */
 @media (min-width:760px) and (max-width:1339px){
@@ -1336,6 +1429,12 @@ header.mb #mbSearchBtn svg{width:21px;height:21px}
 .mbnav > a.nav-cafe{gap:6px}
 .mbnav > a.nav-cafe::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zm14 1h1.5a2.5 2.5 0 0 1 0 5H17%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27/%3E%3Cpath d=%27M7 2c-1 1.5 1 2.5 0 4M11 2c-1 1.5 1 2.5 0 4%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zm14 1h1.5a2.5 2.5 0 0 1 0 5H17%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27/%3E%3Cpath d=%27M7 2c-1 1.5 1 2.5 0 4M11 2c-1 1.5 1 2.5 0 4%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.8%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:1000px){header.mb .bar{gap:10px;min-height:64px}header.mb .hd-act{gap:2px}}
+@media (min-width:1420px) and (max-width:1980px){header.mb .acct-btn:not(.out){font-size:0;gap:0;padding:4px}header.mb .acct-btn:not(.out) .av{width:30px;height:30px;font-size:.85rem}}
+header.mb .acct-btn:not(.out){max-width:200px;overflow:hidden}
+@media (max-width:480px){header.mb .hd-act:has(.acct-btn.out) .stk-btn{display:none}}
+@media (max-width:370px){header.mb .hd-act{gap:0}header.mb .logo{font-size:.86em}header.mb .wrap{padding-inline:10px}}
+@media (max-width:340px){header.mb .logo{font-size:.76em}header.mb .icbtn{width:34px}}
+@media (max-width:560px){header.mb .acct-btn:not(.out){font-size:0;gap:0;padding:4px}header.mb .acct-btn:not(.out) .av{width:30px;height:30px;font-size:.85rem}}
 @media (max-width:420px){header.mb .logo small{display:none}header.mb .acct-btn.out{font-size:.92rem}}
 
 /* ===== trang chủ kiểu Mandarin Bean: lưới lợi ích + dải giới thiệu có ảnh nền ===== */
@@ -1728,7 +1827,7 @@ body[data-page="gate"] #pgPager{display:none}
 <div class="mb-top"><div class="wrap">
   <span class="tx">Tiếng Trung phồn thể Luyện thi TOCFL cho người Việt</span>
   <span class="vc" id="vcTop" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></span>
-  <span class="tl"><a href="#xephang">Bảng xếp hạng</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cà phê</a><a href="#lienhe">Liên hệ</a><button class="hz-btn hz-mini" type="button" data-hz-keep aria-pressed="false" aria-label="Đang xem chữ phồn thể. Bấm để xem chữ giản thể"><span class="t" lang="zh-Hant">繁</span><span class="s" lang="zh-Hans">简</span></button></span>
+  <span class="tl"><a href="#xephang">Bảng xếp hạng</a><a href="#chiase">Thành tích</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cà phê</a><a href="#lienhe">Liên hệ</a><button class="hz-btn hz-mini" type="button" data-hz-keep aria-pressed="false" aria-label="Đang xem chữ phồn thể. Bấm để xem chữ giản thể"><span class="t" lang="zh-Hant">繁</span><span class="s" lang="zh-Hans">简</span></button></span>
 </div></div>
 <div class="stk-pop" id="stkPop" role="dialog" aria-label="Chuỗi ngày học" hidden></div>
 <script>
@@ -1851,7 +1950,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <div class="dd" data-grp="g2"><button type="button" aria-expanded="false" aria-haspopup="true">Từ vựng<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#baihoc" role="menuitem"><span class="ic" aria-hidden="true">學</span><b>Bài học từ vựng theo cấp</b><small>234 bài, mỗi cấp 20 đến 50 bài</small></a><a href="#khotuvung" role="menuitem"><span class="ic" aria-hidden="true">詞</span><b>Kho từ vựng 8000</b><small>7.517 từ theo cấp, luyện và phân biệt</small></a><a href="#tuvung" role="menuitem"><span class="ic" aria-hidden="true">卡</span><b>Thẻ ghi nhớ</b><small>Ôn từ theo chủ đề</small></a><a href="#doisong" role="menuitem"><span class="ic" aria-hidden="true">話</span><b>Tiếng Trung đời sống</b><small>3.443 câu người Đài hay nói</small></a><a href="#phongian" role="menuitem"><span class="ic" aria-hidden="true">繁</span><b>Phồn thể và giản thể</b><small>Khác nhau về chữ, từ, cách đọc</small></a></div></div>
       <div class="dd" data-grp="g3"><button type="button" aria-expanded="false" aria-haspopup="true">Ngữ pháp<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#nguphap" role="menuitem"><span class="ic" aria-hidden="true">法</span><b>Tất cả điểm ngữ pháp</b><small>496 điểm kèm bài tập</small></a><a href="#nguphap-c1" role="menuitem"><span class="ic" aria-hidden="true">一</span><b>Cấp 1</b><small>15 điểm ngữ pháp, Band A</small></a><a href="#nguphap-c2" role="menuitem"><span class="ic" aria-hidden="true">二</span><b>Cấp 2</b><small>92 điểm ngữ pháp, Band A</small></a><a href="#nguphap-c3" role="menuitem"><span class="ic" aria-hidden="true">三</span><b>Cấp 3</b><small>134 điểm ngữ pháp, Band A</small></a><a href="#nguphap-c4" role="menuitem"><span class="ic" aria-hidden="true">四</span><b>Cấp 4</b><small>149 điểm ngữ pháp, Band B</small></a><a href="#nguphap-c5" role="menuitem"><span class="ic" aria-hidden="true">五</span><b>Cấp 5</b><small>106 điểm ngữ pháp, Band B</small></a><a href="#nguphap-doan" role="menuitem"><span class="ic" aria-hidden="true">文</span><b>Điền đoạn văn</b><small>Bài tổng hợp cuối mỗi cấp</small></a></div></div>
       <div class="dd" data-grp="g4"><button type="button" aria-expanded="false" aria-haspopup="true">Luyện thi<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#dethi" role="menuitem"><span class="ic" aria-hidden="true">構</span><b>Cấu trúc đề TBC và CAT</b><small>Thi phân Band, không phân Band, cách tính điểm</small></a><a href="#thicat" role="menuitem"><span class="ic" aria-hidden="true">機</span><b>Luyện tập trên máy (CAT)</b><small>10 đề, máy tự chọn độ khó</small></a><a href="#khode" role="menuitem"><span class="ic" aria-hidden="true">卷</span><b>Kho đề đọc hiểu</b><small>Đề thi thử có chiến lược</small></a><a href="#b1de" role="menuitem"><span class="ic" aria-hidden="true">B</span><b>Luyện đề theo chủ đề</b><small>B1, B2, C1, mỗi cấp 30 bài</small></a><a href="#thithu" role="menuitem"><span class="ic" aria-hidden="true">試</span><b>Thi thử nhanh</b><small>Chọn từ điền chỗ trống</small></a></div></div>
-      <div class="dd" data-grp="g5"><button type="button" aria-expanded="false" aria-haspopup="true">Thêm<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#xephang" role="menuitem"><span class="ic" aria-hidden="true">榜</span><b>Bảng xếp hạng</b><small>Giờ học, bài tập, điểm thi</small></a><a href="#gopy" role="menuitem"><span class="ic" aria-hidden="true">言</span><b>Góp ý</b><small>Gửi ý kiến cho XING.G</small></a></div></div>
+      <div class="dd" data-grp="g5"><button type="button" aria-expanded="false" aria-haspopup="true">Thêm<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#xephang" role="menuitem"><span class="ic" aria-hidden="true">榜</span><b>Bảng xếp hạng</b><small>Giờ học, bài tập, điểm thi</small></a><a href="#gopy" role="menuitem"><span class="ic" aria-hidden="true">言</span><b>Góp ý</b><small>Gửi ý kiến cho XING.G</small></a><a href="#chiase" role="menuitem"><span class="ic" aria-hidden="true">賀</span><b>Thành tích &amp; Trao đổi</b><small>Khoe điểm TOCFL, hỏi đáp, chia sẻ</small></a></div></div>
       <a href="#moicafe" class="nav-cafe" data-grp="cafe">Cà phê &amp; Liên hệ</a>
       <div class="dd" data-grp="g6"><button type="button" aria-expanded="false" aria-haspopup="true">Vui học<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#truyen" role="menuitem"><span class="ic" aria-hidden="true">書</span><b>Truyện cổ tích</b><small>12 truyện phồn thể A2–B1</small></a><a href="#trasua" role="menuitem"><span class="ic" aria-hidden="true">茶</span><b>Tiệm trà sữa</b><small>Trò chơi pha chế, gọi món</small></a></div></div>
     </nav>
@@ -1883,7 +1982,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
   <h6>04 Luyện thi</h6>
   <a href="#dethi"><span class="dn">4.1</span>Cấu trúc đề TBC và CAT</a><a href="#thicat"><span class="dn">4.2</span>Luyện tập trên máy (CAT)</a><a href="#khode"><span class="dn">4.3</span>Kho đề đọc hiểu</a><a href="#b1de"><span class="dn">4.4</span>Luyện đề theo chủ đề</a><a href="#thithu"><span class="dn">4.5</span>Thi thử nhanh</a>
   <h6>05 Thêm</h6>
-  <a href="#xephang"><span class="dn">5.1</span>Bảng xếp hạng</a><a href="#gopy"><span class="dn">5.2</span>Góp ý</a><a href="#moicafe"><span class="dn">5.3</span>Mời cà phê &amp; Liên hệ</a>
+  <a href="#xephang"><span class="dn">5.1</span>Bảng xếp hạng</a><a href="#gopy"><span class="dn">5.2</span>Góp ý</a><a href="#chiase"><span class="dn">5.3</span>Thành tích &amp; Trao đổi</a><a href="#moicafe"><span class="dn">5.4</span>Mời cà phê &amp; Liên hệ</a>
   <h6>06 Vui học</h6>
   <a href="#truyen"><span class="dn">6.1</span>Truyện cổ tích</a><a href="#trasua"><span class="dn">6.2</span>Trò chơi: Tiệm trà sữa</a>
 </div></div>
@@ -1903,7 +2002,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
           <button type="button" class="gate-btn pri" id="gateUp">Đăng ký miễn phí</button>
           <button type="button" class="gate-btn" id="gateIn">Tôi đã có tài khoản</button>
         </div>
-        <p class="gate-alt">Khi chưa đăng nhập, bạn vẫn xem được <a href="#capdo">Trang chủ</a>, các mục <a href="#baihoc">Từ vựng</a> và mục Thêm (<a href="#xephang">bảng xếp hạng</a>, <a href="#gopy">góp ý</a>, <a href="#moicafe">mời cà phê &amp; liên hệ</a>).</p>
+        <p class="gate-alt">Khi chưa đăng nhập, bạn vẫn xem được <a href="#capdo">Trang chủ</a>, các mục <a href="#baihoc">Từ vựng</a> và mục Thêm (<a href="#xephang">bảng xếp hạng</a>, <a href="#gopy">góp ý</a>, <a href="#chiase">thành tích &amp; trao đổi</a>, <a href="#moicafe">mời cà phê &amp; liên hệ</a>).</p>
       </div>
     </div>
   </section>
@@ -1915,12 +2014,8 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <p class="cv-sub">XING.G sắp xếp bài giảng, từ vựng, ngữ pháp và đề luyện theo đúng cấp độ của bạn. Giải thích bằng tiếng Việt, chữ phồn thể kèm pinyin, học theo lộ trình rõ ràng từng bước.</p>
       <a class="cv-btn" href="#lotrinh">Bắt đầu lộ trình theo cấp độ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M13 8l4 4-4 4"/></svg></a>
       <p class="cv-alt">Chưa biết trình độ? <a href="#thicat">Làm bài kiểm tra trên máy</a> hoặc <a href="#baigiang">xem thư viện bài giảng</a></p>
-      <p class="cv-visit" id="vcHero" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></p>
-    </div>
-  </div>
-  <section class="mv-sec pg-home" id="solieu" aria-label="XING.G bằng con số">
-    <div class="wrap">
-      <figure class="mv-fig">
+      <div class="mv-in" id="solieu">
+        <figure class="mv-fig">
         <p class="mv-say">Chào bạn! Cùng XING.G chinh phục TOCFL nhé 👋</p>
         <img src="linhvat-vit.webp" width="1200" height="961" alt="Linh vật XING.G: chú vịt cầm biển XING.G TOCFL, ôm bạn mèo chạy tới tấm chứng chỉ TOCFL" loading="lazy">
       </figure>
@@ -1930,8 +2025,9 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
         <div><b data-mv-to="496">496</b><span>điểm ngữ pháp kèm bài tập</span></div>
         <div><b data-mv-to="234" data-mv-plus>234+</b><span>bài học từ vựng theo cấp độ</span></div>
       </div>
+      </div>
     </div>
-  </section>
+  </div>
   <section id="khampha" class="pg-home">
     <div class="wrap">
       <h2 class="fe-title">Vì sao nên học cùng XING.G?</h2>
@@ -2637,6 +2733,33 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
     </div>
   </section>
 
+  <section id="chiase">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Thành tích &amp; Trao đổi</div>
+        <h2>Góc khoe điểm TOCFL và hỏi đáp</h2>
+        <p class="lead" style="margin:0">Vừa nhận kết quả TOCFL? Đăng ảnh hoặc tệp PDF bảng điểm để cả lớp cùng chúc mừng. Có thắc mắc khi ôn thi, cứ đặt câu hỏi, bạn học và cô Hạnh sẽ trả lời.</p>
+      </div>
+      <div class="sx-wrap">
+        <div class="sx-main">
+          <div id="sxCompose"></div>
+          <div class="sx-filter" role="group" aria-label="Lọc bài viết">
+            <button type="button" class="chip" data-fk="" aria-pressed="true">Tất cả<span></span></button>
+            <button type="button" class="chip" data-fk="thanhtich" aria-pressed="false">Thành tích<span></span></button>
+            <button type="button" class="chip" data-fk="hoidap" aria-pressed="false">Hỏi đáp<span></span></button>
+            <button type="button" class="chip" data-fk="chiase" aria-pressed="false">Chia sẻ<span></span></button>
+          </div>
+          <div id="sxFeed" aria-live="polite"></div>
+          <button type="button" class="sx-btn sx-more" id="sxMore" hidden>Xem thêm bài cũ hơn</button>
+        </div>
+        <aside class="lb-card sx-side">
+          <h3>Quy tắc của góc trao đổi</h3>
+          <small><b>Bảo vệ thông tin cá nhân:</b> che số báo danh, số hộ chiếu/CCCD và ngày sinh trên bảng điểm trước khi đăng.<br><b>Tôn trọng:</b> trao đổi lịch sự, không quảng cáo, không đăng đề thi thật.<br><b>Tệp được nhận:</b> ảnh JPG, PNG, WEBP hoặc PDF, tối đa 3 tệp mỗi bài, mỗi tệp 5 MB.<br><b>Gỡ bài:</b> bạn tự xoá được bài và bình luận của mình. Bài vi phạm sẽ bị cô Hạnh ẩn.</small>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <section id="moicafe">
     <div class="wrap">
       <div class="head">
@@ -2699,7 +2822,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
     <div><h6>Học liệu</h6><a href="#lotrinh">Lộ trình học</a><a href="#baigiang">Bài giảng</a><a href="#baihoc">Bài học từ vựng</a><a href="#nguphap">Ngữ pháp</a><a href="#khotuvung">Kho từ vựng</a><a href="#tuvung">Thẻ ghi nhớ</a><a href="#doisong">Đời sống</a><a href="#tailieu">Tài liệu giáo trình</a></div>
     <div><h6>Luyện thi</h6><a href="#b1de">Luyện đề theo chủ đề</a><a href="#khode">Kho đề thi</a><a href="#thicat">Thi trên máy</a><a href="#thithu">Thi thử nhanh</a><a href="#dethi">Cấu trúc đề</a></div>
     <div><h6>Vui học</h6><a href="#truyen">Truyện cổ tích</a><a href="#trasua">Tiệm trà sữa</a></div>
-    <div><h6>Cộng đồng</h6><a href="#xephang">Bảng xếp hạng</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cô Hạnh ly cà phê</a><a href="#lienhe">Liên hệ: TikTok, Facebook</a><a href="tai-ve.html" id="zipLink" hidden>Tải trang về máy (ZIP)</a><script>setTimeout(function(){try{if(window.claude)document.getElementById('zipLink').hidden=false}catch(e){}},1500)</script></div>
+    <div><h6>Cộng đồng</h6><a href="#xephang">Bảng xếp hạng</a><a href="#chiase">Thành tích &amp; Trao đổi</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cô Hạnh ly cà phê</a><a href="#lienhe">Liên hệ: TikTok, Facebook</a><a href="tai-ve.html" id="zipLink" hidden>Tải trang về máy (ZIP)</a><script>setTimeout(function(){try{if(window.claude)document.getElementById('zipLink').hidden=false}catch(e){}},1500)</script></div>
   </div>
   <div class="bot"><div class="wrap"><span>© 2026 XING.G TOCFL Khum?</span><span class="vc" id="vcFoot" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></span><span>Chữ phồn thể Đài Loan</span></div></div>
 </footer>
@@ -5031,7 +5154,7 @@ const MAP=[
   {g:"g2",no:"02",name:"Từ vựng",han:"詞",desc:"234 bài học từ vựng theo cấp, kho 7.517 từ TOCFL, thẻ ghi nhớ và 3.443 câu người Đài Loan nói hằng ngày.",secs:[["baihoc","2.1","Bài học từ vựng"],["khotuvung","2.2","Kho từ vựng 8000"],["tuvung","2.3","Thẻ ghi nhớ"],["doisong","2.4","Tiếng Trung đời sống"],["phongian","2.5","Phồn thể và giản thể"]]},
   {g:"g3",no:"03",name:"Ngữ pháp",han:"法",desc:"496 điểm ngữ pháp theo 華語文能力基準, có ví dụ, câu hỏi, sắp xếp câu và dịch.",secs:[["nguphap","3.1","Ngữ pháp theo cấp"]]},
   {g:"g4",no:"04",name:"Luyện thi",han:"考",desc:"Hiểu cấu trúc đề, luyện trên máy theo hình thức CAT, làm đề đọc hiểu rồi thi thử.",secs:[["dethi","4.1","Cấu trúc đề TBC và CAT"],["thicat","4.2","Luyện tập trên máy (CAT)"],["khode","4.3","Kho đề đọc hiểu"],["b1de","4.4","Luyện đề theo chủ đề"],["thithu","4.5","Thi thử nhanh"]]},
-  {g:"g5",no:"05",name:"Thêm",han:"友",desc:"Bảng xếp hạng học viên, hộp thư góp ý, mời cà phê và liên hệ với cô Hạnh.",secs:[["xephang","5.1","Bảng xếp hạng"],["gopy","5.2","Góp ý"],["moicafe","5.3","Mời cà phê & Liên hệ"]]},
+  {g:"g5",no:"05",name:"Thêm",han:"友",desc:"Bảng xếp hạng học viên, hộp thư góp ý, góc khoe thành tích TOCFL, mời cà phê và liên hệ với cô Hạnh.",secs:[["xephang","5.1","Bảng xếp hạng"],["gopy","5.2","Góp ý"],["chiase","5.3","Thành tích & Trao đổi"],["moicafe","5.4","Mời cà phê & Liên hệ"]]},
   {g:"g6",no:"06",name:"Vui học",han:"樂",desc:"Vừa học vừa chơi: truyện cổ tích thế giới bằng tiếng Trung phồn thể và trò chơi tiệm trà sữa Đài Loan.",secs:[["truyen","6.1","Truyện cổ tích"],["trasua","6.2","Trò chơi: Tiệm trà sữa"]]}
 ];
 const ORDER=[]; MAP.forEach(g=>g.secs.forEach(s=>ORDER.push({id:s[0],no:s[1],t:s[2],g})));
@@ -5281,3 +5404,4 @@ if(location.hash&&cur!=="home"){ window.scrollTo(0,0); const h=location.hash.sli
   setTimeout(()=>{ const el=card.querySelector("[data-mv-live]"); if(el&&live==null&&el.textContent==="…"){ el.removeAttribute("data-mv-live"); el.nextElementSibling.textContent="câu người Đài Loan nói hằng ngày"; run(el,3443); } },12000);
 })();
 </script>
+<script src="xingg-chiase.js" defer></script>
