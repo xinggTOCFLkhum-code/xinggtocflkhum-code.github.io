@@ -1707,6 +1707,19 @@ svg.ex .off{fill:#D8D0CE}svg.ex .on{fill:#D7261E}
 .dt-lt{font:500 1.05rem/1.6 var(--f-han)}
 .dt-list b{font:800 1.15rem var(--f-display)}.dt-list b.hi{color:#1E8A4C}.dt-list b.md{color:#C77700}.dt-list b.lo{color:#D11A1A}.dt-list b.na{color:var(--muted);font-size:.85rem;font-weight:600}
 .dt-endnav{grid-column:1/-1}
+.dt-lv{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.dt-lv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.dt-lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dt-essays{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.dt-essay{display:grid;gap:4px;align-content:start;text-align:left;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--f-body)}
+.dt-essay:hover{border-color:var(--jade)}
+.dt-essay small{color:var(--jade);font-weight:700;font-size:.74rem}
+.dt-essay b{font:700 1.15rem/1.4 var(--f-han)}.dt-essay span{color:var(--muted);font-size:.86rem}
+.dt-essay em{font-style:normal;font-size:.78rem;color:var(--muted);margin-top:4px}
+.dt-essay-full{grid-column:1/-1;width:100%;display:grid;gap:10px;text-align:left}
+.dt-essay-full p{margin:0;padding:12px 14px 12px 58px;position:relative;border-radius:12px;background:var(--bg);font:500 1.08rem/1.85 var(--f-han)}
+.dt-ps{position:absolute;left:12px;top:12px;display:grid;place-items:center;width:36px;height:28px;border-radius:8px;font:800 .85rem var(--f-body);color:#fff;background:var(--muted)}
+.dt-ps.hi{background:#1E8A4C}.dt-ps.md{background:#C77700}.dt-ps.lo{background:#D11A1A}
 .dt-fine{margin:16px 0 0;font-size:.78rem;color:var(--muted);max-width:90ch}
 
 /* ===== trang bìa: ảnh nền, câu hỏi ở giữa, một nút chính ===== */
@@ -3089,7 +3102,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <div class="head">
         <div class="eyebrow">朗讀練習　Luyện đọc thành tiếng</div>
         <h2>Đọc to, máy chấm phát âm</h2>
-        <p class="lead" style="margin:0">Chọn cấp độ rồi luyện một lượt 6 câu, câu sau khó hơn câu trước. Bấm 🎙 và đọc to từng câu. Đọc xong, chữ đọc đúng hiện màu xanh, chữ đọc sai hoặc bỏ sót hiện màu đỏ, kèm điểm trên thang 100. Bấm vào chữ đỏ để nghe lại cách đọc chuẩn giọng Đài Loan.</p>
+        <p class="lead" style="margin:0">Chọn cấp độ rồi luyện một lượt 6 câu, câu sau khó hơn câu trước, hoặc chọn đọc cả một bài văn 500–900 chữ. Bấm 🎙 và đọc to từng câu. Đọc xong, chữ đọc đúng hiện màu xanh, chữ đọc sai hoặc bỏ sót hiện màu đỏ, kèm điểm trên thang 100. Bấm vào chữ đỏ để nghe lại cách đọc chuẩn giọng Đài Loan.</p>
       </div>
       <div class="hc-bands dt-lv" role="group" aria-label="Chọn cấp độ"></div>
       <div class="dt-body"></div>

@@ -11,7 +11,8 @@
   var LEVELS = [
     { k: "so", name: "Sơ cấp", sub: "Câu ngắn A1–A2" },
     { k: "trung", name: "Trung cấp", sub: "Câu ví dụ B1–B2" },
-    { k: "cao", name: "Cao cấp", sub: "Đoạn văn C1–C2" },
+    { k: "cao", name: "Cao cấp", sub: "Đoạn văn dài C1–C2" },
+    { k: "van", name: "Bài văn", sub: "500–900 chữ, đọc từng đoạn" },
     { k: "tu", name: "Tự nhập", sub: "Dán văn bản của bạn" }
   ];
   var ROUND = 6;
@@ -51,7 +52,7 @@
     if (lv === "cao") return Promise.all([load("vanhoa-data.js"), load("dochieu-data.js"), load("chudec1-data.js")]).then(function () {
       var out = [];
       [["VANHOA", "Văn hóa Đài Loan"], ["DOCHIEU", "Đọc hiểu nâng cao"], ["CHUDEC1", "Đọc hiểu và ngữ pháp C1"]].forEach(function (d) {
-        (window[d[0]] || []).forEach(function (l) { l.p.forEach(function (p) { chunks(p, 90).forEach(function (c) { if (okText(c) && c.length >= 25) out.push({ t: c, vi: "", src: d[1] + ", bài " + l.n + ": " + l.t }); }); }); });
+        (window[d[0]] || []).forEach(function (l) { l.p.forEach(function (p) { chunks(p, 240).forEach(function (c) { if (okText(c) && c.length >= 60) out.push({ t: c, vi: "", src: d[1] + ", bài " + l.n + ": " + l.t }); }); }); });
       });
       return (POOLS.cao = out);
     });
@@ -79,11 +80,12 @@
       b.innerHTML = '<div class="dt-card"><label class="dt-own"><span>Dán hoặc gõ đoạn văn tiếng Trung (chữ phồn thể hoặc giản thể, tối đa 200 chữ)</span><textarea data-dtown maxlength="400" placeholder="例如：我每天早上搭捷運去學校。">' + esc(st.own) + '</textarea></label><div class="ch-nav"><button type="button" class="sx-btn pri" data-dtuse>Dùng đoạn này</button></div><p class="dt-note">Văn bản chỉ dùng trên máy của bạn, không gửi đi đâu.</p></div>';
       return;
     }
+    if (st.lv === "van" && !st.item) { renderEssays(); return; }
     if (!st.item) { b.innerHTML = '<p class="sx-note">Đang chuẩn bị bài đọc…</p>'; pick(); return; }
     var it = st.item, r = st.result;
     var textHtml = r ? r.html : esc(it.t);
     b.innerHTML = '<div class="dt-card' + (st.recording ? " rec" : "") + '">' +
-      (st.round && st.lv !== "tu" ? '<div class="dt-prog"><span>Câu ' + (st.round.k + 1) + " / " + st.round.items.length + '</span><i>' + st.round.items.map(function (x, i) { var sc = st.round.scores[i]; return '<em class="' + (i === st.round.k ? "cur" : sc == null ? "" : sc >= 75 ? "hi" : sc >= 50 ? "md" : "lo") + '"></em>'; }).join("") + '</i><small>Câu sau khó hơn câu trước</small></div>' : "") +
+      (st.round && st.lv !== "tu" ? '<div class="dt-prog"><span>' + (st.round.essay ? "Đoạn " : "Câu ") + (st.round.k + 1) + " / " + st.round.items.length + '</span><i>' + st.round.items.map(function (x, i) { var sc = st.round.scores[i]; return '<em class="' + (i === st.round.k ? "cur" : sc == null ? "" : sc >= 75 ? "hi" : sc >= 50 ? "md" : "lo") + '"></em>'; }).join("") + '</i><small>' + (st.round.essay ? esc(st.round.essay.t) : "Câu sau khó hơn câu trước") + "</small></div>" : "") +
       '<div class="dt-src"><small>' + esc(it.src || "Văn bản của bạn") + "</small>" + (BEST[key(it.t)] != null ? '<small class="dt-best">Điểm cao nhất: ' + BEST[key(it.t)] + "</small>" : "") + "</div>" +
       '<p class="dt-text" lang="zh-Hant">' + textHtml + "</p>" +
       (it.vi && !st.recording ? '<p class="dt-vi">' + esc(it.vi) + "</p>" : "") +
@@ -92,7 +94,7 @@
       (st.recording ? '<button type="button" class="sx-btn pri dt-mic on" data-dtstop>⏹ Đọc xong</button>'
         : '<button type="button" class="sx-btn pri dt-mic" data-dtstart>🎙 ' + (r ? "Đọc lại" : "Bắt đầu đọc") + "</button>" +
           '<button type="button" class="sx-btn" data-dtsay>' + SPK + " Nghe mẫu</button>" +
-          (st.lv === "tu" ? '<button type="button" class="sx-btn" data-dtnext>✎ Nhập đoạn khác</button>' : r ? '<button type="button" class="sx-btn pri dt-go" data-dtgo>' + (st.round.k + 1 < st.round.items.length ? "Câu tiếp →" : "Xem tổng kết") + "</button>" : '<button type="button" class="sx-btn" data-dtgo>Bỏ qua câu này</button>')) +
+          (st.lv === "tu" ? '<button type="button" class="sx-btn" data-dtnext>✎ Nhập đoạn khác</button>' : r ? '<button type="button" class="sx-btn pri dt-go" data-dtgo>' + (st.round.k + 1 < st.round.items.length ? (st.round.essay ? "Đoạn tiếp →" : "Câu tiếp →") : "Xem tổng kết") + "</button>" : '<button type="button" class="sx-btn" data-dtgo>' + (st.round.essay ? "Bỏ qua đoạn này" : "Bỏ qua câu này") + "</button>")) +
       "</div></div>" + (r ? resultHtml(r) : '<p class="dt-note">Bấm 🎙, đọc to và rõ ràng cả đoạn, rồi bấm ⏹ Đọc xong. Lần đầu dùng, trình duyệt sẽ hỏi quyền dùng micro, bạn bấm Cho phép.</p>');
   }
   function resultHtml(r) {
@@ -124,7 +126,7 @@
         seen[it.t] = 1; items.push(it);
       }
       items.sort(function (a, b) { return hanLen(a.t) - hanLen(b.t); });
-      st.round = { items: items, k: 0, scores: [] };
+      st.round = { items: items, k: 0, scores: [], html: [] };
       st.item = items[0]; st.result = null; render();
     }).catch(function () { $(".dt-body").innerHTML = '<p class="sx-note">Chưa tải được bài đọc. Kiểm tra mạng rồi tải lại trang nhé.</p>'; });
   }
@@ -132,21 +134,56 @@
     var R = st.round; if (!R) return;
     if (st.recording) { st.recording = false; try { st.rec && st.rec.abort(); } catch (e) {} }
     st.recId = (st.recId || 0) + 1;
-    if (st.result) R.scores[R.k] = st.result.score;
+    if (st.result) { R.scores[R.k] = st.result.score; R.html[R.k] = st.result.html; }
     R.k++;
     if (R.k >= R.items.length) { st.item = null; st.result = null; renderSummary(); return; }
     st.item = R.items[R.k]; st.result = null; render();
     var c = root.querySelector(".dt-card"); if (c && c.getBoundingClientRect().top < 60) c.scrollIntoView({ block: "start", behavior: "smooth" });
   }
+  var LVNAME = { so: "Sơ cấp", trung: "Trung cấp", cao: "Cao cấp" };
+  function renderEssays() {
+    var b = $(".dt-body");
+    b.innerHTML = '<p class="sx-note">Đang tải bài văn…</p>';
+    load("docto-van.js").then(function () {
+      var E = window.DOCTOVAN || [];
+      b.innerHTML = '<p class="dt-note">Chọn một bài văn. Bạn đọc lần lượt từng đoạn, máy chấm từng đoạn, hết bài có điểm tổng. Chủ đề lấy theo phần Bài giảng.</p>' +
+        ["so", "trung", "cao"].map(function (lv) {
+          return '<h4 class="vh-sub">' + LVNAME[lv] + '</h4><div class="dt-essays">' + E.map(function (e, i) {
+            if (e.lv !== lv) return "";
+            var n = e.p.join("").length, best = BEST["van" + i];
+            return '<button type="button" class="dt-essay" data-dtessay="' + i + '"><small>' + esc(e.topic) + '</small><b lang="zh-Hant">' + esc(e.t) + "</b><span>" + esc(e.vi) + '</span><em>' + n + " chữ, " + e.p.length + " đoạn" + (best != null ? ", điểm cao nhất " + best : "") + "</em></button>";
+          }).join("") + "</div>";
+        }).join("");
+    }).catch(function () { b.innerHTML = '<p class="sx-note">Chưa tải được bài văn. Kiểm tra mạng rồi tải lại trang nhé.</p>'; });
+  }
+  function startEssay(i) {
+    var e = window.DOCTOVAN[i];
+    var items = e.p.map(function (p, k) { return { t: p, vi: "", src: LVNAME[e.lv] + ", bài văn: " + e.t + " (đoạn " + (k + 1) + "/" + e.p.length + ")" }; });
+    st.round = { items: items, k: 0, scores: [], html: [], essay: e, ei: i };
+    st.item = items[0]; st.result = null; render();
+  }
+  function renderEssaySummary() {
+    var R = st.round, e = R.essay, wsum = 0, ssum = 0, cnt = 0;
+    R.items.forEach(function (it, i) { var sc = R.scores[i]; if (sc == null) return; var w = (it.t.match(/[\u3400-\u9fff]/g) || []).length; wsum += w; ssum += sc * w; cnt++; });
+    var avg = wsum ? Math.round(ssum / wsum) : 0, cls = avg >= 90 ? "a" : avg >= 75 ? "b" : avg >= 50 ? "c" : "d";
+    if (cnt === R.items.length && (BEST["van" + R.ei] == null || avg > BEST["van" + R.ei])) { BEST["van" + R.ei] = avg; try { localStorage.setItem("xingg-docto", JSON.stringify(BEST)); } catch (x) {} }
+    try { if (avg >= 80 && cnt === R.items.length && window.XACC) XACC.done("docto-van" + R.ei); } catch (x) {}
+    $(".dt-body").innerHTML = '<div class="dt-res dt-final"><div class="dt-score s-' + cls + '" style="--p:' + avg + '"><b>' + avg + '</b><small>/100</small></div>' +
+      '<div class="dt-sum"><p class="dt-msg" lang="zh-Hant">' + esc(e.t) + '</p><p class="dt-note">' + (avg >= 90 ? "Xuất sắc! Bạn đọc cả bài rất chuẩn." : avg >= 75 ? "Tốt lắm! Bạn đọc bài khá chuẩn." : avg >= 50 ? "Khá. Luyện lại các đoạn điểm thấp nhé." : "Cần luyện thêm. Hãy nghe mẫu từng đoạn rồi đọc chậm, rõ từng chữ.") + " Điểm tổng tính theo số chữ của " + cnt + "/" + R.items.length + " đoạn đã đọc.</p></div>" +
+      '<div class="dt-essay-full" lang="zh-Hant">' + R.items.map(function (it, i) { var sc = R.scores[i]; return '<p><span class="dt-ps ' + (sc == null ? "na" : sc >= 75 ? "hi" : sc >= 50 ? "md" : "lo") + '">' + (sc == null ? "–" : sc) + "</span>" + (R.html[i] || esc(it.t)) + "</p>"; }).join("") + "</div>" +
+      '<div class="ch-nav dt-endnav"><button type="button" class="sx-btn pri" data-dtagain>Đọc lại bài này</button><button type="button" class="sx-btn" data-dtnew>Chọn bài khác</button></div></div>';
+  }
   function renderSummary() {
-    var R = st.round, done = R.scores.filter(function (x) { return x != null; });
+    var R = st.round;
+    if (R.essay) return renderEssaySummary();
+    var done = R.scores.filter(function (x) { return x != null; });
     var avg = done.length ? Math.round(done.reduce(function (a, b) { return a + b; }, 0) / done.length) : 0;
     var cls = avg >= 90 ? "a" : avg >= 75 ? "b" : avg >= 50 ? "c" : "d";
     try { if (avg >= 80 && window.XACC) XACC.done("docto-" + st.lv); } catch (e) {}
     $(".dt-body").innerHTML = '<div class="dt-res dt-final"><div class="dt-score s-' + cls + '" style="--p:' + avg + '"><b>' + avg + '</b><small>/100</small></div>' +
       '<div class="dt-sum"><p class="dt-msg">' + (avg >= 90 ? "Xuất sắc! Bạn đọc rất chuẩn cả lượt." : avg >= 75 ? "Tốt lắm! Lượt này bạn đọc khá chuẩn." : avg >= 50 ? "Khá. Luyện thêm các câu điểm thấp nhé." : "Cần luyện thêm. Hãy nghe mẫu trước rồi đọc chậm, rõ từng chữ.") + "</p><p class=\"dt-note\">Điểm trung bình " + done.length + "/" + R.items.length + " câu, xếp từ dễ đến khó.</p></div>" +
       '<ol class="dt-list">' + R.items.map(function (it, i) { var sc = R.scores[i]; return '<li><span class="dt-n">' + (i + 1) + '</span><span class="dt-lt" lang="zh-Hant">' + esc(it.t) + '</span><b class="' + (sc == null ? "na" : sc >= 75 ? "hi" : sc >= 50 ? "md" : "lo") + '">' + (sc == null ? "bỏ qua" : sc) + "</b></li>"; }).join("") + "</ol>" +
-      '<div class="ch-nav dt-endnav"><button type="button" class="sx-btn pri" data-dtnew>Làm lượt mới</button>' + (st.lv !== "cao" ? '<button type="button" class="sx-btn" data-dtup>Lên cấp khó hơn →</button>' : "") + "</div></div>";
+      '<div class="ch-nav dt-endnav"><button type="button" class="sx-btn pri" data-dtnew>Làm lượt mới</button>' + '<button type="button" class="sx-btn" data-dtup>' + (st.lv === "cao" ? "Thử đọc bài văn →" : "Lên cấp khó hơn →") + "</button>" + "</div></div>";
   }
 
   /* ---------- ghi âm & nhận dạng ---------- */
@@ -264,8 +301,10 @@
     if (t.dataset.dtsayw) { say(t.dataset.dtsayw, 0.7); return; }
     if (t.hasAttribute("data-dtnext")) { st.item = null; st.result = null; render(); return; }
     if (t.hasAttribute("data-dtgo")) { nextItem(); return; }
+    if (t.dataset.dtessay != null) { startEssay(+t.dataset.dtessay); return; }
+    if (t.hasAttribute("data-dtagain")) { startEssay(st.round.ei); return; }
     if (t.hasAttribute("data-dtnew")) { st.item = null; st.round = null; render(); return; }
-    if (t.hasAttribute("data-dtup")) { var order = ["so", "trung", "cao"]; st.lv = order[Math.min(2, order.indexOf(st.lv) + 1)]; st.item = null; st.round = null; render(); return; }
+    if (t.hasAttribute("data-dtup")) { var order = ["so", "trung", "cao", "van"]; st.lv = order[Math.min(3, order.indexOf(st.lv) + 1)]; st.item = null; st.round = null; render(); return; }
     if (t.hasAttribute("data-dtuse")) {
       var v = (root.querySelector("[data-dtown]").value || "").trim(); st.own = v;
       var cnt = (v.match(/[㐀-鿿]/g) || []).length;
