@@ -9,9 +9,9 @@
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var HAN = /[㐀-鿿豈-﫿]/;
   var LEVELS = [
-    { k: "so", name: "Sơ cấp", sub: "Câu ngắn A1–A2" },
-    { k: "trung", name: "Trung cấp", sub: "Câu ví dụ B1–B2" },
-    { k: "cao", name: "Cao cấp", sub: "Đoạn văn dài C1–C2" },
+    { k: "so", name: "Sơ cấp", sub: "Câu 5–40 chữ" },
+    { k: "trung", name: "Trung cấp", sub: "Đoạn văn 50–120 chữ" },
+    { k: "cao", name: "Cao cấp", sub: "Đoạn văn 120–300 chữ" },
     { k: "van", name: "Bài văn", sub: "500–900 chữ, đọc từng đoạn" },
     { k: "tu", name: "Tự nhập", sub: "Dán văn bản của bạn" }
   ];
@@ -35,25 +35,37 @@
     if (cur) out.push(cur);
     return out;
   }
+  function sentences(p) { return p.match(/[^。！？]+[。！？」』]*/g) || [p]; }
   function pool(lv) {
     if (POOLS[lv]) return Promise.resolve(POOLS[lv]);
-    if (lv === "so") return load("chuhan-data.js").then(function () {
+    var add = function (out, t, src, min, max) { var n = hanLen(t); if (okText(t) && n >= min && n <= max) out.push({ t: t.trim(), vi: "", src: src }); };
+    if (lv === "so") return Promise.all([load("chuhan-data.js"), load("docto-van.js")]).then(function () {
       var out = [];
       window.CHUHAN.forEach(function (b) { b.ls.forEach(function (l) { l.cs.forEach(function (c) { if (c.ex && okText(c.ex[0])) out.push({ t: c.ex[0], vi: c.ex[2] || "", src: "Câu chuyện chữ Hán, Tập " + b.b }); }); }); });
+      // câu dài hơn lấy từ các bài văn sơ cấp (1–2 câu, tối đa khoảng 40 chữ)
+      (window.DOCTOVAN || []).forEach(function (e) { if (e.lv !== "so") return; e.p.forEach(function (p) { chunks(p, 45).forEach(function (c) { add(out, c, "Bài văn sơ cấp: " + e.t, 12, 42); }); }); });
       return (POOLS.so = out);
     });
-    if (lv === "trung") return Promise.all([load("vanhoa-data.js"), load("dochieu-data.js")]).then(function () {
+    if (lv === "trung") return Promise.all([load("docto-van.js"), load("vanhoa-data.js")]).then(function () {
       var out = [];
-      [["VANHOA", "Văn hóa Đài Loan"], ["DOCHIEU", "Đọc hiểu nâng cao"]].forEach(function (d) {
-        (window[d[0]] || []).forEach(function (l) { l.w.forEach(function (w) { if (okText(w[4]) && w[4].length <= 40) out.push({ t: w[4], vi: "", src: d[1] + ", bài " + l.n + " (từ " + w[0] + ")" }); }); });
-      });
+      (window.DOCTOVAN || []).forEach(function (e) { if (e.lv === "cao") return; e.p.forEach(function (p) { add(out, p, "Bài văn " + (e.lv === "so" ? "sơ cấp" : "trung cấp") + ": " + e.t, 50, 125); chunks(p, 80).forEach(function (c) { add(out, c, "Bài văn " + (e.lv === "so" ? "sơ cấp" : "trung cấp") + ": " + e.t, 50, 125); }); }); });
+      (window.VANHOA || []).forEach(function (l) { l.p.forEach(function (p) { chunks(p, 90).forEach(function (c) { add(out, c, "Văn hóa Đài Loan, bài " + l.n + ": " + l.t, 50, 110); }); }); });
+      var seen = {}; out = out.filter(function (x) { if (seen[x.t]) return false; seen[x.t] = 1; return true; });
       return (POOLS.trung = out);
     });
-    if (lv === "cao") return Promise.all([load("vanhoa-data.js"), load("dochieu-data.js"), load("chudec1-data.js")]).then(function () {
+    if (lv === "cao") return Promise.all([load("docto-van.js"), load("vanhoa-data.js"), load("dochieu-data.js"), load("chudec1-data.js")]).then(function () {
       var out = [];
       [["VANHOA", "Văn hóa Đài Loan"], ["DOCHIEU", "Đọc hiểu nâng cao"], ["CHUDEC1", "Đọc hiểu và ngữ pháp C1"]].forEach(function (d) {
-        (window[d[0]] || []).forEach(function (l) { l.p.forEach(function (p) { chunks(p, 240).forEach(function (c) { if (okText(c) && c.length >= 60) out.push({ t: c, vi: "", src: d[1] + ", bài " + l.n + ": " + l.t }); }); }); });
+        (window[d[0]] || []).forEach(function (l) {
+          var src = d[1] + ", bài " + l.n + ": " + l.t;
+          l.p.forEach(function (p, i) {
+            if (hanLen(p) <= 300) add(out, p, src, 120, 300); else chunks(p, 260).forEach(function (c) { add(out, c, src, 120, 300); });
+            // ghép hai đoạn liền nhau thành đoạn dài 220–300 chữ
+            if (l.p[i + 1]) add(out, p + "\n" + l.p[i + 1], src, 220, 300);
+          });
+        });
       });
+      (window.DOCTOVAN || []).forEach(function (e) { if (e.lv === "cao") e.p.forEach(function (p, i) { add(out, p, "Bài văn cao cấp: " + e.t, 120, 300); if (e.p[i + 1]) add(out, p + "\n" + e.p[i + 1], "Bài văn cao cấp: " + e.t, 220, 300); }); });
       return (POOLS.cao = out);
     });
     return Promise.resolve([]);
@@ -116,15 +128,20 @@
   function pick() {
     pool(st.lv).then(function (P) {
       if (!P.length) { $(".dt-body").innerHTML = '<p class="sx-note">Chưa tải được bài đọc. Bạn tải lại trang thử nhé.</p>'; return; }
-      // chia kho theo độ dài thành 6 nấc, mỗi nấc lấy 1 câu: câu sau khó hơn câu trước
-      var sorted = P.slice().sort(function (a, b) { return hanLen(a.t) - hanLen(b.t); });
+      // mỗi vị trí trong lượt có một khung độ dài riêng: câu sau dài và khó hơn câu trước
+      var RANGES = {
+        so: [[5, 8], [8, 12], [12, 18], [18, 25], [25, 33], [33, 42]],
+        trung: [[50, 60], [60, 70], [70, 80], [80, 92], [92, 108], [108, 125]],
+        cao: [[120, 140], [140, 165], [165, 190], [190, 220], [220, 260], [260, 300]]
+      }[st.lv];
       var items = [], seen = {};
-      for (var q = 0; q < ROUND; q++) {
-        var lo = Math.floor(sorted.length * q / ROUND), hi = Math.max(lo + 1, Math.floor(sorted.length * (q + 1) / ROUND));
-        var tries = 0, it;
-        do { it = sorted[lo + Math.floor(Math.random() * (hi - lo))]; } while (seen[it.t] && ++tries < 20);
+      RANGES.forEach(function (rg) {
+        var mid = (rg[0] + rg[1]) / 2;
+        var cand = P.filter(function (x) { var n = hanLen(x.t); return n >= rg[0] && n <= rg[1] && !seen[x.t]; });
+        if (!cand.length) cand = P.filter(function (x) { return !seen[x.t]; }).sort(function (a, b) { return Math.abs(hanLen(a.t) - mid) - Math.abs(hanLen(b.t) - mid); }).slice(0, 5);
+        var it = cand[Math.floor(Math.random() * cand.length)];
         seen[it.t] = 1; items.push(it);
-      }
+      });
       items.sort(function (a, b) { return hanLen(a.t) - hanLen(b.t); });
       st.round = { items: items, k: 0, scores: [], html: [] };
       st.item = items[0]; st.result = null; render();
@@ -243,6 +260,7 @@
   }
   function same(a, b) {
     if (a === b) return true;
+    if (/[〇零]/.test(a) && /[〇零]/.test(b)) return true;
     var na = norm(a), nb = norm(b);
     if (na === nb) return true;
     // đồng âm (cùng thanh điệu) thì tính là đọc đúng: máy chỉ chọn nhầm chữ viết
@@ -253,10 +271,32 @@
     if (st.result) return;
     Promise.all([load("opencc-t2cn.js").catch(function () {}), load("pinyin-pro.min.js").catch(function () {})]).then(grade, grade);
   }
+  /* máy nhận dạng hay trả về chữ số (2001年, 30) — đổi sang chữ Hán để so với văn bản */
+  var DG = "〇一二三四五六七八九";
+  function readNum(n) {
+    n = parseInt(n, 10); if (isNaN(n)) return "";
+    if (n === 0) return "零";
+    var units = ["", "十", "百", "千"], out = "", s = String(n);
+    if (n >= 100000000) return s.split("").map(function (d) { return DG[+d]; }).join("");
+    if (n >= 10000) { var hi = Math.floor(n / 10000), lo = n % 10000; return readNum(hi) + "萬" + (lo ? (lo < 1000 ? "零" : "") + readNum(lo) : ""); }
+    var zero = false;
+    for (var i = 0; i < s.length; i++) {
+      var d = +s[i], u = units[s.length - 1 - i];
+      if (d === 0) { zero = true; continue; }
+      if (zero && out) out += "零"; zero = false;
+      out += (d === 1 && u === "十" && i === 0 ? "" : DG[d]) + u;
+    }
+    return out;
+  }
+  function numToHan(t) {
+    return String(t).replace(/(\d+)(?=\s*年)/g, function (m) { return m.length >= 3 ? m.split("").map(function (d) { return DG[+d]; }).join("") : readNum(m); })
+      .replace(/\d+(\.\d+)?/g, function (m) { var p = m.split("."); return readNum(p[0]) + (p[1] ? "點" + p[1].split("").map(function (d) { return DG[+d]; }).join("") : ""); })
+      .replace(/%/g, "");
+  }
   function grade() {
     if (st.result || !st.item || st.item !== st.recItem) return;
     st.recording = false;
-    var it = st.item, heard = (st.finals + st.interim).trim();
+    var it = st.item, heard = numToHan((st.finals + st.interim).trim());
     var T = Array.prototype.filter.call(it.t, function (c) { return HAN.test(c); });
     var H = Array.prototype.filter.call(heard, function (c) { return HAN.test(c); });
     var n = T.length, m = H.length, D = [], i, j;
