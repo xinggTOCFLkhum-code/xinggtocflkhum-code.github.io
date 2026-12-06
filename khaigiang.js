@@ -21,8 +21,10 @@
     var K = window.KHAIGIANG || { lop: [] }, L = K.lop || [];
     var next = L.filter(function (c) { var d = dateObj(c.khaiGiang); return d && daysTo(d) >= 0 && c.trangThai !== "du"; }).sort(function (a, b) { return dateObj(a.khaiGiang) - dateObj(b.khaiGiang); })[0];
     var open = L.filter(function (c) { return c.trangThai === "tuyen" || c.trangThai === "sap"; }).length;
+    var TS = K.tuyenSinh || null, reg = K.dangKy || "#moicafe", ext = K.dangKy ? ' target="_blank" rel="noopener"' : "";
     root.innerHTML =
-      '<div class="kg-hero"><div><span class="kg-k">Khoá mới</span><b>' + (next ? "Lớp " + E(next.ma) + " khai giảng sau " + daysTo(dateObj(next.khaiGiang)) + " ngày" : open + " lớp đang nhận đăng ký") + "</b><span>" + (next ? fmt(dateObj(next.khaiGiang)) + ", " + E(next.ten) : "Lịch học buổi tối, học trực tuyến, lớp nhỏ tối đa 6 người.") + '</span></div><a class="btn kg-cta" href="' + (K.dangKy || "#moicafe") + '"' + (K.dangKy ? ' target="_blank" rel="noopener"' : "") + ">Đăng ký giữ chỗ</a></div>" +
+      (TS ? '<div class="ts-top"><div class="ts-txt"><span class="ts-pill">' + E(TS.nhan) + "</span><h3>" + E(TS.tieuDe) + "</h3><p>" + E(TS.moTa) + '</p><div class="ot-bar"><a class="btn" href="' + reg + '"' + ext + '>💬 Nhắn tin giữ chỗ</a><a class="btn-s" href="#kg-lop">Xem lịch và học phí ↓</a></div></div>' + (TS.poster && TS.poster.length ? '<div class="ts-posters">' + TS.poster.map(function (p, i) { return '<a href="' + E(p) + '" target="_blank" rel="noopener" class="ts-poster"><img src="' + E(p) + '" alt="Ảnh tuyển sinh XING.G ' + (i + 1) + '" loading="lazy" width="825" height="1032"></a>'; }).join("") + "</div>" : "") + "</div>" : "") +
+      '<div class="kg-hero" id="kg-lop"><div><span class="kg-k">Khoá mới</span><b>' + (next ? "Lớp " + E(next.ma) + " khai giảng sau " + daysTo(dateObj(next.khaiGiang)) + " ngày" : open + " lớp đang nhận đăng ký") + "</b><span>" + (next ? fmt(dateObj(next.khaiGiang)) + ", " + E(next.ten) : "Lịch học buổi tối, học trực tuyến, lớp nhỏ tối đa 6 người.") + '</span></div><a class="btn kg-cta" href="' + (K.dangKy || "#moicafe") + '"' + (K.dangKy ? ' target="_blank" rel="noopener"' : "") + ">Đăng ký giữ chỗ</a></div>" +
       '<div class="kg-grid">' + L.map(function (c) {
         var d = dateObj(c.khaiGiang), st = ST[c.trangThai] || ST.tuyen, left = Math.max(0, (c.siSo || 0) - (c.daDangKy || 0)), pct = c.siSo ? Math.min(100, Math.round((c.daDangKy || 0) / c.siSo * 100)) : 0;
         return '<article class="kg-card"><header><span class="kg-code">' + E(c.ma) + '</span><span class="kg-st ' + st[1] + '">' + st[0] + "</span></header>" +
@@ -31,7 +33,8 @@
           "<div><dt>Lịch học</dt><dd>" + E(c.lich) + (c.gioVN ? "<br>" + E(c.gioVN) + " giờ Việt Nam, " + E(c.gioTW) + " giờ Đài Loan" : "") + "</dd></div>" +
           "<div><dt>Thời lượng</dt><dd>" + c.buoi + " buổi, mỗi buổi " + c.phut + " phút</dd></div>" +
           "<div><dt>Giáo trình</dt><dd lang=\"zh-Hant-TW\">" + E(c.giaotrinh) + "</dd></div>" +
-          "<div><dt>Giáo viên</dt><dd>" + E(c.giaoVien) + "</dd></div></dl>" +
+          (c.giaoVien ? "<div><dt>Giáo viên</dt><dd>" + E(c.giaoVien) + "</dd></div>" : "") + "</dl>" +
+          (c.hocGi && c.hocGi.length ? '<ul class="kg-hoc">' + c.hocGi.map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + "</ul>" : "") +
           (c.ghiChu ? '<p class="kg-note">' + E(c.ghiChu) + "</p>" : "") +
           '<div class="kg-seat"><span>Còn ' + left + "/" + c.siSo + ' chỗ</span><span class="bar2"><i style="width:' + pct + '%"></i></span></div>' +
           '<div class="kg-foot"><b class="kg-fee">' + money(c.hocPhi) + "</b>" + (d ? '<button type="button" class="btn-s" data-ics="' + E(c.ma) + '">📅 Thêm vào lịch</button>' : "") + '<a class="btn" href="' + (K.dangKy || "#moicafe") + '"' + (K.dangKy ? ' target="_blank" rel="noopener"' : "") + ">" + (c.trangThai === "du" ? "Đăng ký lớp sau" : "Đăng ký") + "</a></div></article>";

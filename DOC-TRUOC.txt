@@ -1,4 +1,4 @@
-GÓI CẬP NHẬT HOÀN CHỈNH XING.G – gồm mọi thay đổi từ yêu cầu karaoke đến lịch khai giảng
+BẢN CUỐI XING.G – gộp tất cả thay đổi (karaoke, flashcard, A1, thi thử, lượng từ, giấy luyện viết, bảng xếp hạng, tuyển sinh 2027)
 
 A. TRÊN GITHUB
 Tải tất cả các tệp trong gói này (trừ DOC-TRUOC.txt) lên thư mục gốc của repo, rồi bấm Commit changes.
@@ -12,6 +12,8 @@ B. TRÊN GOOGLE APPS SCRIPT (để bảng "Cao thủ TOCFL" và mục Thành tí
 4. Triển khai → Quản lý các lần triển khai → biểu tượng bút chì → Phiên bản: Phiên bản mới → Triển khai.
    (Giữ nguyên đường dẫn web app, nên không phải sửa xingg-config.js.)
 
-C. SỬA LỊCH KHAI GIẢNG
+C. SỬA TUYỂN SINH VÀ LỊCH KHAI GIẢNG
 Mở tệp khaigiang-data.js trên GitHub → bút chì → sửa ngày, giờ, học phí, số chỗ → Commit changes.
 Hướng dẫn từng mục nằm ở đầu tệp. Đường dẫn Google Form đăng ký điền vào mục dangKy.
+
+D. CÓ THỂ XOÁ: tệp DOC-TRUOC.txt lần trước đang nằm trên GitHub (không ảnh hưởng web).
