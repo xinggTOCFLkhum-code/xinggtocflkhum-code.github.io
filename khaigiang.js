@@ -44,7 +44,13 @@
 
   /* ---------- form đăng ký: gửi về Google Trang tính (tab Feedback) qua máy chủ tài khoản ---------- */
   function me() { try { return JSON.parse(localStorage.getItem("xingg-user") || "null"); } catch (e) { return null; } }
+  function ensureCss() {
+    if (document.getElementById("kg-modal-css")) return;
+    var st = document.createElement("style"); st.id = "kg-modal-css"; st.textContent = '.kg-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(20,12,12,.55);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}\n.kg-form{position:relative;box-sizing:border-box;margin:auto;width:min(520px,100%);background:var(--surface,#fff);color:var(--ink,#1e1715);border-radius:20px;padding:22px clamp(16px,4vw,26px);display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:var(--f-body,system-ui,sans-serif)}\n.kg-form h3{margin:0;font-size:1.3rem;font-weight:800}\n.kg-form label{display:grid;gap:4px;font-size:.85rem;font-weight:600}\n.kg-form input,.kg-form select,.kg-form textarea{box-sizing:border-box;width:100%;font:500 1rem var(--f-body,system-ui,sans-serif);padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--bg,#faf8f6);color:var(--ink,#1e1715)}\n.kg-form .btn{background:var(--jade,#982A2B);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer}\n.kg-form .btn-s{border-radius:999px;padding:8px 16px;cursor:pointer}\n.kg-form .ko-px{position:absolute;top:8px;right:12px;border:0;background:none;font-size:1.5rem;line-height:1;color:var(--muted,#777);cursor:pointer}\n.kg-form .ot-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}\n.kg-err{margin:0;color:#B3261E;font-weight:600;font-size:.9rem}.kg-ok{text-align:center;display:grid;gap:8px;justify-items:center}.kg-ok p{margin:0;color:var(--muted,#666)}.kg-ok .ot-big{font-size:3rem}\nhtml.kg-lock,html.kg-lock body{overflow:hidden}';
+    document.head.appendChild(st);
+  }
   function openForm(ma) {
+    ensureCss();
     var K = window.KHAIGIANG || { lop: [] }, L = K.lop || [], u = me() || {};
     var dlg = document.createElement("div"); dlg.className = "kg-modal"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", "Đăng ký lớp học");
     dlg.innerHTML = '<form class="kg-form" novalidate><button type="button" class="ko-px" data-x aria-label="Đóng">×</button><h3>Đăng ký giữ chỗ</h3><p class="hc-note" style="margin:0">Điền thông tin, cô Hạnh sẽ liên hệ qua Zalo hoặc điện thoại để xác nhận lớp và hướng dẫn đóng học phí.</p>' +
@@ -55,11 +61,12 @@
       '<label>Trình độ hiện tại<select name="tdo"><option>Chưa học tiếng Trung</option><option>Đã học một chút</option><option>Khoảng A1</option><option>Khoảng A2</option><option>Khoảng B1</option><option>Đã có chứng chỉ TOCFL</option></select></label>' +
       '<label>Ghi chú (giờ rảnh, mục tiêu, câu hỏi…)<textarea name="note" rows="3" maxlength="1000"></textarea></label>' +
       '<p class="kg-err" role="alert" hidden></p><div class="ot-bar"><button type="submit" class="btn">Gửi đăng ký</button><button type="button" class="btn-s" data-x>Huỷ</button></div></form>';
-    document.body.appendChild(dlg);
+    document.body.appendChild(dlg); document.documentElement.classList.add("kg-lock");
+    var close = function () { dlg.remove(); document.documentElement.classList.remove("kg-lock"); };
     var f = dlg.querySelector("form");
     setTimeout(function () { var i = f.querySelector(u.u ? '[name="sdt"]' : '[name="ten"]'); if (i) i.focus(); }, 30);
-    dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.closest("[data-x]")) dlg.remove(); });
-    dlg.addEventListener("keydown", function (ev) { if (ev.key === "Escape") dlg.remove(); });
+    dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.closest("[data-x]")) close(); });
+    dlg.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
     f.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var d = {}; new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
