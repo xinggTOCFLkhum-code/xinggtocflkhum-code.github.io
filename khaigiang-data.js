@@ -13,7 +13,7 @@
      giaoVien  : người dạy (để trống thì không hiện);  hocGi : các ý "lớp học gì";  ghiChu : ghi chú
    ============================================================ */
 window.KHAIGIANG = {
-  dangKy: "https://q.me-qr.com/xntnf3v7",   // nút "Đăng ký" mở trang Facebook để nhắn tin giữ chỗ (đổi sang link Google Form nếu có)
+  dangKy: "https://www.facebook.com/share/1Cg684BXvg/",   // trang Facebook của cô: dùng cho nút "Nhắn tin Facebook" (nút Đăng ký mở form ngay trên web)
   tuyenSinh: {
     nhan: "Tuyển sinh tháng 2 và 3/2027",
     tieuDe: "Lớp tiếng Trung sơ cấp 0 → A2 và trung cấp B1, B2",
