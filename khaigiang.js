@@ -23,8 +23,8 @@
     var open = L.filter(function (c) { return c.trangThai === "tuyen" || c.trangThai === "sap"; }).length;
     var TS = K.tuyenSinh || null, reg = K.dangKy || "#moicafe", ext = K.dangKy ? ' target="_blank" rel="noopener"' : "";
     root.innerHTML =
-      (TS ? '<div class="ts-top"><div class="ts-txt"><span class="ts-pill">' + E(TS.nhan) + "</span><h3>" + E(TS.tieuDe) + "</h3><p>" + E(TS.moTa) + '</p><div class="ot-bar"><a class="btn" href="' + reg + '"' + ext + '>💬 Nhắn tin giữ chỗ</a><a class="btn-s" href="#kg-lop">Xem lịch và học phí ↓</a></div></div>' + (TS.poster && TS.poster.length ? '<div class="ts-posters">' + TS.poster.map(function (p, i) { return '<a href="' + E(p) + '" target="_blank" rel="noopener" class="ts-poster"><img src="' + E(p) + '" alt="Ảnh tuyển sinh XING.G ' + (i + 1) + '" loading="lazy" width="825" height="1032"></a>'; }).join("") + "</div>" : "") + "</div>" : "") +
-      '<div class="kg-hero" id="kg-lop"><div><span class="kg-k">Khoá mới</span><b>' + (next ? "Lớp " + E(next.ma) + " khai giảng sau " + daysTo(dateObj(next.khaiGiang)) + " ngày" : open + " lớp đang nhận đăng ký") + "</b><span>" + (next ? fmt(dateObj(next.khaiGiang)) + ", " + E(next.ten) : "Lịch học buổi tối, học trực tuyến, lớp nhỏ tối đa 6 người.") + '</span></div><a class="btn kg-cta" href="' + (K.dangKy || "#moicafe") + '"' + (K.dangKy ? ' target="_blank" rel="noopener"' : "") + ">Đăng ký giữ chỗ</a></div>" +
+      (TS ? '<div class="ts-top"><div class="ts-txt"><span class="ts-pill">' + E(TS.nhan) + "</span><h3>" + E(TS.tieuDe) + "</h3><p>" + E(TS.moTa) + '</p><div class="ot-bar"><button type="button" class="btn" data-dk="">📝 Đăng ký giữ chỗ</button><a class="btn-s" href="' + reg + '"' + ext + '>💬 Nhắn tin Facebook</a><a class="btn-s" href="#kg-lop">Xem lịch và học phí ↓</a></div></div>' + (TS.poster && TS.poster.length ? '<div class="ts-posters">' + TS.poster.map(function (p, i) { return '<a href="' + E(p) + '" target="_blank" rel="noopener" class="ts-poster"><img src="' + E(p) + '" alt="Ảnh tuyển sinh XING.G ' + (i + 1) + '" loading="lazy" width="825" height="1032"></a>'; }).join("") + "</div>" : "") + "</div>" : "") +
+      '<div class="kg-hero" id="kg-lop"><div><span class="kg-k">Khoá mới</span><b>' + (next ? "Lớp " + E(next.ma) + " khai giảng sau " + daysTo(dateObj(next.khaiGiang)) + " ngày" : open + " lớp đang nhận đăng ký") + "</b><span>" + (next ? fmt(dateObj(next.khaiGiang)) + ", " + E(next.ten) : "Lịch học buổi tối, học trực tuyến, lớp nhỏ tối đa 6 người.") + '</span></div><button type="button" class="btn kg-cta" data-dk="' + (next ? E(next.ma) : "") + '">Đăng ký giữ chỗ</button></div>' +
       '<div class="kg-grid">' + L.map(function (c) {
         var d = dateObj(c.khaiGiang), st = ST[c.trangThai] || ST.tuyen, left = Math.max(0, (c.siSo || 0) - (c.daDangKy || 0)), pct = c.siSo ? Math.min(100, Math.round((c.daDangKy || 0) / c.siSo * 100)) : 0;
         return '<article class="kg-card"><header><span class="kg-code">' + E(c.ma) + '</span><span class="kg-st ' + st[1] + '">' + st[0] + "</span></header>" +
@@ -37,11 +37,49 @@
           (c.hocGi && c.hocGi.length ? '<ul class="kg-hoc">' + c.hocGi.map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + "</ul>" : "") +
           (c.ghiChu ? '<p class="kg-note">' + E(c.ghiChu) + "</p>" : "") +
           '<div class="kg-seat"><span>Còn ' + left + "/" + c.siSo + ' chỗ</span><span class="bar2"><i style="width:' + pct + '%"></i></span></div>' +
-          '<div class="kg-foot"><b class="kg-fee">' + money(c.hocPhi) + "</b>" + (d ? '<button type="button" class="btn-s" data-ics="' + E(c.ma) + '">📅 Thêm vào lịch</button>' : "") + '<a class="btn" href="' + (K.dangKy || "#moicafe") + '"' + (K.dangKy ? ' target="_blank" rel="noopener"' : "") + ">" + (c.trangThai === "du" ? "Đăng ký lớp sau" : "Đăng ký") + "</a></div></article>";
+          '<div class="kg-foot"><b class="kg-fee">' + money(c.hocPhi) + "</b>" + (d ? '<button type="button" class="btn-s" data-ics="' + E(c.ma) + '">📅 Thêm vào lịch</button>' : "") + '<button type="button" class="btn" data-dk="' + E(c.ma) + '">' + (c.trangThai === "du" ? "Đăng ký lớp sau" : "Đăng ký") + "</button></div></article>";
       }).join("") + "</div>" +
       '<div class="kg-info"><div class="hc-box"><h3>Quy định khoá học</h3><ul>' + (K.chinhSach || []).map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + '</ul></div><div class="hc-box"><h3>Ưu đãi</h3><ul>' + (K.uuDai || []).map(function (x) { return "<li>" + E(x) + "</li>"; }).join("") + '</ul><p class="hc-note">Chưa biết nên học lớp nào? Làm <a href="#thitong">thi thử TOCFL tổng hợp</a> hoặc nhắn cô Hạnh để được xếp lớp miễn phí.</p></div></div>';
   }
+
+  /* ---------- form đăng ký: gửi về Google Trang tính (tab Feedback) qua máy chủ tài khoản ---------- */
+  function me() { try { return JSON.parse(localStorage.getItem("xingg-user") || "null"); } catch (e) { return null; } }
+  function openForm(ma) {
+    var K = window.KHAIGIANG || { lop: [] }, L = K.lop || [], u = me() || {};
+    var dlg = document.createElement("div"); dlg.className = "kg-modal"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", "Đăng ký lớp học");
+    dlg.innerHTML = '<form class="kg-form" novalidate><button type="button" class="ko-px" data-x aria-label="Đóng">×</button><h3>Đăng ký giữ chỗ</h3><p class="hc-note" style="margin:0">Điền thông tin, cô Hạnh sẽ liên hệ qua Zalo hoặc điện thoại để xác nhận lớp và hướng dẫn đóng học phí.</p>' +
+      '<label>Lớp muốn học *<select name="lop" required>' + L.map(function (c) { return '<option value="' + E(c.ma) + '"' + (c.ma === ma ? " selected" : "") + ">" + E(c.ma) + ": " + E(c.ten) + (c.khaiGiang ? " (khai giảng " + c.khaiGiang.split("-").reverse().join("/") + ")" : "") + "</option>"; }).join("") + '<option value="Chưa biết">Chưa biết, nhờ cô xếp lớp</option></select></label>' +
+      '<label>Họ và tên *<input name="ten" required maxlength="80" autocomplete="name" value="' + E(u.u || "") + '"></label>' +
+      '<label>Số điện thoại hoặc Zalo *<input name="sdt" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="Ví dụ: 0912 345 678"></label>' +
+      '<label>Email<input name="email" type="email" maxlength="120" autocomplete="email" value="' + E(u.email || "") + '"></label>' +
+      '<label>Trình độ hiện tại<select name="tdo"><option>Chưa học tiếng Trung</option><option>Đã học một chút</option><option>Khoảng A1</option><option>Khoảng A2</option><option>Khoảng B1</option><option>Đã có chứng chỉ TOCFL</option></select></label>' +
+      '<label>Ghi chú (giờ rảnh, mục tiêu, câu hỏi…)<textarea name="note" rows="3" maxlength="1000"></textarea></label>' +
+      '<p class="kg-err" role="alert" hidden></p><div class="ot-bar"><button type="submit" class="btn">Gửi đăng ký</button><button type="button" class="btn-s" data-x>Huỷ</button></div></form>';
+    document.body.appendChild(dlg);
+    var f = dlg.querySelector("form");
+    setTimeout(function () { var i = f.querySelector(u.u ? '[name="sdt"]' : '[name="ten"]'); if (i) i.focus(); }, 30);
+    dlg.addEventListener("click", function (ev) { if (ev.target === dlg || ev.target.closest("[data-x]")) dlg.remove(); });
+    dlg.addEventListener("keydown", function (ev) { if (ev.key === "Escape") dlg.remove(); });
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var d = {}; new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
+      var err = f.querySelector(".kg-err");
+      if (!d.ten || d.sdt.replace(/\D/g, "").length < 8) { err.textContent = "Bạn điền họ tên và số điện thoại hoặc Zalo (ít nhất 8 số) nhé."; err.hidden = false; return; }
+      if (!window.XINGG_API) { err.innerHTML = 'Web chưa kết nối máy chủ. Bạn nhắn tin cho cô qua <a href="' + E((window.KHAIGIANG || {}).dangKy || "#moicafe") + '" target="_blank" rel="noopener">Facebook</a> nhé.'; err.hidden = false; return; }
+      var btn = f.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = "Đang gửi…"; err.hidden = true;
+      var msg = "ĐĂNG KÝ LỚP " + d.lop + "\nHọ tên: " + d.ten + "\nSĐT/Zalo: " + d.sdt + (d.email ? "\nEmail: " + d.email : "") + "\nTrình độ: " + d.tdo + (d.note ? "\nGhi chú: " + d.note : "");
+      fetch(window.XINGG_API, { method: "POST", body: JSON.stringify({ action: "feedback", type: "Đăng ký lớp " + d.lop, rating: "", message: msg, name: d.ten, email: d.email, token: (me() || {}).token || "", page: "khaigiang" }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.ok) throw new Error(j.error || "Có lỗi xảy ra.");
+          try { localStorage.setItem("xingg-dk-" + d.lop, String(Date.now())); } catch (e) {}
+          f.innerHTML = '<div class="kg-ok"><div class="ot-big">🎉</div><h3>Đã gửi đăng ký lớp ' + E(d.lop) + "</h3><p>Cô Hạnh sẽ liên hệ với bạn qua số " + E(d.sdt) + ' trong 1–2 ngày. Muốn được trả lời nhanh hơn, bạn nhắn thêm cho cô qua Facebook.</p><div class="ot-bar" style="justify-content:center"><a class="btn" href="' + E((window.KHAIGIANG || {}).dangKy || "#moicafe") + '" target="_blank" rel="noopener">💬 Nhắn tin Facebook</a><button type="button" class="btn-s" data-x>Đóng</button></div></div>';
+        })
+        .catch(function (e) { btn.disabled = false; btn.textContent = "Gửi đăng ký"; err.textContent = "Chưa gửi được: " + e.message + " Bạn thử lại hoặc nhắn tin cho cô qua Facebook."; err.hidden = false; });
+    });
+  }
   root.addEventListener("click", function (ev) {
+    var dk = ev.target.closest("[data-dk]"); if (dk) { openForm(dk.getAttribute("data-dk")); return; }
     var b = ev.target.closest("[data-ics]"); if (!b) return;
     var c = (window.KHAIGIANG.lop || []).filter(function (x) { return x.ma === b.getAttribute("data-ics"); })[0]; if (c) ics(c);
   });
