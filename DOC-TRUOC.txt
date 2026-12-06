@@ -1,0 +1,13 @@
+CẬP NHẬT XING.G – 16 tệp (tải tất cả lên thư mục gốc của repo, không tạo thư mục con)
+
+Tệp sửa:  index.html
+Tệp mới:  karaoke.js, karaoke-data.js        (2.7 Hội thoại karaoke)
+          ontap.js, sw.js, manifest.webmanifest,
+          icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+                                               (2.8 Flashcard ôn tập + màn hình khoá + cài ứng dụng)
+          a1.js, a1-data.js, a1-net-0.js, a1-net-1.js, a1-net-2.js
+                                               (2.9 Nhập môn A1: phát âm và viết chữ)
+          thitong.js                           (4.7 Thi thử TOCFL tổng hợp)
+
+KHÔNG có xingg-config.js trong gói này: giữ nguyên tệp đang có trên GitHub.
+Không cần xoá tệp nào.

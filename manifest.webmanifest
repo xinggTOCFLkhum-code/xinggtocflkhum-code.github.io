@@ -1,0 +1,21 @@
+{
+  "name": "XING.G TOCFL Khum?",
+  "short_name": "XING.G",
+  "description": "Luyện thi TOCFL: từ vựng, ngữ pháp, đề thi, flashcard ôn tập mỗi ngày.",
+  "lang": "vi",
+  "start_url": "./?src=app#ontap",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F5F4",
+  "theme_color": "#982A2B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ôn tập thẻ", "url": "./?src=app#ontap", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Hội thoại karaoke", "url": "./?src=app#karaoke", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Thi thử TOCFL", "url": "./?src=app#thitong", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
