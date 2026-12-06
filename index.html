@@ -2538,6 +2538,18 @@ body[data-page="gate"] #pgPager{display:none}
 .kg-form .btn{background:var(--jade);color:#fff}.kg-err{margin:0;color:var(--bad);font-weight:600;font-size:.9rem}
 .kg-ok{text-align:center;display:grid;gap:8px;justify-items:center}.kg-ok p{margin:0;color:var(--muted)}
 .kg-foot button.btn{border:0;cursor:pointer;font-family:var(--f-body);font-weight:700}
+
+.kg-modal{position:fixed;inset:0;z-index:2147483000;background:rgba(20,12,12,.55);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.kg-form{position:relative;box-sizing:border-box;margin:auto;width:min(520px,100%);background:var(--surface,#fff);color:var(--ink,#1e1715);border-radius:20px;padding:22px clamp(16px,4vw,26px);display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:var(--f-body,system-ui,sans-serif)}
+.kg-form h3{margin:0;font-size:1.3rem;font-weight:800}
+.kg-form label{display:grid;gap:4px;font-size:.85rem;font-weight:600}
+.kg-form input,.kg-form select,.kg-form textarea{box-sizing:border-box;width:100%;font:500 1rem var(--f-body,system-ui,sans-serif);padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:10px;background:var(--bg,#faf8f6);color:var(--ink,#1e1715)}
+.kg-form .btn{background:var(--jade,#982A2B);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer}
+.kg-form .btn-s{border-radius:999px;padding:8px 16px;cursor:pointer}
+.kg-form .ko-px{position:absolute;top:8px;right:12px;border:0;background:none;font-size:1.5rem;line-height:1;color:var(--muted,#777);cursor:pointer}
+.kg-form .ot-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kg-err{margin:0;color:#B3261E;font-weight:600;font-size:.9rem}.kg-ok{text-align:center;display:grid;gap:8px;justify-items:center}.kg-ok p{margin:0;color:var(--muted,#666)}.kg-ok .ot-big{font-size:3rem}
+html.kg-lock,html.kg-lock body{overflow:hidden}
 </style>
 
 <div class="mb-top"><div class="wrap">
@@ -5239,7 +5251,7 @@ renderLevels();
     <div class="acct-msg" id="auMsg" role="status"></div>
   </form>
 </dialog>
-<script src="xingg-config.js"></script>
+<script src="xingg-config.js?v=20261206c"></script>
 <script>
 /* ===== account leaderboard feedback ===== */
 (function(){
@@ -6307,7 +6319,7 @@ if(location.hash&&cur!=="home"){ window.scrollTo(0,0); const h=location.hash.sli
 })();
 
 </script>
-<script src="xingg-hanzi.js" defer></script>
+<script src="xingg-hanzi.js?v=20261206c" defer></script>
 
 <script>
 (function(){
@@ -6325,15 +6337,15 @@ if(location.hash&&cur!=="home"){ window.scrollTo(0,0); const h=location.hash.sli
   setTimeout(()=>{ const el=card.querySelector("[data-mv-live]"); if(el&&live==null&&el.textContent==="…"){ el.removeAttribute("data-mv-live"); el.nextElementSibling.textContent="câu người Đài Loan nói hằng ngày"; run(el,3443); } },12000);
 })();
 </script>
-<script src="xingg-chiase.js" defer></script>
-<script src="chuhan.js" defer></script>
-<script src="readcourse.js" defer></script>
-<script src="huoche.js" defer></script>
-<script src="docto.js" defer></script>
-<script src="karaoke.js" defer></script>
-<script src="ontap.js" defer></script>
-<script src="a1.js" defer></script>
-<script src="thitong.js" defer></script>
-<script src="luongtu.js" defer></script>
-<script src="giayviet.js" defer></script>
-<script src="khaigiang.js" defer></script>
+<script src="xingg-chiase.js?v=20261206c" defer></script>
+<script src="chuhan.js?v=20261206c" defer></script>
+<script src="readcourse.js?v=20261206c" defer></script>
+<script src="huoche.js?v=20261206c" defer></script>
+<script src="docto.js?v=20261206c" defer></script>
+<script src="karaoke.js?v=20261206c" defer></script>
+<script src="ontap.js?v=20261206c" defer></script>
+<script src="a1.js?v=20261206c" defer></script>
+<script src="thitong.js?v=20261206c" defer></script>
+<script src="luongtu.js?v=20261206c" defer></script>
+<script src="giayviet.js?v=20261206c" defer></script>
+<script src="khaigiang.js?v=20261206c" defer></script>
