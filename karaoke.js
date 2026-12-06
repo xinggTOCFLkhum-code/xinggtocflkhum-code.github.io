@@ -19,7 +19,7 @@
   var CTX = ["Thông tin cá nhân", "Giáo dục", "Du lịch", "Nhà cửa, gia đình, môi trường", "Mua sắm", "Khác", "Ăn uống", "Thời gian rảnh, giải trí", "Quan hệ với người khác", "Sức khỏe, chăm sóc cơ thể", "Công việc", "Sinh hoạt hằng ngày"];
   var CTXZH = ["個人資料", "教育", "旅遊交通", "居家環境", "購物", "", "飲食", "休閒娛樂", "人際關係", "健康", "工作", "日常生活"];
   var ICON = ["🪪", "🎓", "🚇", "🏠", "🛍️", "", "🍜", "🎬", "🤝", "🩺", "💼", "⏰"];
-  var BANDS = [["A", "Band A", "Sơ cấp · câu ngắn"], ["B", "Band B", "Trung cấp · đời sống"], ["C", "Band C", "Cao cấp · thảo luận xã hội"]];
+  var BANDS = [["A", "Band A", "Sơ cấp, câu ngắn"], ["B", "Band B", "Trung cấp, đời sống"], ["C", "Band C", "Cao cấp, thảo luận xã hội"]];
   var LVN = ["Chuẩn bị 1", "Chuẩn bị 2", "A1", "A2", "B1", "B2", "C1"];
   var HAN = /[㐀-鿿豈-﫿〇]/;
 
@@ -93,8 +93,8 @@
       '<div class="ko-chips" role="group" aria-label="Chọn chủ đề">' + chips + "</div>" +
       '<div class="ko-grid">' + list.map(function (x) {
         var d = x[0], n = d.L.reduce(function (a, l) { return a + l[1].replace(/[^㐀-鿿]/g, "").length; }, 0);
-        var names = Object.keys(d.sp).join(" · ");
-        return '<button type="button" class="ko-card" data-kd="' + x[1] + '"><span class="ko-ic" aria-hidden="true">' + ICON[d.cx] + '</span><span class="ko-cx">' + E(CTX[d.cx]) + ' <i lang="zh-Hant-TW">' + CTXZH[d.cx] + '</i></span><b lang="zh-Hant-TW">' + E(d.t) + "</b><span class=\"ko-vi\">" + E(d.vi) + '</span><span class="ko-meta">' + d.L.length + " câu · " + n + " chữ · " + E(names) + (S.done[d.t] ? ' · <em>✓ đã nghe</em>' : "") + "</span></button>";
+        var names = Object.keys(d.sp).join(", ");
+        return '<button type="button" class="ko-card" data-kd="' + x[1] + '"><span class="ko-ic" aria-hidden="true">' + ICON[d.cx] + '</span><span class="ko-cx">' + E(CTX[d.cx]) + ' <i lang="zh-Hant-TW">' + CTXZH[d.cx] + '</i></span><b lang="zh-Hant-TW">' + E(d.t) + "</b><span class=\"ko-vi\">" + E(d.vi) + '</span><span class="ko-meta">' + d.L.length + " câu, " + n + " chữ, " + E(names) + (S.done[d.t] ? ', <em>✓ đã nghe</em>' : "") + "</span></button>";
       }).join("") + "</div>";
   }
 
@@ -111,7 +111,7 @@
     });
     var g = d.sp[l[0]] || "f";
     var mine = S.role && S.role === l[0];
-    return '<li class="ko-line ko-' + g + (mine ? " mine" : "") + '" data-li="' + k + '"><button type="button" class="ko-play1" data-play="' + k + '" aria-label="Nghe câu ' + (k + 1) + '">▶</button><div class="ko-body"><span class="ko-spk" lang="zh-Hant-TW">' + E(l[0]) + (mine ? ' <em>· vai của bạn</em>' : "") + '</span><p class="ko-zh" lang="zh-Hant-TW">' + h + '</p><p class="ko-tr">' + E(l[2]) + "</p></div></li>";
+    return '<li class="ko-line ko-' + g + (mine ? " mine" : "") + '" data-li="' + k + '"><button type="button" class="ko-play1" data-play="' + k + '" aria-label="Nghe câu ' + (k + 1) + '">▶</button><div class="ko-body"><span class="ko-spk" lang="zh-Hant-TW">' + E(l[0]) + (mine ? ' <em>(vai của bạn)</em>' : "") + '</span><p class="ko-zh" lang="zh-Hant-TW">' + h + '</p><p class="ko-tr">' + E(l[2]) + "</p></div></li>";
   }
 
   function vocabOf(d) {
@@ -128,19 +128,19 @@
     var spk = Object.keys(d.sp);
     var voc = vocabOf(d);
     root.innerHTML =
-      '<div class="ko-top"><button type="button" class="btn-s" data-back>← Danh sách bài</button><span class="ko-crumb">' + ICON[d.cx] + " " + E(CTX[d.cx]) + " · Band " + d.b + "</span></div>" +
+      '<div class="ko-top"><button type="button" class="btn-s" data-back>← Danh sách bài</button><span class="ko-crumb">' + ICON[d.cx] + " " + E(CTX[d.cx]) + ", Band " + d.b + "</span></div>" +
       '<div class="ko-player"><div class="ko-head"><h3 lang="zh-Hant-TW">' + E(d.t) + "</h3><p>" + E(d.vi) + "</p></div>" +
       '<div class="ko-ctrl">' +
         '<button type="button" class="btn ko-main" data-main>▶ Phát cả bài</button>' +
         '<button type="button" class="btn-s" data-stop disabled>■ Dừng</button>' +
-        '<span class="ko-grp"><span>Tốc độ</span><span class="hc-seg">' + [[0.7, "Chậm"], [0.85, "Vừa"], [1, "Thường"]].map(function (r) { return '<button type="button" data-rate="' + r[0] + '" aria-pressed="' + (S.rate === r[0]) + '">' + r[1] + "</button>"; }).join("") + "</span></span>" +
+        '<span class="ko-grp"><span>Tốc độ</span><span class="hc-seg">' + [[0.64, "x0,75"], [0.85, "x1"], [1.28, "x1,5"], [1.7, "x2"], [2.13, "x2,5"], [2.55, "x3"]].map(function (r) { return '<button type="button" data-rate="' + r[0] + '" aria-pressed="' + (S.rate === r[0]) + '">' + r[1] + "</button>"; }).join("") + "</span></span>" +
         '<span class="ko-grp"><span>Đóng vai</span><span class="hc-seg">' + ['<button type="button" data-role="" aria-pressed="' + (!S.role) + '">Chỉ nghe</button>'].concat(spk.map(function (n) { return '<button type="button" data-role="' + E(n) + '" aria-pressed="' + (S.role === n) + '" lang="zh-Hant-TW">' + E(n) + "</button>"; })).join("") + "</span></span>" +
         '<label class="ko-tg"><input type="checkbox" data-tg="py"' + (S.py ? " checked" : "") + "> Pinyin</label>" +
         '<label class="ko-tg"><input type="checkbox" data-tg="vi"' + (S.vi ? " checked" : "") + "> Tiếng Việt</label>" +
       "</div>" +
       '<p class="ko-hint" data-hint>' + (S.role ? "Bạn đóng vai <b lang=\"zh-Hant-TW\">" + E(S.role) + "</b>: đến câu của bạn, máy dừng lại, chữ sáng dần để bạn đọc to theo nhịp." : "Bấm vào một từ để xem nghĩa. Bấm ▶ bên trái để nghe riêng một câu.") + "</p>" +
       '<ol class="ko-lines' + (S.py ? "" : " nopy") + (S.vi ? "" : " novi") + '">' + d.L.map(function (l, k) { return lineHTML(l, k, d); }).join("") + "</ol>" +
-      (voc.length ? '<div class="ko-voc"><h4>Từ vựng đáng chú ý trong bài</h4><div class="ko-vgrid">' + voc.map(function (e) { return '<button type="button" class="ko-vw" data-w="' + E(e.w) + '"><b lang="zh-Hant-TW">' + E(e.w) + "</b><span>" + E(e.p) + "</span><small>" + E(e.vi) + " · " + LVN[e.lv] + "</small></button>"; }).join("") + "</div></div>" : "") +
+      (voc.length ? '<div class="ko-voc"><h4>Từ vựng đáng chú ý trong bài</h4><div class="ko-vgrid">' + voc.map(function (e) { return '<button type="button" class="ko-vw" data-w="' + E(e.w) + '"><b lang="zh-Hant-TW">' + E(e.w) + "</b><span>" + E(e.p) + "</span><small>" + E(e.vi) + ", " + LVN[e.lv] + "</small></button>"; }).join("") + "</div></div>" : "") +
       (VO.list.length ? "" : '<p class="ko-warn">Trình duyệt này chưa có giọng đọc tiếng Trung (Đài Loan). Hãy mở bằng Chrome, Edge hoặc Safari; trên Android có thể cài thêm giọng “Tiếng Trung (Đài Loan)” trong phần Chuyển văn bản thành giọng nói.</p>') +
       "</div>";
     root.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -255,7 +255,7 @@
     var e = dict()[w]; if (!e) return;
     pop = document.createElement("div"); pop.className = "ko-pop"; pop.setAttribute("role", "dialog");
     var inSrs = window.XSRS && XSRS.has && XSRS.has(e.w);
-    pop.innerHTML = '<b lang="zh-Hant-TW">' + E(e.w) + "</b><span class=\"ko-pp\">" + E(e.p) + "</span><span>" + E(e.vi) + '</span><small>Cấp ' + LVN[e.lv] + " · 華語八千詞表</small><div class=\"ko-pb\"><button type=\"button\" class=\"btn-s\" data-say=\"" + E(e.w) + "\">🔊 Nghe</button>" + (window.XSRS ? '<button type="button" class="btn-s" data-srs="' + E(e.w) + '"' + (inSrs ? " disabled" : "") + ">" + (inSrs ? "✓ Đã thêm" : "＋ Thẻ ôn tập") + "</button>" : "") + '</div><button type="button" class="ko-px" aria-label="Đóng">×</button>';
+    pop.innerHTML = '<b lang="zh-Hant-TW">' + E(e.w) + "</b><span class=\"ko-pp\">" + E(e.p) + "</span><span>" + E(e.vi) + '</span><small>Cấp ' + LVN[e.lv] + ", 華語八千詞表</small><div class=\"ko-pb\"><button type=\"button\" class=\"btn-s\" data-say=\"" + E(e.w) + "\">🔊 Nghe</button>" + (window.XSRS ? '<button type="button" class="btn-s" data-srs="' + E(e.w) + '"' + (inSrs ? " disabled" : "") + ">" + (inSrs ? "✓ Đã thêm" : "＋ Thẻ ôn tập") + "</button>" : "") + '</div><button type="button" class="ko-px" aria-label="Đóng">×</button>';
     document.body.appendChild(pop);
     var r = anchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
     var x = Math.min(Math.max(8, r.left + r.width / 2 - pw / 2), innerWidth - pw - 8);

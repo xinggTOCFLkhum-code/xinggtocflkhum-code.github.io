@@ -158,8 +158,8 @@
     });
     $(".hc-ps").innerHTML = G.ps.map(function (p) {
       var st = G.own.filter(function (o) { return o === p.i; }).length;
-      return '<div class="hc-p' + (p === cur() ? " now" : "") + (p.out ? " out" : "") + '" style="--pc:' + p.color + '"><div class="nm"><span class="hc-dot" style="background:' + p.color + '"></span><b>' + esc(p.name) + "</b>" + (p.human ? "" : ' <small>(máy)</small>') + (p.skip ? ' <small>⏰</small>' : "") + '</div><div class="cs">' + fmt(p.cash) + '</div><small>' + st + " ga · đúng " + p.ok + "/" + p.tot + (p.out ? " · bị loại" : "") + "</small></div>";
-    }).join("").replace(/ · /g, ", ");
+      return '<div class="hc-p' + (p === cur() ? " now" : "") + (p.out ? " out" : "") + '" style="--pc:' + p.color + '"><div class="nm"><span class="hc-dot" style="background:' + p.color + '"></span><b>' + esc(p.name) + "</b>" + (p.human ? "" : ' <small>(máy)</small>') + (p.skip ? ' <small>⏰</small>' : "") + '</div><div class="cs">' + fmt(p.cash) + '</div><small>' + st + " ga, đúng " + p.ok + "/" + p.tot + (p.out ? ", bị loại" : "") + "</small></div>";
+    }).join("").replace(/, /g, ", ");
     $(".hc-round").textContent = "Vòng " + Math.min(G.round, G.maxR) + " / " + G.maxR;
   }
 

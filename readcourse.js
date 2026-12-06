@@ -13,12 +13,13 @@
   var voice = null, speakingBtn = null;
   function pickVoice() { if (!("speechSynthesis" in window)) return; var vs = speechSynthesis.getVoices(); voice = vs.filter(function (v) { return /zh[-_]TW/i.test(v.lang); })[0] || vs.filter(function (v) { return /^zh/i.test(v.lang); })[0] || null; }
   if ("speechSynthesis" in window) { pickVoice(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function SPD() { try { return +localStorage.getItem("xingg-rc-spd") || 1; } catch (e) { return 1; } }
   function say(t, btn) {
     if (!("speechSynthesis" in window)) return;
     var again = btn && speakingBtn === btn && speechSynthesis.speaking;
     speechSynthesis.cancel(); if (speakingBtn) speakingBtn.classList.remove("on"); speakingBtn = null;
     if (again) return;
-    var u = new SpeechSynthesisUtterance(t); u.lang = "zh-TW"; u.rate = 0.9; if (voice) u.voice = voice;
+    var u = new SpeechSynthesisUtterance(t); u.lang = "zh-TW"; u.rate = Math.min(3, 0.9 * SPD()); if (voice) u.voice = voice;
     if (btn) { speakingBtn = btn; btn.classList.add("on"); u.onend = u.onerror = function () { btn.classList.remove("on"); if (speakingBtn === btn) speakingBtn = null; }; }
     speechSynthesis.speak(u);
   }
@@ -105,6 +106,7 @@
         '<label class="vh-tg"><input type="checkbox" data-ctl="hl"' + (st.hl ? " checked" : "") + '> Tô sáng từ mới</label>' +
         '<label class="vh-tg"><input type="checkbox" data-ctl="ruby"' + (st.ruby ? " checked" : "") + '> Hiện pinyin trên từ mới</label>' +
         '<span class="vh-fs"><button type="button" class="sx-btn" data-fs="-1" aria-label="Chữ nhỏ hơn">A−</button><button type="button" class="sx-btn" data-fs="1" aria-label="Chữ to hơn">A+</button></span>' +
+        '<span class="vh-spd" role="group" aria-label="Tốc độ đọc"><span>Tốc độ</span>' + [0.75, 1, 1.5, 2, 2.5, 3].map(function (v) { return '<button type="button" class="sx-btn' + (SPD() === v ? " pri" : "") + '" data-spd="' + v + '">x' + String(v).replace(".", ",") + "</button>"; }).join("") + "</span>" +
         '<button type="button" class="sx-btn pri" data-readall>▶ Nghe cả bài</button></div>' +
         '<article class="vh-text' + (st.hl ? " hl" : "") + (st.ruby ? " rb" : "") + '" lang="zh-Hant" style="--vfs:' + st.fs + '">' +
         x.p.map(function (p, i) { return '<div class="vh-p"><button type="button" class="ch-say vh-psay" data-pi="' + i + '" aria-label="Nghe đoạn ' + (i + 1) + '">' + SPK + '</button><p>' + markup(p, x.w) + "</p></div>"; }).join("") +
@@ -229,6 +231,7 @@
       if (t.classList.contains("vh-w")) { e.stopPropagation(); openPop(t); return; }
       if (t.dataset.say) { say(t.dataset.say, t); return; }
       if (t.dataset.pi != null) { say(L().p[+t.dataset.pi], t); return; }
+      if (t.dataset.spd != null) { try { localStorage.setItem("xingg-rc-spd", t.dataset.spd); } catch (e) {} t.parentNode.querySelectorAll("[data-spd]").forEach(function (x) { x.classList.toggle("pri", x === t); }); return; }
       if (t.hasAttribute("data-readall")) { say(L().p.join("\n"), t); return; }
       if (t.dataset.les != null) { st.l = +t.dataset.les; st.tab = "doc"; st.quiz = null; st.q = ""; save(); render(); scrollHead(); return; }
       if (t.dataset.go) { st.l = Math.max(0, Math.min(data().length - 1, st.l + (+t.dataset.go))); st.tab = "doc"; st.quiz = null; st.q = ""; save(); render(); scrollHead(); return; }

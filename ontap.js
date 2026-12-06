@@ -39,7 +39,7 @@
     deck("v8C" + cx, "11 chủ đề (Chuẩn bị đến A2)", CTX[cx], "Chuẩn bị – A2", [], function () { return v8rows().filter(function (r) { return r[4] === cx; }).map(v8card); });
   });
   deck("chuhan", "Chữ Hán và câu", "Câu chuyện chữ Hán", "223 chữ, âm Hán Việt", ["chuhan-data.js"], function () {
-    var out = []; (window.CHUHAN || []).forEach(function (b) { b.ls.forEach(function (l) { l.cs.forEach(function (c) { out.push({ k: c.c, f: c.c, p: c.py, vi: c.hv + " · " + c.m, ex: c.ex && c.ex[0], exp: c.ex && c.ex[1], exvi: c.ex && c.ex[2], tag: "Quyển " + b.b }); }); }); }); return out;
+    var out = []; (window.CHUHAN || []).forEach(function (b) { b.ls.forEach(function (l) { l.cs.forEach(function (c) { out.push({ k: c.c, f: c.c, p: c.py, vi: c.hv + ", " + c.m, ex: c.ex && c.ex[0], exp: c.ex && c.ex[1], exvi: c.ex && c.ex[2], tag: "Quyển " + b.b }); }); }); }); return out;
   });
   deck("phr", "Chữ Hán và câu", "Câu nói đời sống Đài Loan", "3.443 câu", ["phr-data.js"], function () {
     var P = window.PHR2; if (!P) return []; return P.r.map(function (r, i) { return { k: "p" + i + "|" + r[1].slice(0, 12), f: r[1], p: r[2], vi: r[3], tag: P.t[r[0]] ? P.t[r[0]][1] : "", sent: 1 }; });
@@ -48,7 +48,7 @@
     var V = window.VLESSONS; if (!V) return []; return V.S.map(function (s, i) { return { k: "s" + i + "|" + s[0].slice(0, 12), f: s[0], p: s[1], vi: s[2], sent: 1 }; });
   });
   deck("kara", "Chữ Hán và câu", "Câu trong hội thoại karaoke", "33 bài, 11 chủ đề", ["karaoke-data.js"], function () {
-    var out = []; (window.KARAOKE || []).forEach(function (d) { d.L.forEach(function (l, i) { out.push({ k: d.t + "|" + i, f: l[1], p: l[3].split("|").filter(Boolean).join(" "), vi: l[2], tag: "Band " + d.b + " · " + d.t, sent: 1 }); }); }); return out;
+    var out = []; (window.KARAOKE || []).forEach(function (d) { d.L.forEach(function (l, i) { out.push({ k: d.t + "|" + i, f: l[1], p: l[3].split("|").filter(Boolean).join(" "), vi: l[2], tag: "Band " + d.b + ", " + d.t, sent: 1 }); }); }); return out;
   });
   function gramCards(lo, hi) {
     var G = window.GRAMMAR; if (!G) return [];
@@ -57,23 +57,23 @@
       return { k: "g" + p.n, f: p.pt, p: "", vi: p.vi, ex: ex[0], exp: ex[1], exvi: ex[2], note: (p.use && p.use[0]) || "", tag: "Cấp " + p.lv, gram: 1 };
     });
   }
-  deck("gA", "Ngữ pháp", "Ngữ pháp Band A", "基礎 · cấp 1–3", [], function () { return gramCards(1, 3.5); });
-  deck("gB", "Ngữ pháp", "Ngữ pháp Band B", "進階 · cấp 4–5", [], function () { return gramCards(4, 5.5); });
+  deck("gA", "Ngữ pháp", "Ngữ pháp Band A", "基礎, cấp 1–3", [], function () { return gramCards(1, 3.5); });
+  deck("gB", "Ngữ pháp", "Ngữ pháp Band B", "進階, cấp 4–5", [], function () { return gramCards(4, 5.5); });
   deck("gC", "Ngữ pháp", "Ngữ pháp Band C", "Cấu trúc trong giáo trình C1–C2", ["dochieu-data.js", "chudec1-data.js"], function () {
     var out = [];
     [["DOCHIEU", "Đọc hiểu nâng cao"], ["CHUDEC1", "Chủ đề C1"]].forEach(function (src) {
-      (window[src[0]] || []).forEach(function (l) { (l.g || []).forEach(function (g, j) { var x = g.x && g.x[0] || ["", ""]; out.push({ k: src[0] + l.n + "-" + j, f: g.p, p: "", vi: g.e, ex: x[0], exvi: x[1] || "", tag: src[1] + " · bài " + l.n, gram: 1 }); }); });
+      (window[src[0]] || []).forEach(function (l) { (l.g || []).forEach(function (g, j) { var x = g.x && g.x[0] || ["", ""]; out.push({ k: src[0] + l.n + "-" + j, f: g.p, p: "", vi: g.e, ex: x[0], exvi: x[1] || "", tag: src[1] + ", bài " + l.n, gram: 1 }); }); });
     });
     return out;
   });
   function courseWords(v, name) {
-    return (window[v] || []).reduce(function (a, l) { (l.w || []).forEach(function (w) { a.push({ k: w[0], f: w[0], p: w[1], vi: w[3], ex: w[4] || "", tag: name + " · bài " + l.n }); }); return a; }, []);
+    return (window[v] || []).reduce(function (a, l) { (l.w || []).forEach(function (w) { a.push({ k: w[0], f: w[0], p: w[1], vi: w[3], ex: w[4] || "", tag: name + ", bài " + l.n }); }); return a; }, []);
   }
   deck("bc", "Giáo trình Band C", "Từ mới giáo trình Band C", "Văn hóa Đài Loan, Đọc hiểu nâng cao, Chủ đề C1", ["vanhoa-data.js", "dochieu-data.js", "chudec1-data.js"], function () {
     var seen = {}; return courseWords("VANHOA", "Văn hóa").concat(courseWords("DOCHIEU", "Đọc hiểu"), courseWords("CHUDEC1", "Chủ đề C1")).filter(function (c) { if (seen[c.k]) return false; seen[c.k] = 1; return true; });
   });
-  deck("b1v", "Giáo trình Band C", "Từ vựng luyện đề B1", "30 chủ đề", ["b1units.js"], function () { var out = []; (window.B1UNITS || []).forEach(function (u) { (u.vocab || []).forEach(function (w) { out.push({ k: w[0], f: w[0], p: w[1], vi: w[2], tag: "B1 · " + u.vi }); }); }); return out; });
-  deck("b2v", "Giáo trình Band C", "Từ vựng luyện đề B2", "30 chủ đề", ["b2units.js"], function () { var out = []; (window.B2UNITS || []).forEach(function (u) { (u.vocab || []).forEach(function (w) { out.push({ k: w[0], f: w[0], p: w[1], vi: w[2], tag: "B2 · " + u.vi }); }); }); return out; });
+  deck("b1v", "Giáo trình Band C", "Từ vựng luyện đề B1", "30 chủ đề", ["b1units.js"], function () { var out = []; (window.B1UNITS || []).forEach(function (u) { (u.vocab || []).forEach(function (w) { out.push({ k: w[0], f: w[0], p: w[1], vi: w[2], tag: "B1, " + u.vi }); }); }); return out; });
+  deck("b2v", "Giáo trình Band C", "Từ vựng luyện đề B2", "30 chủ đề", ["b2units.js"], function () { var out = []; (window.B2UNITS || []).forEach(function (u) { (u.vocab || []).forEach(function (w) { out.push({ k: w[0], f: w[0], p: w[1], vi: w[2], tag: "B2, " + u.vi }); }); }); return out; });
   deck("mine", "Thẻ của tôi", "Thẻ của tôi", "Từ bạn bấm “＋ Thẻ ôn tập”", [], function () { return LS(MINE_K, []).map(function (c) { return { k: c.w, f: c.w, p: c.p, vi: c.vi, ex: c.ex, tag: c.src }; }); });
   // Ghi chú: phần “Giáo trình Band C” gồm cả B1/B2 là các bộ từ luyện đề; tên nhóm hiển thị bên dưới.
   var GROUP_NAME = { "Giáo trình Band C": "Giáo trình và luyện đề" };
@@ -165,7 +165,7 @@
       if (d.need.length && !CACHE[d.id] && sel.indexOf(d.id) < 0) return;
       pend.push(cards(d.id).then(function (cs) {
         var s = deckStats(d.id, cs), el = root.querySelector('[data-ds="' + d.id + '"]');
-        if (el) el.innerHTML = s.total.toLocaleString("vi-VN") + " thẻ · đã thuộc " + s.learned + (s.due ? ' · <em>' + s.due + " cần ôn</em>" : "");
+        if (el) el.innerHTML = s.total.toLocaleString("vi-VN") + " thẻ, đã thuộc " + s.learned + (s.due ? ', <em>' + s.due + " cần ôn</em>" : "");
         if (sel.indexOf(d.id) >= 0) { tDue += s.due; tNew += Math.min(s.fresh, Math.max(0, META.newLimit - (META.newc[d.id] || 0))); }
       }).catch(function () { var el = root.querySelector('[data-ds="' + d.id + '"]'); if (el) el.textContent = "Không tải được dữ liệu"; }));
     });
@@ -210,7 +210,7 @@
   }
   function frontHTML(c) {
     var m = META.mode;
-    if (c.gram) return '<div class="ot-f gram" lang="zh-Hant-TW">' + E(c.f) + '</div><div class="ot-tag">Cấu trúc ngữ pháp · nhớ nghĩa và cách dùng</div>';
+    if (c.gram) return '<div class="ot-f gram" lang="zh-Hant-TW">' + E(c.f) + '</div><div class="ot-tag">Cấu trúc ngữ pháp, nhớ nghĩa và cách dùng</div>';
     if (m === "vi") return '<div class="ot-f vi">' + E(c.vi) + '</div><div class="ot-tag">Nói hoặc viết ra tiếng Trung, rồi lật thẻ</div>';
     if (m === "au") return '<button type="button" class="ot-au" data-say-front aria-label="Nghe lại">🔊</button><div class="ot-tag">Nghe rồi đoán chữ và nghĩa</div>';
     return '<div class="ot-f' + (c.sent ? " sent" : "") + '" lang="zh-Hant-TW">' + E(c.f) + "</div>";
@@ -227,7 +227,7 @@
     var it = S.cur, c = it.c, r = DB[it.id + "|" + c.k];
     var left = S.q.length + 1;
     root.innerHTML =
-      '<div class="ko-top"><button type="button" class="btn-s" data-home>← Bộ thẻ</button><span class="ko-crumb">' + E(BYID[it.id].name) + (c.tag ? " · " + E(c.tag) : "") + (it.isNew ? ' · <em class="ot-new">mới</em>' : "") + '</span><span class="ot-left">còn ' + left + " thẻ</span></div>" +
+      '<div class="ko-top"><button type="button" class="btn-s" data-home>← Bộ thẻ</button><span class="ko-crumb">' + E(BYID[it.id].name) + (c.tag ? ", " + E(c.tag) : "") + (it.isNew ? ', <em class="ot-new">mới</em>' : "") + '</span><span class="ot-left">còn ' + left + " thẻ</span></div>" +
       '<div class="ot-card' + (S.flip ? " flip" : "") + '" tabindex="0" data-flip role="button" aria-label="Lật thẻ">' +
         '<div class="ot-face">' + (S.flip ? backHTML(c) : frontHTML(c)) + '</div>' +
         '<button type="button" class="ot-spk" data-say aria-label="Nghe">🔊</button>' +
@@ -336,7 +336,7 @@
     });
     x.fillStyle = th.sub; x.globalAlpha = 0.75; x.font = "600 " + Math.round(30 * u) + 'px "Be Vietnam Pro", system-ui, sans-serif';
     var d = new Date();
-    x.fillText("XING.G TOCFL · từ vựng ngày " + d.getDate() + "/" + (d.getMonth() + 1), W / 2, H * 0.93);
+    x.fillText("XING.G TOCFL, từ vựng ngày " + d.getDate() + "/" + (d.getMonth() + 1), W / 2, H * 0.93);
     x.globalAlpha = 1;
   }
   function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
@@ -356,12 +356,12 @@
         '<div class="ot-wpbox"><h4>① Hình nền màn hình khoá có từ vựng</h4><p class="ot-note">Web tạo một hình nền đúng kích thước điện thoại, phần trên để trống cho đồng hồ. Tải về rồi đặt làm hình nền màn hình khoá: mỗi lần mở máy là thấy từ. Mỗi ngày bấm tạo lại sẽ có nhóm từ mới.</p>' +
           '<div class="ot-opts">' +
             '<label>Lấy từ<select data-wp="src"><option value="learn"' + (WP.src === "learn" ? " selected" : "") + '>Thẻ tôi đang ôn</option><option value="lv"' + (WP.src === "lv" ? " selected" : "") + ">Theo cấp độ</option></select></label>" +
-            '<label>Cấp<select data-wp="lv">' + LVN.map(function (n, i) { return '<option value="' + i + '"' + (WP.lv === i ? " selected" : "") + ">" + LVZ[i] + " · " + n + "</option>"; }).join("") + "</select></label>" +
+            '<label>Cấp<select data-wp="lv">' + LVN.map(function (n, i) { return '<option value="' + i + '"' + (WP.lv === i ? " selected" : "") + ">" + LVZ[i] + ", " + n + "</option>"; }).join("") + "</select></label>" +
             '<label>Số từ<select data-wp="n">' + [1, 2, 3, 4].map(function (n) { return '<option value="' + n + '"' + (WP.n === n ? " selected" : "") + ">" + n + " từ</option>"; }).join("") + "</select></label>" +
             '<label>Màu<select data-wp="theme">' + [["red", "Đỏ XING.G"], ["light", "Sáng"], ["dark", "Tối"], ["jade", "Xanh ngọc"]].map(function (t) { return '<option value="' + t[0] + '"' + (WP.theme === t[0] ? " selected" : "") + ">" + t[1] + "</option>"; }).join("") + "</select></label>" +
             '<label>Kích thước<select data-wp="size">' + [["auto", "Theo máy này"], ["iphone", "iPhone (1179×2556)"], ["iphonemax", "iPhone Pro Max"], ["android", "Android (1080×2400)"], ["tablet", "Máy tính bảng"]].map(function (t) { return '<option value="' + t[0] + '"' + (WP.size === t[0] ? " selected" : "") + ">" + t[1] + "</option>"; }).join("") + "</select></label>" +
           "</div>" +
-          '<div class="ot-wpwrap"><canvas class="ot-cv" aria-label="Xem trước hình nền"></canvas><div class="ot-wpside"><ul class="ot-wlist">' + ws.map(function (w) { return '<li><b lang="zh-Hant-TW">' + E(w.w) + "</b> " + E(w.p) + " · " + E(w.vi) + "</li>"; }).join("") + '</ul><div class="ot-bar"><button type="button" class="btn" data-dl>⬇ Tải hình nền</button><button type="button" class="btn-s" data-shuffle>↻ Đổi nhóm từ</button></div>' +
+          '<div class="ot-wpwrap"><canvas class="ot-cv" aria-label="Xem trước hình nền"></canvas><div class="ot-wpside"><ul class="ot-wlist">' + ws.map(function (w) { return '<li><b lang="zh-Hant-TW">' + E(w.w) + "</b> " + E(w.p) + ", " + E(w.vi) + "</li>"; }).join("") + '</ul><div class="ot-bar"><button type="button" class="btn" data-dl>⬇ Tải hình nền</button><button type="button" class="btn-s" data-shuffle>↻ Đổi nhóm từ</button></div>' +
           '<details class="ot-how"><summary>Cách đặt làm hình nền màn hình khoá</summary><p><b>iPhone:</b> mở ảnh vừa tải trong Ảnh → nút Chia sẻ → <i>Dùng làm hình nền</i> → chọn <i>Đặt làm màn hình khoá</i>. Có thể kéo ảnh để đồng hồ nằm ở vùng trống phía trên.</p><p><b>Android:</b> mở ảnh trong Thư viện/Google Photos → ⋮ → <i>Đặt làm hình nền</i> → <i>Màn hình khoá</i> (hoặc cả hai).</p><p><b>Máy tính:</b> chuột phải vào ảnh → Đặt làm hình nền.</p></details></div></div>' +
         "</div>" +
         '<div class="ot-wpbox"><h4>② Cài XING.G như một ứng dụng trên màn hình chờ</h4><p class="ot-note">Cài xong, biểu tượng con vịt XING.G nằm trên màn hình chờ như một ứng dụng, chạm vào là mở ngay phần ôn tập, không cần gõ địa chỉ web.</p>' +
@@ -395,7 +395,7 @@
   function swReg() { return ("serviceWorker" in navigator) ? navigator.serviceWorker.getRegistration().then(function (r) { return r || navigator.serviceWorker.register("sw.js"); }).then(function () { return navigator.serviceWorker.ready; }) : Promise.reject(new Error("no-sw")); }
   function showTest() {
     var w = wordsForDay(1)[0]; if (!w) return;
-    var title = "📚 " + w.w + "  " + w.p, body = w.vi + " · Chạm để ôn tập trên XING.G";
+    var title = "📚 " + w.w + "  " + w.p, body = w.vi + ", Chạm để ôn tập trên XING.G";
     swReg().then(function (reg) { return reg.showNotification(title, { body: body, icon: "icon-192.png", badge: "icon-192.png", tag: "xingg-wod", data: { url: "./#ontap" } }); })
       .catch(function () { try { new Notification(title, { body: body, icon: "icon-192.png" }); } catch (e) { flash("Không gửi được thông báo trên trình duyệt này."); } });
   }
@@ -443,7 +443,7 @@
       try { if (window.XACC) XACC.done("hinhnen-" + today()); } catch (e) {}
       return;
     }
-    if (t.closest("[data-shuffle]")) { shuffleN++; var ws = wordsForDay(WP.n, today() + shuffleN * 17); var cv2 = root.querySelector(".ot-cv"); drawWallpaper(cv2, ws); root.querySelector(".ot-wlist").innerHTML = ws.map(function (w) { return '<li><b lang="zh-Hant-TW">' + E(w.w) + "</b> " + E(w.p) + " · " + E(w.vi) + "</li>"; }).join(""); return; }
+    if (t.closest("[data-shuffle]")) { shuffleN++; var ws = wordsForDay(WP.n, today() + shuffleN * 17); var cv2 = root.querySelector(".ot-cv"); drawWallpaper(cv2, ws); root.querySelector(".ot-wlist").innerHTML = ws.map(function (w) { return '<li><b lang="zh-Hant-TW">' + E(w.w) + "</b> " + E(w.p) + ", " + E(w.vi) + "</li>"; }).join(""); return; }
     if (t.closest("[data-install]")) { if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(function () { deferredPrompt = null; renderLock(); }); } return; }
     if (t.closest("[data-notify]")) { enableNotify(); return; }
     if (t.closest("[data-test]")) { if ("Notification" in window && Notification.permission === "granted") showTest(); else enableNotify(); return; }

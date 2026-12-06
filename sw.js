@@ -9,7 +9,7 @@ function showWod() {
     var t = today(), w = list.filter(function (x) { return x.d === t; })[0] || list[list.length - 1];
     if (!w) return;
     return self.registration.showNotification("📚 " + w.w + "  " + w.p, {
-      body: w.vi + " · Chạm để ôn tập trên XING.G", icon: "icon-192.png", badge: "icon-192.png", tag: "xingg-wod", data: { url: "./#ontap" }
+      body: w.vi + ", Chạm để ôn tập trên XING.G", icon: "icon-192.png", badge: "icon-192.png", tag: "xingg-wod", data: { url: "./#ontap" }
     });
   }).catch(function () {});
 }

@@ -32,6 +32,7 @@ function route_(req) {
   var a = String(req.action || '');
   if (a === 'visit' || a === 'stats') return visit_(req, a === 'visit');
   if (a === 'board') return board_(req);
+  if (a === 'hall') return hall_(req);
   if (a === 'feed') return feed_(req);
   if (a === 'post') return post_(req);
   var lock = LockService.getScriptLock();
@@ -226,6 +227,7 @@ function board_(q) {
       done: fresh ? Math.max(0, (+o.doneCount || 0) - (+o.wkDoneBase || 0)) : 0,
       pts: fresh ? Math.max(0, (+o.pts || 0) - (+o.wkPtsBase || 0)) : 0
     } : { u: o.u, sec: +o.sec || 0, done: +o.doneCount || 0, pts: +o.pts || 0 };
+    r.tp = +o.pts || 0;
     r._token = o.token;
     return r;
   }).filter(function (r) { return r.sec > 0 || r.done > 0 || r.pts > 0; });
@@ -236,8 +238,30 @@ function board_(q) {
   if (q.token) {
     for (var i = 0; i < rows.length; i++) if (rows[i]._token === q.token) { me = rows[i]; break; }
   }
-  var strip = function (r) { return { u: r.u, sec: r.sec, done: r.done, pts: r.pts, rank: r.rank }; };
+  var strip = function (r) { return { u: r.u, sec: r.sec, done: r.done, pts: r.pts, tp: r.tp, rank: r.rank }; };
   return { ok: true, rows: rows.slice(0, 50).map(strip), me: me ? strip(me) : null };
+}
+
+/* ---------------- Cao thủ TOCFL trong tháng ----------------
+   Điểm thi thử TOCFL tổng hợp được lưu trong "best" với khoá tt-A-2612 (đề đầy đủ) hoặc tq-A-2612 (đề rút gọn),
+   giá trị là phần trăm của 160 điểm. */
+function hall_(q) {
+  var ym = Utilities.formatDate(new Date(), TZ, 'yyMM');
+  var boards = { A: [], B: [], C: [], Q: [] };
+  readUsers_().forEach(function (o) {
+    var b = parse_(o.best, {});
+    ['A', 'B', 'C'].forEach(function (k) { var v = +b['tt-' + k + '-' + ym] || 0; if (v) boards[k].push({ u: o.u, s: v, _t: o.token }); });
+    var bq = 0, bb = '';
+    ['A', 'B', 'C'].forEach(function (k) { var v = +b['tq-' + k + '-' + ym] || 0; if (v > bq) { bq = v; bb = k; } });
+    if (bq) boards.Q.push({ u: o.u, s: bq, b: bb, _t: o.token });
+  });
+  var out = {}, me = {};
+  Object.keys(boards).forEach(function (k) {
+    var list = boards[k].sort(function (a, b) { return b.s - a.s || String(a.u).localeCompare(String(b.u)); });
+    list.forEach(function (r, i) { r.rank = i + 1; if (q.token && r._t === q.token) me[k] = { rank: r.rank, s: r.s }; });
+    out[k] = list.slice(0, 5).map(function (r) { return { u: r.u, s: r.s, b: r.b, rank: r.rank }; });
+  });
+  return { ok: true, ym: ym, boards: out, me: me };
 }
 
 /* ---------------- góp ý ---------------- */

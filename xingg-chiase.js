@@ -150,7 +150,7 @@
       return '<button type="button" class="sx-im" data-zoom="' + esc(f.id) + '" aria-label="Phóng to ảnh ' + esc(f.name) + '"><img src="' + img(f.id, 900) + '" alt="' + esc(f.name) + '" loading="lazy" referrerpolicy="no-referrer"></button>';
     }).join("") + "</div>";
     h += pdfs.map(function (f) {
-      return '<a class="sx-pdf" href="' + view(f.id) + '" target="_blank" rel="noopener"><img src="' + img(f.id, 300) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="sx-pdfic">PDF</span><span class="sx-fn">' + esc(f.name) + '<small>' + kb(f.size || 0) + ' · Bấm để mở</small></span></a>';
+      return '<a class="sx-pdf" href="' + view(f.id) + '" target="_blank" rel="noopener"><img src="' + img(f.id, 300) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="sx-pdfic">PDF</span><span class="sx-fn">' + esc(f.name) + '<small>' + kb(f.size || 0) + ', Bấm để mở</small></span></a>';
     }).join("");
     return h;
   }
@@ -161,7 +161,7 @@
   function postHtml(p) {
     var u = me();
     return '<article class="sx-post k-' + esc(p.kind) + '" data-pid="' + esc(p.id) + '">' +
-      '<div class="sx-ph"><span class="sx-av">' + esc(String(p.u).charAt(0).toUpperCase()) + '</span><div><b>' + esc(p.u) + '</b><small>' + ago(p.time) + ' · ' + (KIND[p.kind] || "Chia sẻ") + (p.pending ? ' · <em>Đang chờ duyệt</em>' : "") + '</small></div>' +
+      '<div class="sx-ph"><span class="sx-av">' + esc(String(p.u).charAt(0).toUpperCase()) + '</span><div><b>' + esc(p.u) + '</b><small>' + ago(p.time) + ', ' + (KIND[p.kind] || "Chia sẻ") + (p.pending ? ', <em>Đang chờ duyệt</em>' : "") + '</small></div>' +
       (p.mine ? '<button type="button" class="sx-lnk" data-delp="' + esc(p.id) + '">Xoá bài</button>' : "") + '</div>' +
       (p.kind === "thanhtich" && p.level ? '<div class="sx-badge"><span class="lv">' + esc(p.level) + '</span><span><b>Đạt TOCFL ' + esc(p.level) + '</b>' + (p.score ? "<small>" + esc(p.score) + "</small>" : "") + '</span></div>' : "") +
       (p.text ? '<p class="sx-text">' + esc(p.text) + '</p>' : "") +

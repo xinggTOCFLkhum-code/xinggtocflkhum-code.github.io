@@ -69,7 +69,7 @@
       var w = clean(r[0]), len = w.length;
       var wrong = pickN(rows.filter(function (x) { var c = clean(x[0]); return c !== w && c.length === len && (c[0] === w[0] || c[len - 1] === w[len - 1] || Math.random() < 0.08); }), 3).map(function (x) { return clean(x[0]); });
       if (wrong.length < 3) wrong = wrong.concat(pickN(rows.filter(function (x) { return clean(x[0]) !== w && wrong.indexOf(clean(x[0])) < 0; }), 3 - wrong.length).map(function (x) { return clean(x[0]); }));
-      out.push(mkQ({ sec: "L", type: "Nghe từ", lead: "Nghe và chọn từ bạn nghe được.", audio: [["f", w]], opts: [w].concat(wrong), a: 0, tr: w + " · " + r[1], note: r[1] + " · " + (r[5] || "") }));
+      out.push(mkQ({ sec: "L", type: "Nghe từ", lead: "Nghe và chọn từ bạn nghe được.", audio: [["f", w]], opts: [w].concat(wrong), a: 0, tr: w + ", " + r[1], note: r[1] + ", " + (r[5] || "") }));
     });
     return out;
   }
@@ -114,7 +114,7 @@
   function qGrammar(lo, hi, n) {
     var G = window.GRAMMAR, pool = []; if (!G) return [];
     G.points.forEach(function (p) { var l = parseFloat(p.lv); if (l >= lo && l <= hi) (p.q || []).forEach(function (q) { pool.push([p, q]); }); });
-    return pickN(pool, n).map(function (x) { var p = x[0], q = x[1]; return mkQ({ sec: "R", type: "Chọn từ điền", lead: "Chọn từ thích hợp điền vào chỗ trống.", stem: q.s, opts: q.o.slice(), a: q.a, note: p.vi + " · " + p.pt }); });
+    return pickN(pool, n).map(function (x) { var p = x[0], q = x[1]; return mkQ({ sec: "R", type: "Chọn từ điền", lead: "Chọn từ thích hợp điền vào chỗ trống.", stem: q.s, opts: q.o.slice(), a: q.a, note: p.vi + ", " + p.pt }); });
   }
   function qWordMeaning(lvs, n) {
     var rows = v8().filter(function (r) { return lvs.indexOf(r[3]) >= 0 && r[5]; }), out = [];
@@ -122,7 +122,7 @@
       var pos = String(r[2]).split("/")[0];
       var wrong = pickN(rows.filter(function (x) { return x !== r && String(x[2]).split("/")[0] === pos && x[5] !== r[5]; }), 3).map(function (x) { return x[5]; });
       if (wrong.length < 3) return;
-      out.push(mkQ({ sec: "R", type: "Từ vựng", lead: "「" + clean(r[0]) + "」 nghĩa là gì?", stem: clean(r[0]), opts: [r[5]].concat(wrong), a: 0, note: clean(r[0]) + " · " + r[1] }));
+      out.push(mkQ({ sec: "R", type: "Từ vựng", lead: "「" + clean(r[0]) + "」 nghĩa là gì?", stem: clean(r[0]), opts: [r[5]].concat(wrong), a: 0, note: clean(r[0]) + ", " + r[1] }));
     });
     return out;
   }
@@ -256,11 +256,11 @@
     var hist = LS(HIST_K, []).slice(-6).reverse();
     root.innerHTML =
       '<div class="hc-box"><h3>1. Chọn cấp đề</h3><div class="hc-bands" style="grid-template-columns:repeat(3,minmax(0,1fr))">' +
-      [["A", "Band A 入門基礎級", "A1–A2 · từ, câu, hội thoại ngắn"], ["B", "Band B 進階高階級", "B1–B2 · hội thoại, đoạn văn, đọc hiểu"], ["C", "Band C 流利精通級", "C1–C2 · đoạn văn dài, từ ngữ học thuật"]].map(function (b) { return '<button type="button" class="hc-band" data-tb="' + b[0] + '" aria-pressed="' + (opt.band === b[0]) + '"><b>' + b[1] + "</b><span>" + b[2] + "</span></button>"; }).join("") + "</div></div>" +
-      '<div class="hc-box"><h3>2. Chọn độ dài</h3><div class="hc-seg big">' + Object.keys(LENS).map(function (k) { var L = LENS[k]; return '<button type="button" data-tl="' + k + '" aria-pressed="' + (opt.len === k) + '">' + L.name + ": " + L.L + " nghe + " + L.R + " đọc · " + (L.tL + L.tR) + " phút</button>"; }).join("") + "</div>" +
+      [["A", "Band A 入門基礎級", "A1–A2, từ, câu, hội thoại ngắn"], ["B", "Band B 進階高階級", "B1–B2, hội thoại, đoạn văn, đọc hiểu"], ["C", "Band C 流利精通級", "C1–C2, đoạn văn dài, từ ngữ học thuật"]].map(function (b) { return '<button type="button" class="hc-band" data-tb="' + b[0] + '" aria-pressed="' + (opt.band === b[0]) + '"><b>' + b[1] + "</b><span>" + b[2] + "</span></button>"; }).join("") + "</div></div>" +
+      '<div class="hc-box"><h3>2. Chọn độ dài</h3><div class="hc-seg big">' + Object.keys(LENS).map(function (k) { var L = LENS[k]; return '<button type="button" data-tl="' + k + '" aria-pressed="' + (opt.len === k) + '">' + L.name + ": " + L.L + " nghe + " + L.R + " đọc, " + (L.tL + L.tR) + " phút</button>"; }).join("") + "</div>" +
       '<p class="hc-note" style="margin-top:12px">Mỗi lần bấm là một đề mới, câu hỏi được rút ngẫu nhiên từ toàn bộ dữ liệu trên web: 8000 từ, 496 điểm ngữ pháp, câu ví dụ, 33 hội thoại, ngân hàng luyện đề B1–B2 và giáo trình Band C. Phần Nghe do máy đọc bằng giọng tiếng Trung Đài Loan, mỗi câu được nghe tối đa 2 lần như khi luyện. Làm xong có điểm từng phần, ước lượng cấp độ và lời giải.</p>' +
       '<button type="button" class="btn hc-go" data-start>▶ Bắt đầu thi thử</button></div>' +
-      (hist.length ? '<div class="hc-box"><h3>Lịch sử thi thử</h3><ul class="tt-hist">' + hist.map(function (h) { return "<li><b>Band " + h.b + "</b> · " + LENS[h.len].name + " · Nghe " + h.l + "/80 · Đọc " + h.r + "/80 → <em>" + E(h.lv) + "</em><small>" + new Date(h.t).toLocaleDateString("vi-VN") + "</small></li>"; }).join("") + "</ul></div>" : "");
+      (hist.length ? '<div class="hc-box"><h3>Lịch sử thi thử</h3><ul class="tt-hist">' + hist.map(function (h) { return "<li><b>Band " + h.b + "</b>, " + LENS[h.len].name + ", Nghe " + h.l + "/80, Đọc " + h.r + "/80 → <em>" + E(h.lv) + "</em><small>" + new Date(h.t).toLocaleDateString("vi-VN") + "</small></li>"; }).join("") + "</ul></div>" : "");
   }
 
   var timer = null;
@@ -303,9 +303,9 @@
     if (q.qtext && !isL) body += '<p class="tt-qt" lang="zh-Hant-TW">' + E(q.qtext) + "</p>";
     if (isL) body += '<div class="tt-aud"><button type="button" class="btn" data-play' + (plays >= 2 ? " disabled" : "") + ">🔊 " + (plays ? "Nghe lại" : "Nghe") + "</button><span>Đã nghe " + plays + "/2 lần</span></div>";
     root.innerHTML =
-      '<div class="tt-top"><span class="tt-sec">' + (isL ? "Phần 1 · Nghe 聽力" : "Phần 2 · Đọc 閱讀") + '</span><span class="tt-clock">⏱ <b data-clock>' + clock(T.left) + '</b></span><button type="button" class="btn-s" data-quit>Thoát</button></div>' +
+      '<div class="tt-top"><span class="tt-sec">' + (isL ? "Phần 1, Nghe 聽力" : "Phần 2, Đọc 閱讀") + '</span><span class="tt-clock">⏱ <b data-clock>' + clock(T.left) + '</b></span><button type="button" class="btn-s" data-quit>Thoát</button></div>' +
       '<div class="tt-nav">' + list.map(function (x, k) { return '<button type="button" data-go="' + x[1] + '" class="' + (x[1] === T.i ? "cur " : "") + (T.ans[x[1]] != null ? "done" : "") + '">' + (k + 1) + "</button>"; }).join("") + "</div>" +
-      '<div class="tt-q"><div class="tt-type">Câu ' + (pos + 1) + "/" + list.length + " · " + E(q.type) + '</div><p class="tt-lead">' + E(q.lead) + "</p>" + body +
+      '<div class="tt-q"><div class="tt-type">Câu ' + (pos + 1) + "/" + list.length + ", " + E(q.type) + '</div><p class="tt-lead">' + E(q.lead) + "</p>" + body +
       '<div class="tt-opts">' + q.opts.map(function (o, k) { return '<button type="button" class="tt-o" data-a="' + k + '" aria-pressed="' + (a === k) + '"><span>' + "ABCD"[k] + '</span><b lang="zh-Hant-TW">' + E(o) + "</b></button>"; }).join("") + "</div></div>" +
       '<div class="tt-foot"><button type="button" class="btn-s" data-prev' + (pos === 0 ? " disabled" : "") + ">← Câu trước</button>" +
       (pos < list.length - 1 ? '<button type="button" class="btn" data-next>Câu sau →</button>' : (isL ? '<button type="button" class="btn" data-toR>Sang phần Đọc →</button>' : '<button type="button" class="btn" data-finish>Nộp bài</button>')) + "</div>";
@@ -333,12 +333,12 @@
     var lv = "Chưa đạt ngưỡng " + (T.band === "A" ? "入門級" : T.band === "B" ? "進階級" : "流利級");
     CUT[T.band].some(function (c) { if (tot >= c[1] && sL >= c[2] && sR >= c[3]) { lv = c[0]; return true; } return false; });
     var hist = LS(HIST_K, []); hist.push({ b: T.band, len: T.len, l: sL, r: sR, lv: lv, t: Date.now() }); LSset(HIST_K, hist.slice(-30));
-    try { if (window.XACC) { XACC.done("thitong-" + T.band); if (XACC.score) XACC.score("thitong-" + T.band, Math.round(tot / 160 * 100)); } } catch (e) {}
+    try { if (window.XACC) { XACC.done("thitong-" + T.band); var nd = new Date(), ym = String(nd.getFullYear()).slice(2) + ("0" + (nd.getMonth() + 1)).slice(-2); if (XACC.score) XACC.score((T.len === "full" ? "tt-" : "tq-") + T.band + "-" + ym, Math.round(tot / 160 * 100)); } } catch (e) {}
     var cuts = CUT[T.band].slice().reverse().map(function (c) { return "<li><b>" + c[0] + "</b>: tổng ≥ " + c[1] + ", Nghe ≥ " + c[2] + ", Đọc ≥ " + c[3] + "</li>"; }).join("");
-    var types = Object.keys(r.types).map(function (k) { var v = r.types[k], p = Math.round(v[0] / v[1] * 100); return '<li><span>' + (k[0] === "L" ? "Nghe · " : "Đọc · ") + E(k.slice(2)) + '</span><span class="bar2"><i style="width:' + p + '%"></i></span><b>' + v[0] + "/" + v[1] + "</b></li>"; }).join("");
+    var types = Object.keys(r.types).map(function (k) { var v = r.types[k], p = Math.round(v[0] / v[1] * 100); return '<li><span>' + (k[0] === "L" ? "Nghe, " : "Đọc, ") + E(k.slice(2)) + '</span><span class="bar2"><i style="width:' + p + '%"></i></span><b>' + v[0] + "/" + v[1] + "</b></li>"; }).join("");
     root.innerHTML =
       (auto ? '<p class="tt-warn">Hết giờ, bài đã được nộp tự động.</p>' : "") +
-      '<div class="tt-res"><div class="tt-score"><div><span>Nghe</span><b>' + sL + '</b><small>/80 · đúng ' + r.L[0] + "/" + r.L[1] + '</small></div><div><span>Đọc</span><b>' + sR + '</b><small>/80 · đúng ' + r.R[0] + "/" + r.R[1] + '</small></div><div class="tot"><span>Tổng</span><b>' + tot + '</b><small>/160</small></div></div>' +
+      '<div class="tt-res"><div class="tt-score"><div><span>Nghe</span><b>' + sL + '</b><small>/80, đúng ' + r.L[0] + "/" + r.L[1] + '</small></div><div><span>Đọc</span><b>' + sR + '</b><small>/80, đúng ' + r.R[0] + "/" + r.R[1] + '</small></div><div class="tot"><span>Tổng</span><b>' + tot + '</b><small>/160</small></div></div>' +
       '<p class="tt-lv">Ước lượng: <b>' + E(lv) + "</b></p>" +
       '<p class="hc-note">Điểm trên được quy đổi đơn giản (tỉ lệ đúng × 80) để so với ngưỡng cấp chứng chỉ của 華測會. Điểm thi thật được chấm theo mô hình thống kê nên có thể chênh lệch; hãy dùng kết quả này để biết phần nào cần luyện thêm.</p><ul class="tt-cut">' + cuts + "</ul>" +
       '<h4>Kết quả theo dạng câu</h4><ul class="tt-types">' + types + "</ul>" +
@@ -348,7 +348,7 @@
     var box = root.querySelector(".tt-rev"); box.hidden = false;
     box.innerHTML = "<h4>Lời giải</h4>" + T.qs.map(function (q, i) {
       var u = T.ans[i], ok = u === q.a;
-      return '<div class="tt-ri ' + (ok ? "ok" : "bad") + '"><div class="tt-type">' + (q.sec === "L" ? "Nghe" : "Đọc") + " · " + E(q.type) + " · " + (ok ? "✓ Đúng" : u == null ? "Chưa làm" : "✗ Sai") + "</div>" +
+      return '<div class="tt-ri ' + (ok ? "ok" : "bad") + '"><div class="tt-type">' + (q.sec === "L" ? "Nghe" : "Đọc") + ", " + E(q.type) + ", " + (ok ? "✓ Đúng" : u == null ? "Chưa làm" : "✗ Sai") + "</div>" +
         (q.tr ? '<div class="tt-tr" lang="zh-Hant-TW">' + E(q.tr) + "</div>" : "") +
         (q.stem ? '<p class="tt-stem" lang="zh-Hant-TW">' + E(q.stem) + "</p>" : "") +
         (q.qtext && q.sec === "R" ? '<p class="tt-qt" lang="zh-Hant-TW">' + E(q.qtext) + "</p>" : "") +

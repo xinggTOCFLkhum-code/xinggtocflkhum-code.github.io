@@ -757,7 +757,37 @@ body.only #acctFloat .acct-menu{position:absolute}
 .lb-stats div{background:var(--jade-soft);border-radius:10px;padding:10px 12px;font-size:.8rem;color:var(--muted)}
 .lb-stats b{display:block;color:var(--jade);font:800 1.5rem/1.2 var(--f-display)}
 .lb-break{display:grid;gap:6px;font-size:.88rem;margin:0;padding:0;list-style:none}
+.lb-mylv{display:flex;gap:10px;align-items:center}.lb-mylv .lb-av{width:44px;height:44px;font-size:1.1rem}.lb-mylv b{display:block;color:var(--jade);font:800 1.05rem var(--f-display)}.lb-mylv small{color:var(--muted)}
 .lb-break li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:5px}
+
+/* leaderboard v2 */
+.lb2{grid-template-columns:280px minmax(0,1fr) 290px}
+@media (max-width:1180px){.lb2{grid-template-columns:minmax(0,1fr) 290px}.lb2 .lb-hall{grid-column:1/-1}}
+@media (max-width:860px){.lb2{grid-template-columns:1fr}}
+.lb-h{margin:0 0 10px;font:800 1.15rem var(--f-display)}
+.lb-hall{display:grid;gap:12px;align-content:start}
+.lb-hall .hh{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:var(--r);padding:14px 16px}
+.lb-hall .hh b{display:block;font:800 1.1rem var(--f-display)}.lb-hall .hh span{font-size:.8rem;opacity:.85}
+.lb-hb{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.lb-hb h4{margin:0 0 8px;font:800 .8rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--jade)}
+.lb-hr{display:grid;grid-template-columns:26px 28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;font-size:.9rem;border-top:1px dashed var(--line)}
+.lb-hr:first-of-type{border-top:0}.lb-hr .md{text-align:center;font-weight:800;color:var(--muted)}
+.lb-hr .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb-hr b{color:var(--jade);font-variant-numeric:tabular-nums}
+.lb-hr.me{background:var(--jade-soft);border-radius:8px;padding-inline:4px}
+.lb-av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .8rem var(--f-body);color:#fff;background:var(--jade);flex:none}
+.lb-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:12px}
+.lb-pd{display:grid;justify-items:center;gap:4px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 8px 12px;position:relative;min-width:0}
+.lb-pd .lb-av{width:52px;height:52px;font-size:1.3rem;box-shadow:0 0 0 3px var(--surface),0 0 0 5px #E8B931}
+.lb-pd.p2 .lb-av{box-shadow:0 0 0 3px var(--surface),0 0 0 5px #B8C0C8}.lb-pd.p3 .lb-av{box-shadow:0 0 0 3px var(--surface),0 0 0 5px #C98A55}
+.lb-pd.p1{padding-top:22px;background:linear-gradient(180deg,#FFF7DD,var(--surface))}
+.lb-pd .cr{position:absolute;top:-14px;font-size:1.4rem}
+.lb-pd .nm{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-pd .v{font:800 1.15rem var(--f-display);color:var(--jade)}
+.lb-lv{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--jade-soft);color:var(--jade);white-space:nowrap}
+.lb-row .nmw{display:flex;align-items:center;gap:8px;min-width:0}.lb-row .nmw>div{min-width:0;display:grid}
+.lb-tit{font-size:.74rem;color:var(--muted)}
+@media (max-width:560px){.lb-row{grid-template-columns:36px minmax(0,1fr) 64px;font-size:.88rem;padding:9px 10px}.lb-row .num:not(.on){display:none}.lb-pd .lb-av{width:42px;height:42px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lb-pd.p1{background:linear-gradient(180deg,#3a3010,var(--surface))}}
 .lb-card small{color:var(--muted);font-size:.8rem;line-height:1.5}
 @media (max-width:560px){.lb-row{grid-template-columns:30px minmax(0,1fr) 52px 44px 56px;gap:6px;padding:10px 10px;font-size:.84rem}}
 /* feedback */
@@ -2405,12 +2435,93 @@ body[data-page="gate"] #pgPager{display:none}
 .a1-chars button.on{border-color:var(--jade);background:var(--jade);color:#fff}.a1-chars button.done::after{content:"✓";position:absolute;top:-4px;right:-3px;font:700 .7rem var(--f-body);color:var(--ok);background:var(--surface);border-radius:50%;width:14px;height:14px;display:grid;place-items:center}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .a1-grid{background-color:#211b1a}:root:not([data-theme="light"]) .a1-s.tone{background:#3a2a10}}
 :root[data-theme="dark"] .a1-grid{background-color:#211b1a}:root[data-theme="dark"] .a1-s.tone{background:#3a2a10}
+
+/* ===== tốc độ đọc bài khóa ===== */
+.vh-spd{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.vh-spd .sx-btn{padding:4px 9px;font-size:.8rem}
+/* ===== Nhập môn A1: thêm ===== */
+.a1-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.a1-search{flex:1 1 260px;max-width:420px}
+.a1-zy{display:block;font:500 .72rem var(--f-han);font-style:normal;color:var(--muted);letter-spacing:.05em}
+.a1-cell.on .a1-zy,.a1-cell:hover .a1-zy{color:#fff}.a1-cell.hit{outline:3px solid #E8B931}
+.a1-zyb{font:600 1.2rem var(--f-han);color:var(--muted)}
+.a1-t .a1-zy{font-size:.9rem}
+.a1-dl{margin:6px 0;padding-left:18px;display:grid;gap:5px;font-size:.9rem}
+.a1-dtbl{overflow:auto;margin:8px 0}.a1-dtbl table{border-collapse:collapse;min-width:420px;width:100%;font-size:.9rem;background:var(--surface)}
+.a1-dtbl th,.a1-dtbl td{border:1px solid var(--line);padding:6px 10px;text-align:left}.a1-dtbl th{background:var(--jade-soft);color:var(--jade)}
+.a1-dw{border:0;background:none;font:700 1.05rem var(--f-han);color:var(--ink);cursor:pointer;padding:0}.a1-dw:hover{color:var(--jade)}
+.a1-mx{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
+.a1-mh{display:grid;place-items:center;font:800 .8rem var(--f-body);color:var(--jade)}
+.a1-mc{display:grid;gap:1px;justify-items:center;padding:8px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--f-body);position:relative;min-width:0}
+.a1-mc b{font:800 .95rem var(--f-display);color:var(--jade)}.a1-mc span{font:600 1rem var(--f-han)}.a1-mc small{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.a1-mc em{position:absolute;top:3px;right:5px;font-style:normal;font-size:.62rem;font-weight:800}.a1-mc em.ok{color:var(--ok)}.a1-mc em.mid{color:#C77700}.a1-mc em.bad{color:var(--bad)}
+.a1-mc.on{border-color:var(--jade);background:var(--jade-soft)}
+@media (max-width:560px){.a1-mx{grid-template-columns:30px repeat(5,minmax(0,1fr));gap:4px}.a1-mc small{display:none}.a1-mc span{font-size:.85rem}}
+.a1-cbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.a1-cw{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,260px);gap:16px;align-items:center}.a1-cw>div{display:grid;gap:2px}
+.a1-cw b{font:700 2.6rem/1.2 var(--f-han)}.a1-cpy{font:700 1.2rem var(--f-body);color:var(--jade)}.a1-cw small{color:var(--muted)}
+.a1-ct{width:100%;height:auto;color:var(--ink)}
+@media (max-width:560px){.a1-cw{grid-template-columns:minmax(0,1fr)}}
+.a1-clist{display:flex;flex-wrap:wrap;gap:6px}.a1-clist button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 9px;font:600 .95rem var(--f-han);cursor:pointer}.a1-clist button.on{background:var(--jade);color:#fff;border-color:var(--jade)}
+.a1-cq{display:grid;gap:12px}.a1-cq h4{margin:0;font:800 1.1rem var(--f-display)}
+/* ===== Lượng từ ===== */
+.lt-root{margin-top:22px;display:grid;gap:14px}
+.lt-tools .search{max-width:560px}
+.lt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.lt-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.lt-card header{display:flex;gap:12px;align-items:center}.lt-card header div{display:grid}.lt-card header b{color:var(--jade);font-size:1.05rem}.lt-card header span{font-size:.88rem}
+.lt-mw{width:58px;height:58px;flex:none;border-radius:14px;border:0;background:var(--jade);color:#fff;font:700 2rem var(--f-han);cursor:pointer}
+.lt-card p{margin:0;font-size:.86rem;color:var(--muted)}
+.lt-ns{display:flex;flex-wrap:wrap;gap:6px}
+.lt-n{display:grid;gap:0;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:5px 9px;cursor:pointer;font-family:var(--f-body);position:relative}
+.lt-n b{font:600 1rem var(--f-han)}.lt-n span{font-size:.72rem;color:var(--jade)}.lt-n small{font-size:.72rem;color:var(--muted)}
+.lt-n em,.lt-tw{font-style:normal;font-size:.62rem;font-weight:800;color:#fff;background:#2B6CB0;border-radius:6px;padding:0 5px}.lt-n em{position:absolute;top:-6px;right:-4px}
+.lt-qvi{font:500 .9rem var(--f-body);color:var(--muted)}
+.lt-dt td:first-child button{font-size:1rem}
+.lt-cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lt-cmp div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.lt-cmp h4{margin:0 0 6px;font:800 .95rem var(--f-display);color:var(--jade)}.lt-cmp p{margin:0;font-size:.88rem}
+@media (max-width:760px){.lt-cmp{grid-template-columns:minmax(0,1fr)}}
+/* ===== Giấy luyện viết ===== */
+.gv-root{margin-top:22px;display:grid;gap:14px}
+.gv-wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.gv-wrap{grid-template-columns:minmax(0,1fr)}}
+.gv-opts{display:grid;gap:12px}
+.gv-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gv-type{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;text-align:left;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-family:var(--f-body)}
+.gv-type svg{grid-row:1/3;width:34px;height:34px}.gv-type b{font:700 1rem var(--f-han)}.gv-type span{font-size:.72rem;color:var(--muted);line-height:1.3}
+.gv-type[aria-pressed=true]{border-color:var(--jade);background:var(--jade-soft)}
+.gv-lab{display:grid;gap:4px;font-size:.84rem;font-weight:600;margin-top:10px}
+.gv-lab textarea{font:500 1.3rem var(--f-han);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.gv-lab select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:120px}
+.gv-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem;color:var(--muted);margin-top:6px}
+.gv-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:.85rem;color:var(--muted)}.gv-row>span:first-child{min-width:64px}
+.gv-prev{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;background:color-mix(in srgb,var(--line) 45%,var(--bg));border-radius:16px;padding:14px}
+.gv-pages{display:grid;gap:14px;justify-items:center}
+.gv-page{position:relative;width:100%;max-width:560px;box-shadow:0 6px 20px rgb(0 0 0/.15);background:#fff}.gv-page svg{display:block;width:100%;height:auto}
+.gv-page>span{position:absolute;top:-10px;left:8px;font-size:.7rem;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 6px}
+@media (max-width:900px){.gv-prev{position:static;max-height:none}}
+/* ===== Lịch khai giảng ===== */
+.kg-root{margin-top:22px;display:grid;gap:16px}
+.kg-hero{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:20px;padding:20px 24px}
+.kg-hero>div{display:grid;gap:3px}.kg-k{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}.kg-hero b{font:800 clamp(1.2rem,2.6vw,1.6rem) var(--f-display)}.kg-hero span{opacity:.9}
+.kg-cta{background:#fff!important;color:var(--brand)!important;border-color:#fff!important}
+.kg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.kg-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.kg-card header{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.kg-code{font:800 .8rem var(--f-body);letter-spacing:.06em;background:#2a2424;color:#fff;border-radius:999px;padding:3px 10px}
+.kg-st{font-size:.74rem;font-weight:800;border-radius:999px;padding:3px 10px}.kg-st.ok{background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ok)}.kg-st.warn{background:#FFF0D6;color:#A65F00}.kg-st.full{background:var(--line);color:var(--muted)}.kg-st.info{background:#E3EEFF;color:#2B6CB0}
+.kg-card h3{margin:0;font:800 1.15rem/1.3 var(--f-display)}
+.kg-lv{display:flex;align-items:center;gap:8px;font-weight:700}.kg-lv span{background:var(--jade-soft);color:var(--jade);border-radius:8px;padding:2px 9px;font-size:.88rem}.kg-lv i{font-style:normal;color:var(--muted)}
+.kg-card dl{margin:0;display:grid;gap:6px}.kg-card dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;font-size:.88rem}.kg-card dt{color:var(--muted)}.kg-card dd{margin:0}
+.kg-note{margin:0;font-size:.85rem;color:var(--muted);background:var(--bg);border-radius:10px;padding:8px 10px}
+.kg-seat{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}.kg-seat .bar2{height:7px;border-radius:7px;background:var(--line);overflow:hidden}.kg-seat .bar2 i{display:block;height:100%;background:var(--jade)}
+.kg-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kg-fee{font:800 1.3rem var(--f-display);color:var(--jade);margin-right:auto}
+.kg-foot .btn{background:var(--jade);color:#fff;padding:8px 16px}
+.kg-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kg-info ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.9rem}
+@media (max-width:760px){.kg-info{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <div class="mb-top"><div class="wrap">
   <span class="tx">Tiếng Trung phồn thể Luyện thi TOCFL cho người Việt</span>
   <span class="vc" id="vcTop" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></span>
-  <span class="tl"><a href="#xephang">Bảng xếp hạng</a><a href="#chiase">Thành tích</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cà phê</a><a href="#lienhe">Liên hệ</a><button class="hz-btn hz-mini" type="button" data-hz-keep aria-pressed="false" aria-label="Đang xem chữ phồn thể. Bấm để xem chữ giản thể"><span class="t" lang="zh-Hant">繁</span><span class="s" lang="zh-Hans">简</span></button></span>
+  <span class="tl"><a href="#khaigiang">Lịch khai giảng</a><a href="#xephang">Bảng xếp hạng</a><a href="#chiase">Thành tích</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cà phê</a><a href="#lienhe">Liên hệ</a><button class="hz-btn hz-mini" type="button" data-hz-keep aria-pressed="false" aria-label="Đang xem chữ phồn thể. Bấm để xem chữ giản thể"><span class="t" lang="zh-Hant">繁</span><span class="s" lang="zh-Hans">简</span></button></span>
 </div></div>
 <div class="stk-pop" id="stkPop" role="dialog" aria-label="Chuỗi ngày học" hidden></div>
 <script>
@@ -2530,10 +2641,10 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
     <nav class="mbnav" aria-label="Mục chính">
       <a href="#capdo" data-grp="home">Trang chủ</a>
       <div class="dd" data-grp="g1"><button type="button" aria-expanded="false" aria-haspopup="true">Bài giảng<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#baigiang" role="menuitem"><span class="ic" aria-hidden="true">課</span><b>Tất cả bài giảng</b><small>7 bài, 379 slide</small></a><a href="#baigiang-a" role="menuitem"><span class="ic" aria-hidden="true">A</span><b>Band A Sơ cấp</b><small>Lv1 入門級, Lv2 基礎級</small></a><a href="#baigiang-b" role="menuitem"><span class="ic" aria-hidden="true">B</span><b>Band B Trung cấp</b><small>Lv3 進階級, Lv4 高階級</small></a><a href="#baigiang-c" role="menuitem"><span class="ic" aria-hidden="true">C</span><b>Band C Cao cấp</b><small>Lv5 流利級, Lv6 精通級</small></a><a href="#lotrinh" role="menuitem"><span class="ic" aria-hidden="true">路</span><b>Lộ trình học theo cấp</b><small>7 bước cho từng cấp A1 đến C2</small></a><a href="#tailieu" role="menuitem"><span class="ic" aria-hidden="true">書</span><b>Tài liệu giáo trình</b><small>Đọc trực tiếp trên web</small></a><a href="#vanhoa" role="menuitem"><span class="ic" aria-hidden="true">文</span><b>Văn hóa Đài Loan (Band C)</b><small>9 bài đọc C1–C2, 678 từ mới</small></a><a href="#dochieu" role="menuitem"><span class="ic" aria-hidden="true">閱</span><b>Đọc hiểu nâng cao (Band C)</b><small>17 bài, ngữ pháp, câu hỏi đọc hiểu</small></a><a href="#chudec1" role="menuitem"><span class="ic" aria-hidden="true">法</span><b>Đọc hiểu và ngữ pháp C1</b><small>13 chủ đề, 66 cấu trúc ngữ pháp</small></a></div></div>
-      <div class="dd" data-grp="g2"><button type="button" aria-expanded="false" aria-haspopup="true">Từ vựng<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#baihoc" role="menuitem"><span class="ic" aria-hidden="true">學</span><b>Bài học từ vựng theo cấp</b><small>234 bài, mỗi cấp 20 đến 50 bài</small></a><a href="#khotuvung" role="menuitem"><span class="ic" aria-hidden="true">詞</span><b>Kho từ vựng 8000</b><small>7.517 từ theo cấp, luyện và phân biệt</small></a><a href="#tuvung" role="menuitem"><span class="ic" aria-hidden="true">卡</span><b>Thẻ ghi nhớ</b><small>Ôn từ theo chủ đề</small></a><a href="#doisong" role="menuitem"><span class="ic" aria-hidden="true">話</span><b>Tiếng Trung đời sống</b><small>3.443 câu người Đài hay nói</small></a><a href="#phongian" role="menuitem"><span class="ic" aria-hidden="true">繁</span><b>Phồn thể và giản thể</b><small>Khác nhau về chữ, từ, cách đọc</small></a><a href="#chuhan" role="menuitem"><span class="ic" aria-hidden="true">字</span><b>Câu chuyện chữ Hán</b><small>223 chữ, nguồn gốc, thứ tự nét, tập viết</small></a></div></div>
+      <div class="dd" data-grp="g2"><button type="button" aria-expanded="false" aria-haspopup="true">Từ vựng<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#baihoc" role="menuitem"><span class="ic" aria-hidden="true">學</span><b>Bài học từ vựng theo cấp</b><small>234 bài, mỗi cấp 20 đến 50 bài</small></a><a href="#khotuvung" role="menuitem"><span class="ic" aria-hidden="true">詞</span><b>Kho từ vựng 8000</b><small>7.517 từ theo cấp, luyện và phân biệt</small></a><a href="#tuvung" role="menuitem"><span class="ic" aria-hidden="true">卡</span><b>Thẻ ghi nhớ</b><small>Ôn từ theo chủ đề</small></a><a href="#doisong" role="menuitem"><span class="ic" aria-hidden="true">話</span><b>Tiếng Trung đời sống</b><small>3.443 câu người Đài hay nói</small></a><a href="#phongian" role="menuitem"><span class="ic" aria-hidden="true">繁</span><b>Phồn thể và giản thể</b><small>Khác nhau về chữ, từ, cách đọc</small></a><a href="#chuhan" role="menuitem"><span class="ic" aria-hidden="true">字</span><b>Câu chuyện chữ Hán</b><small>223 chữ, nguồn gốc, thứ tự nét, tập viết</small></a><a href="#karaoke" role="menuitem"><span class="ic" aria-hidden="true">唱</span><b>Hội thoại karaoke</b><small>33 bài, 11 chủ đề, tốc độ x1 đến x3</small></a><a href="#ontap" role="menuitem"><span class="ic" aria-hidden="true">複</span><b>Flashcard ôn tập</b><small>Lặp lại ngắt quãng, hình nền màn hình khoá</small></a><a href="#nhapmon" role="menuitem"><span class="ic" aria-hidden="true">音</span><b>Nhập môn A1</b><small>Bảng pinyin, chú âm, cặp thanh, viết chữ</small></a><a href="#luongtu" role="menuitem"><span class="ic" aria-hidden="true">量</span><b>Tra lượng từ</b><small>70 lượng từ, Đài Loan và Đại lục</small></a><a href="#giayviet" role="menuitem"><span class="ic" aria-hidden="true">格</span><b>Giấy luyện viết</b><small>田字格, 米字格, 作文紙, in PDF</small></a></div></div>
       <div class="dd" data-grp="g3"><button type="button" aria-expanded="false" aria-haspopup="true">Ngữ pháp<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#nguphap" role="menuitem"><span class="ic" aria-hidden="true">法</span><b>Tất cả điểm ngữ pháp</b><small>496 điểm kèm bài tập</small></a><a href="#nguphap-c1" role="menuitem"><span class="ic" aria-hidden="true">一</span><b>Cấp 1</b><small>15 điểm ngữ pháp, Band A</small></a><a href="#nguphap-c2" role="menuitem"><span class="ic" aria-hidden="true">二</span><b>Cấp 2</b><small>92 điểm ngữ pháp, Band A</small></a><a href="#nguphap-c3" role="menuitem"><span class="ic" aria-hidden="true">三</span><b>Cấp 3</b><small>134 điểm ngữ pháp, Band A</small></a><a href="#nguphap-c4" role="menuitem"><span class="ic" aria-hidden="true">四</span><b>Cấp 4</b><small>149 điểm ngữ pháp, Band B</small></a><a href="#nguphap-c5" role="menuitem"><span class="ic" aria-hidden="true">五</span><b>Cấp 5</b><small>106 điểm ngữ pháp, Band B</small></a><a href="#nguphap-doan" role="menuitem"><span class="ic" aria-hidden="true">文</span><b>Điền đoạn văn</b><small>Bài tổng hợp cuối mỗi cấp</small></a></div></div>
-      <div class="dd" data-grp="g4"><button type="button" aria-expanded="false" aria-haspopup="true">Luyện thi<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#dethi" role="menuitem"><span class="ic" aria-hidden="true">構</span><b>Cấu trúc đề TBC và CAT</b><small>Thi phân Band, không phân Band, cách tính điểm</small></a><a href="#thicat" role="menuitem"><span class="ic" aria-hidden="true">機</span><b>Luyện tập trên máy (CAT)</b><small>10 đề, máy tự chọn độ khó</small></a><a href="#khode" role="menuitem"><span class="ic" aria-hidden="true">卷</span><b>Kho đề đọc hiểu</b><small>Đề thi thử có chiến lược</small></a><a href="#b1de" role="menuitem"><span class="ic" aria-hidden="true">B</span><b>Luyện đề theo chủ đề</b><small>B1, B2, C1, mỗi cấp 30 bài</small></a><a href="#thithu" role="menuitem"><span class="ic" aria-hidden="true">試</span><b>Thi thử nhanh</b><small>Chọn từ điền chỗ trống</small></a><a href="#docto" role="menuitem"><span class="ic" aria-hidden="true">讀</span><b>Luyện đọc thành tiếng</b><small>Máy chấm phát âm, thang 100</small></a></div></div>
-      <div class="dd" data-grp="g5"><button type="button" aria-expanded="false" aria-haspopup="true">Thêm<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#xephang" role="menuitem"><span class="ic" aria-hidden="true">榜</span><b>Bảng xếp hạng</b><small>Giờ học, bài tập, điểm thi</small></a><a href="#gopy" role="menuitem"><span class="ic" aria-hidden="true">言</span><b>Góp ý</b><small>Gửi ý kiến cho XING.G</small></a><a href="#chiase" role="menuitem"><span class="ic" aria-hidden="true">賀</span><b>Thành tích &amp; Trao đổi</b><small>Khoe điểm TOCFL, hỏi đáp, chia sẻ</small></a></div></div>
+      <div class="dd" data-grp="g4"><button type="button" aria-expanded="false" aria-haspopup="true">Luyện thi<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#dethi" role="menuitem"><span class="ic" aria-hidden="true">構</span><b>Cấu trúc đề TBC và CAT</b><small>Thi phân Band, không phân Band, cách tính điểm</small></a><a href="#thicat" role="menuitem"><span class="ic" aria-hidden="true">機</span><b>Luyện tập trên máy (CAT)</b><small>10 đề, máy tự chọn độ khó</small></a><a href="#khode" role="menuitem"><span class="ic" aria-hidden="true">卷</span><b>Kho đề đọc hiểu</b><small>Đề thi thử có chiến lược</small></a><a href="#b1de" role="menuitem"><span class="ic" aria-hidden="true">B</span><b>Luyện đề theo chủ đề</b><small>B1, B2, C1, mỗi cấp 30 bài</small></a><a href="#thithu" role="menuitem"><span class="ic" aria-hidden="true">試</span><b>Thi thử nhanh</b><small>Chọn từ điền chỗ trống</small></a><a href="#docto" role="menuitem"><span class="ic" aria-hidden="true">讀</span><b>Luyện đọc thành tiếng</b><small>Máy chấm phát âm, thang 100</small></a><a href="#thitong" role="menuitem"><span class="ic" aria-hidden="true">測</span><b>Thi thử TOCFL tổng hợp</b><small>Nghe và Đọc, Band A, B, C</small></a></div></div>
+      <div class="dd" data-grp="g5"><button type="button" aria-expanded="false" aria-haspopup="true">Thêm<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#khaigiang" role="menuitem"><span class="ic" aria-hidden="true">開</span><b>Lịch khai giảng</b><small>Lớp mới, học phí, đăng ký</small></a><a href="#xephang" role="menuitem"><span class="ic" aria-hidden="true">榜</span><b>Bảng xếp hạng</b><small>Giờ học, bài tập, điểm thi</small></a><a href="#gopy" role="menuitem"><span class="ic" aria-hidden="true">言</span><b>Góp ý</b><small>Gửi ý kiến cho XING.G</small></a><a href="#chiase" role="menuitem"><span class="ic" aria-hidden="true">賀</span><b>Thành tích &amp; Trao đổi</b><small>Khoe điểm TOCFL, hỏi đáp, chia sẻ</small></a></div></div>
       <a href="#moicafe" class="nav-cafe" data-grp="cafe">Cà phê &amp; Liên hệ</a>
       <div class="dd" data-grp="g6"><button type="button" aria-expanded="false" aria-haspopup="true">Vui học<span class="caret" aria-hidden="true"></span></button><div class="dd-menu" role="menu"><a href="#truyen" role="menuitem"><span class="ic" aria-hidden="true">書</span><b>Truyện cổ tích</b><small>12 truyện phồn thể A2–B1</small></a><a href="#trasua" role="menuitem"><span class="ic" aria-hidden="true">茶</span><b>Tiệm trà sữa</b><small>Trò chơi pha chế, gọi món</small></a><a href="#huoche" role="menuitem"><span class="ic" aria-hidden="true">車</span><b>火車大富翁</b><small>Cờ tỷ phú đường sắt, đố từ vựng</small></a></div></div>
     </nav>
@@ -2559,13 +2670,13 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
   <h6>01 Khóa học</h6>
   <a href="#lotrinh"><span class="dn">1.1</span>Lộ trình học theo cấp</a><a href="#baigiang"><span class="dn">1.2</span>Bài giảng</a><a href="#tailieu"><span class="dn">1.3</span>Tài liệu giáo trình</a><a href="#vanhoa"><span class="dn">1.4</span>Văn hóa Đài Loan (Band C)</a><a href="#dochieu"><span class="dn">1.5</span>Đọc hiểu nâng cao (Band C)</a><a href="#chudec1"><span class="dn">1.6</span>Đọc hiểu và ngữ pháp C1</a>
   <h6>02 Từ vựng</h6>
-  <a href="#baihoc"><span class="dn">2.1</span>Bài học từ vựng</a><a href="#khotuvung"><span class="dn">2.2</span>Kho từ vựng 8000</a><a href="#tuvung"><span class="dn">2.3</span>Thẻ ghi nhớ</a><a href="#doisong"><span class="dn">2.4</span>Tiếng Trung đời sống</a><a href="#phongian"><span class="dn">2.5</span>Phồn thể và giản thể</a><a href="#chuhan"><span class="dn">2.6</span>Câu chuyện chữ Hán</a>
+  <a href="#baihoc"><span class="dn">2.1</span>Bài học từ vựng</a><a href="#khotuvung"><span class="dn">2.2</span>Kho từ vựng 8000</a><a href="#tuvung"><span class="dn">2.3</span>Thẻ ghi nhớ</a><a href="#doisong"><span class="dn">2.4</span>Tiếng Trung đời sống</a><a href="#phongian"><span class="dn">2.5</span>Phồn thể và giản thể</a><a href="#chuhan"><span class="dn">2.6</span>Câu chuyện chữ Hán</a><a href="#karaoke"><span class="dn">2.7</span>Hội thoại karaoke</a><a href="#ontap"><span class="dn">2.8</span>Flashcard ôn tập</a><a href="#nhapmon"><span class="dn">2.9</span>Nhập môn A1</a><a href="#luongtu"><span class="dn">2.10</span>Tra lượng từ</a><a href="#giayviet"><span class="dn">2.11</span>Giấy luyện viết</a>
   <h6>03 Ngữ pháp</h6>
   <a href="#nguphap"><span class="dn">3.1</span>Ngữ pháp theo cấp</a>
   <h6>04 Luyện thi</h6>
-  <a href="#dethi"><span class="dn">4.1</span>Cấu trúc đề TBC và CAT</a><a href="#thicat"><span class="dn">4.2</span>Luyện tập trên máy (CAT)</a><a href="#khode"><span class="dn">4.3</span>Kho đề đọc hiểu</a><a href="#b1de"><span class="dn">4.4</span>Luyện đề theo chủ đề</a><a href="#thithu"><span class="dn">4.5</span>Thi thử nhanh</a><a href="#docto"><span class="dn">4.6</span>Luyện đọc thành tiếng</a>
+  <a href="#dethi"><span class="dn">4.1</span>Cấu trúc đề TBC và CAT</a><a href="#thicat"><span class="dn">4.2</span>Luyện tập trên máy (CAT)</a><a href="#khode"><span class="dn">4.3</span>Kho đề đọc hiểu</a><a href="#b1de"><span class="dn">4.4</span>Luyện đề theo chủ đề</a><a href="#thithu"><span class="dn">4.5</span>Thi thử nhanh</a><a href="#docto"><span class="dn">4.6</span>Luyện đọc thành tiếng</a><a href="#thitong"><span class="dn">4.7</span>Thi thử TOCFL tổng hợp</a>
   <h6>05 Thêm</h6>
-  <a href="#xephang"><span class="dn">5.1</span>Bảng xếp hạng</a><a href="#gopy"><span class="dn">5.2</span>Góp ý</a><a href="#chiase"><span class="dn">5.3</span>Thành tích &amp; Trao đổi</a><a href="#moicafe"><span class="dn">5.4</span>Mời cà phê &amp; Liên hệ</a>
+  <a href="#khaigiang"><span class="dn">5.1</span>Lịch khai giảng</a><a href="#xephang"><span class="dn">5.2</span>Bảng xếp hạng</a><a href="#gopy"><span class="dn">5.3</span>Góp ý</a><a href="#chiase"><span class="dn">5.4</span>Thành tích &amp; Trao đổi</a><a href="#moicafe"><span class="dn">5.5</span>Mời cà phê &amp; Liên hệ</a>
   <h6>06 Vui học</h6>
   <a href="#truyen"><span class="dn">6.1</span>Truyện cổ tích</a><a href="#trasua"><span class="dn">6.2</span>Trò chơi: Tiệm trà sữa</a><a href="#huoche"><span class="dn">6.3</span>Trò chơi: 火車大富翁</a>
 </div></div>
@@ -2847,7 +2958,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <div class="hz-two">
         <div class="hz-card">
           <div class="hz-big-han" lang="zh-Hant">繁體字</div>
-          <h3>Chữ phồn thể · fántǐzì</h3>
+          <h3>Chữ phồn thể, fántǐzì</h3>
           <ul>
             <li>Dùng ở <b>Đài Loan</b>, Hồng Kông, Ma Cao và nhiều cộng đồng Hoa kiều.</li>
             <li>Giữ nhiều nét hơn, giữ được bộ phận gợi nghĩa: 愛 có 心 (tim), 麵 có 麥 (lúa mì).</li>
@@ -2857,7 +2968,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
         </div>
         <div class="hz-card">
           <div class="hz-big-han" lang="zh-Hans">简体字</div>
-          <h3>Chữ giản thể · jiǎntǐzì</h3>
+          <h3>Chữ giản thể, jiǎntǐzì</h3>
           <ul>
             <li>Dùng ở <b>Trung Quốc đại lục</b>, Singapore, Malaysia.</li>
             <li>Được giản hóa chính thức từ những năm 1950, ít nét hơn, viết nhanh hơn.</li>
@@ -3053,6 +3164,28 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
         <p class="lead" style="margin:0">Bảng pinyin đầy đủ thanh mẫu × vận mẫu có âm thanh 4 thanh, luyện nghe thanh điệu, luyện các cặp âm người Việt hay nhầm, đọc 731 từ 準備級 và 入門級 có máy chấm từng âm tiết, và tập viết 622 chữ Hán theo thứ tự nét. Cách đọc theo chuẩn Đài Loan.</p>
       </div>
       <div class="a1-root"></div>
+    </div>
+  </section>
+
+  <section id="luongtu">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">量詞　Lượng từ</div>
+        <h2>Tra lượng từ tiếng Trung</h2>
+        <p class="lead" style="margin:0">70 lượng từ thường dùng với 270 cụm ví dụ có pinyin chuẩn Đài Loan và âm thanh. Tìm theo danh từ hoặc lượng từ, luyện chọn lượng từ đúng, và xem những chỗ Đài Loan nói khác Đại lục.</p>
+      </div>
+      <div class="lt-root"></div>
+    </div>
+  </section>
+
+  <section id="giayviet">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">練字格紙　Giấy luyện viết</div>
+        <h2>Giấy luyện viết chữ Hán</h2>
+        <p class="lead" style="margin:0">Tạo giấy 田字格, 米字格, 方格, 九宮格, 拼音田字格 hoặc 作文紙. Nhập chữ cần luyện để có hàng thứ tự nét, chữ mẫu và chữ mờ để tô, kèm pinyin chuẩn Đài Loan. In ra hoặc lưu thành PDF.</p>
+      </div>
+      <div class="gv-root"></div>
     </div>
   </section>
 
@@ -3383,15 +3516,28 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
   </section>
 <!-- ACCT-SEC -->
 
+  <section id="khaigiang">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">開課時間　Lịch khai giảng</div>
+        <h2>Lịch khai giảng lớp học XING.G</h2>
+        <p class="lead" style="margin:0">Lớp nhỏ tối đa 6 học viên, học trực tuyến buổi tối qua Google Meet, giáo trình phồn thể Đài Loan. Xem lịch, học phí và đăng ký giữ chỗ.</p>
+      </div>
+      <div class="kg-root"></div>
+    </div>
+  </section>
+
   <section id="xephang">
     <div class="wrap">
       <div class="head">
         <div class="eyebrow">Bảng xếp hạng</div>
         <h2>Bảng xếp hạng học viên XING.G</h2>
-        <p class="lead" style="margin:0">Xếp theo số bài tập đã hoàn thành hoặc số giờ học trên web. Đăng nhập để tên bạn xuất hiện trên bảng.</p>
+        <p class="lead" style="margin:0">Cao thủ TOCFL trong tháng theo điểm thi thử, và Top 50 học viên chăm chỉ theo giờ học, bài tập, điểm thành tích. Đăng nhập để tên bạn xuất hiện trên bảng.</p>
       </div>
-      <div class="lb">
+      <div class="lb lb2">
+        <aside class="lb-hall" id="lbHall" aria-live="polite"></aside>
         <div>
+          <h3 class="lb-h">🐤 Top 50 học viên chăm chỉ</h3>
           <div class="lb-ctl" role="group" aria-label="Tiêu chí xếp hạng">
             <button class="chip" type="button" data-lbm="time" aria-pressed="true">Học nhiều nhất</button>
             <button class="chip" type="button" data-lbm="score" aria-pressed="false">Thành tích cao</button>
@@ -3406,7 +3552,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
           <div class="lb-card" id="lbMe"></div>
           <div class="lb-card">
             <h3>Cách tính</h3>
-            <small><b>Bài tập hoàn thành</b>: mỗi bài làm đúng trong Ngữ pháp (4 bài mỗi điểm), mỗi đoạn văn điền đúng hết, mỗi đề thi đã nộp, mỗi bài thi thích ứng CAT và bài thi thử đã làm xong. Làm lại bài cũ không cộng thêm.<br><b>Giờ học</b>: thời gian bạn mở web và đang thao tác; để trang nằm yên quá 2 phút thì ngừng tính.<br><b>Điểm thành tích</b>: cộng điểm cao nhất (0–100) của mỗi đề đọc hiểu có đáp án và mỗi đề thi trên máy CAT. Thi lại chỉ được tính khi điểm cao hơn lần trước.<br>Bảng tuần tính từ thứ Hai.</small>
+            <small><b>Bài tập hoàn thành</b>: mỗi bài làm đúng trong Ngữ pháp (4 bài mỗi điểm), mỗi đoạn văn điền đúng hết, mỗi đề thi đã nộp, mỗi bài thi thích ứng CAT và bài thi thử đã làm xong. Làm lại bài cũ không cộng thêm.<br><b>Giờ học</b>: thời gian bạn mở web và đang thao tác; để trang nằm yên quá 2 phút thì ngừng tính.<br><b>Điểm thành tích</b>: cộng điểm cao nhất (0–100) của mỗi đề đọc hiểu có đáp án và mỗi đề thi trên máy CAT. Thi lại chỉ được tính khi điểm cao hơn lần trước.<br>Bảng tuần tính từ thứ Hai.<br><b>Cấp độ (Lv)</b>: tính từ tổng điểm thành tích, từ Lv 1 Vịt con đến Lv 30 Đại sư.<br><b>Cao thủ TOCFL</b>: điểm cao nhất trong tháng ở phần Thi thử TOCFL tổng hợp (quy về thang 160), tách riêng Band A, B, C (đề đầy đủ) và đề rút gọn.</small>
           </div>
         </aside>
       </div>
@@ -3518,7 +3664,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
         <p class="lh-sub">Quét mã QR bằng điện thoại hoặc bấm nút để theo dõi XING.G. Cô chia sẻ mẹo thi TOCFL, từ vựng và thông tin lớp học trên TikTok và Facebook.</p>
         <div class="lh-grid">
         <article class="lh-card">
-          <div class="lh-top"><span class="lh-ic tt" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></span><div><h3>TikTok</h3><p>@hann5209 · XING.G TOCFL khum ?</p></div></div>
+          <div class="lh-top"><span class="lh-ic tt" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></span><div><h3>TikTok</h3><p>@hann5209, XING.G TOCFL khum ?</p></div></div>
           <img class="lh-qr tt" src="qr-tiktok.webp" alt="Mã QR TikTok @hann5209" loading="lazy" width="640" height="796">
           <a class="lh-btn" href="https://www.tiktok.com/@hann5209" target="_blank" rel="noopener">Mở TikTok @hann5209</a>
         </article>
@@ -3543,10 +3689,10 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <p>Thư viện tự học tiếng Trung phồn thể và luyện thi TOCFL cho người Việt. Nội dung do giáo viên XING.G biên soạn.</p>
     </div>
     <div><h6>Bắt đầu</h6><a href="#capdo">Thang cấp độ TOCFL</a><a href="#dethi">Cấu trúc đề TBC và CAT</a><a href="#thithu">Thi thử nhanh</a><a href="#docto">Luyện đọc thành tiếng</a></div>
-    <div><h6>Học liệu</h6><a href="#lotrinh">Lộ trình học</a><a href="#baigiang">Bài giảng</a><a href="#baihoc">Bài học từ vựng</a><a href="#nguphap">Ngữ pháp</a><a href="#khotuvung">Kho từ vựng</a><a href="#tuvung">Thẻ ghi nhớ</a><a href="#doisong">Đời sống</a><a href="#tailieu">Tài liệu giáo trình</a><a href="#vanhoa">Văn hóa Đài Loan</a><a href="#dochieu">Đọc hiểu nâng cao</a><a href="#chudec1">Đọc hiểu và ngữ pháp C1</a></div>
-    <div><h6>Luyện thi</h6><a href="#b1de">Luyện đề theo chủ đề</a><a href="#khode">Kho đề thi</a><a href="#thicat">Thi trên máy</a><a href="#thithu">Thi thử nhanh</a><a href="#docto">Luyện đọc thành tiếng</a><a href="#dethi">Cấu trúc đề</a></div>
+    <div><h6>Học liệu</h6><a href="#lotrinh">Lộ trình học</a><a href="#baigiang">Bài giảng</a><a href="#baihoc">Bài học từ vựng</a><a href="#nguphap">Ngữ pháp</a><a href="#khotuvung">Kho từ vựng</a><a href="#tuvung">Thẻ ghi nhớ</a><a href="#doisong">Đời sống</a><a href="#karaoke">Hội thoại karaoke</a><a href="#ontap">Flashcard ôn tập</a><a href="#nhapmon">Nhập môn A1</a><a href="#luongtu">Lượng từ</a><a href="#giayviet">Giấy luyện viết</a><a href="#tailieu">Tài liệu giáo trình</a><a href="#vanhoa">Văn hóa Đài Loan</a><a href="#dochieu">Đọc hiểu nâng cao</a><a href="#chudec1">Đọc hiểu và ngữ pháp C1</a></div>
+    <div><h6>Luyện thi</h6><a href="#b1de">Luyện đề theo chủ đề</a><a href="#khode">Kho đề thi</a><a href="#thicat">Thi trên máy</a><a href="#thithu">Thi thử nhanh</a><a href="#docto">Luyện đọc thành tiếng</a><a href="#thitong">Thi thử TOCFL tổng hợp</a><a href="#dethi">Cấu trúc đề</a></div>
     <div><h6>Vui học</h6><a href="#truyen">Truyện cổ tích</a><a href="#trasua">Tiệm trà sữa</a><a href="#huoche">火車大富翁</a></div>
-    <div><h6>Cộng đồng</h6><a href="#xephang">Bảng xếp hạng</a><a href="#chiase">Thành tích &amp; Trao đổi</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cô Hạnh ly cà phê</a><a href="#lienhe">Liên hệ: TikTok, Facebook</a><a href="tai-ve.html" id="zipLink" hidden>Tải trang về máy (ZIP)</a><script>setTimeout(function(){try{if(window.claude)document.getElementById('zipLink').hidden=false}catch(e){}},1500)</script></div>
+    <div><h6>Cộng đồng</h6><a href="#khaigiang">Lịch khai giảng</a><a href="#xephang">Bảng xếp hạng</a><a href="#chiase">Thành tích &amp; Trao đổi</a><a href="#gopy">Góp ý</a><a href="#moicafe">Mời cô Hạnh ly cà phê</a><a href="#lienhe">Liên hệ: TikTok, Facebook</a><a href="tai-ve.html" id="zipLink" hidden>Tải trang về máy (ZIP)</a><script>setTimeout(function(){try{if(window.claude)document.getElementById('zipLink').hidden=false}catch(e){}},1500)</script></div>
   </div>
   <div class="bot"><div class="wrap"><span>© 2026 XING.G TOCFL Khum?</span><span>Chữ phồn thể Đài Loan</span></div></div>
 </footer>
@@ -5275,6 +5421,28 @@ if(dlg){
   });
 }
 
+/* ---------- cấp độ & Cao thủ TOCFL ---------- */
+const LV_T=[[1,"Vịt con"],[5,"Tập bơi"],[10,"Chăm chỉ"],[15,"Tinh thông"],[20,"Học bá"],[25,"Cao thủ"],[30,"Đại sư"]];
+const lvOf = p => Math.min(30, Math.floor(Math.sqrt((+p||0)/25))+1);
+const lvTitle = l => { let t=LV_T[0][1]; LV_T.forEach(x=>{ if(l>=x[0]) t=x[1]; }); return t; };
+const AVC=["#982A2B","#2B6CB0","#1C7C4A","#C77700","#7B4BB7","#B23A72","#2F7F86"];
+const lbAv = u => { u=String(u||"?"); let h=0; for(const c of u) h=(h*31+c.codePointAt(0))>>>0; return `<span class="lb-av" style="background:${AVC[h%AVC.length]}" aria-hidden="true">${E(Array.from(u)[0].toUpperCase())}</span>`; };
+const hall = {data:null, at:0};
+async function hallLoad(){
+  const box=g("lbHall"); if(!box) return;
+  const now=new Date(), mm=(now.getMonth()+1)+"/"+now.getFullYear();
+  const shell = inner => `<div class="hh"><b>🏆 Cao thủ TOCFL</b><span>Điểm thi thử cao nhất tháng ${mm}</span></div>${inner}<a class="btn-s" href="#thitong" style="justify-self:start">Thi thử TOCFL ngay →</a>`;
+  if(!LIVE){ box.innerHTML=shell(`<div class="lb-hb"><small>Bảng Cao thủ hiện khi web kết nối máy chủ tài khoản.</small></div>`); return; }
+  if(!hall.data || Date.now()-hall.at>60000){
+    box.innerHTML=shell(`<div class="lb-hb"><small>Đang tải…</small></div>`);
+    try{ hall.data = await call("hall",{token: me&&me.token}); hall.at=Date.now(); }catch(e){ hall.data={err:e.message}; }
+  }
+  const d=hall.data;
+  if(d.err){ box.innerHTML=shell(`<div class="lb-hb"><small>Bảng Cao thủ TOCFL sẽ hiện sau khi máy chủ được cập nhật bản mới.</small></div>`); return; }
+  const names={A:"Band A",B:"Band B",C:"Band C",Q:"Đề rút gọn"}, md=["🥇","🥈","🥉"];
+  box.innerHTML=shell(["A","B","C","Q"].map(k=>{ const L=(d.boards&&d.boards[k])||[], m=d.me&&d.me[k];
+    return `<div class="lb-hb"><h4>${names[k]}</h4>${L.length?L.map((r,i)=>`<div class="lb-hr ${me&&r.u===me.u?"me":""}"><span class="md">${md[i]||(i+1)}</span>${lbAv(r.u)}<span class="nm">${E(r.u)}${r.b?` <small>(Band ${r.b})</small>`:""}</span><b>${Math.round(r.s*1.6)}đ</b></div>`).join(""):`<small style="color:var(--muted)">Tháng này chưa có ai. Bạn sẽ là người mở màn?</small>`}${m&&m.rank>5?`<div class="lb-hr me"><span class="md">${m.rank}</span>${lbAv(me.u)}<span class="nm">${E(me.u)}</span><b>${Math.round(m.s*1.6)}đ</b></div>`:""}</div>`; }).join(""));
+}
 /* ---------- leaderboard ---------- */
 const lb = {m:"time", p:"week", data:null, at:0};
 let lbVisible = false;
@@ -5289,6 +5457,7 @@ async function lbLoad(force){
 }
 function renderBoard(){
   const box = g("lbTable"); if(!box) return;
+  { const pv=box.previousElementSibling; if(pv && pv.classList.contains("lb-podium")) pv.remove(); }
   const head = `<div class="lb-row h"><span>Hạng</span><span>Học viên</span><span class="num">Giờ học</span><span class="num">Bài tập</span><span class="num">Điểm TT</span></div>`;
   if(!LIVE){
     box.innerHTML = head + `<div class="lb-empty">Bảng xếp hạng chung sẽ hiện khi web được kết nối máy chủ tài khoản.<br>Thành tích của bạn trên máy này: <b>${hrs(myTime())}</b> học <b>${myDone()}</b> bài tập <b>${myPts()}</b> điểm thành tích.</div>`;
@@ -5298,8 +5467,12 @@ function renderBoard(){
   if(!d){ box.innerHTML = head + `<div class="lb-empty">Đang tải…</div>`; return; }
   if(d.err){ box.innerHTML = head + `<div class="lb-empty">${E(d.err)} <button class="btn-s" type="button" id="lbRetry">Thử lại</button></div>`; const r=g("lbRetry"); if(r) r.onclick=()=>lbLoad(true); return; }
   if(!d.rows.length){ box.innerHTML = head + `<div class="lb-empty">${lb.p==="week"?"Tuần này chưa có ai trên bảng. Làm một bài tập để mở màn nhé!":"Chưa có học viên nào trên bảng."}</div>`; return; }
-  const row = (r,i) => `<div class="lb-row ${i<3?"top"+(i+1):""} ${me&&r.u===me.u?"me":""}"><span class="rk">${r.rank||i+1}</span><span class="nm">${E(r.u)}</span><span class="num ${lb.m==="time"?"on":""}">${hrsShort(r.sec)}</span><span class="num ${lb.m==="done"?"on":""}">${r.done}</span><span class="num ${lb.m==="score"?"on":""}">${r.pts||0}</span></div>`;
+  const row = (r,i) => `<div class="lb-row ${i<3?"top"+(i+1):""} ${me&&r.u===me.u?"me":""}"><span class="rk">${r.rank||i+1}</span><span class="nmw">${lbAv(r.u)}<div><span class="nm">${E(r.u)}</span><span class="lb-tit"><span class="lb-lv">Lv ${lvOf(r.tp!=null?r.tp:r.pts)}</span> ${lvTitle(lvOf(r.tp!=null?r.tp:r.pts))}</span></div></span><span class="num ${lb.m==="time"?"on":""}">${hrsShort(r.sec)}</span><span class="num ${lb.m==="done"?"on":""}">${r.done}</span><span class="num ${lb.m==="score"?"on":""}">${r.pts||0}</span></div>`;
+  const val = r => lb.m==="time"?hrsShort(r.sec):lb.m==="done"?r.done+" bài":(r.pts||0)+" điểm";
+  const pod = d.rows.length>=3 ? `<div class="lb-podium">${[1,0,2].map(k=>{const r=d.rows[k]; return `<div class="lb-pd p${k+1} ${me&&r.u===me.u?"me":""}">${k===0?'<span class="cr" aria-hidden="true">👑</span>':""}${lbAv(r.u)}<span class="nm">${E(r.u)}</span><span class="lb-lv">Lv ${lvOf(r.tp!=null?r.tp:r.pts)} ${lvTitle(lvOf(r.tp!=null?r.tp:r.pts))}</span><span class="v">${val(r)}</span><small>Hạng ${k+1}</small></div>`;}).join("")}</div>` : "";
   let html = head + d.rows.map(row).join("");
+  box.previousElementSibling && box.previousElementSibling.classList && box.previousElementSibling.classList.contains("lb-podium") && box.previousElementSibling.remove();
+  if(pod) box.insertAdjacentHTML("beforebegin", pod);
   if(d.me && d.me.rank > d.rows.length) html += `<div class="lb-row h" style="font-size:.75rem"><span></span><span>Vị trí của bạn</span><span></span><span></span><span></span></div>` + row(Object.assign({u:me.u}, d.me), d.me.rank-1);
   box.innerHTML = html;
 }
@@ -5308,7 +5481,8 @@ function renderMe(){
   const b = breakdown(), st = (me&&me.stats)||{};
   const rank = lb.data && lb.data.me && lb.data.me.rank ? `<div><b>#${lb.data.me.rank}</b>hạng ${lb.p==="week"?"tuần":"chung"} ${lb.m==="done"?"bài tập":lb.m==="score"?"thành tích":"giờ học"}</div>` : "";
   box.innerHTML = `<h3>${me?"Thành tích của "+E(me.u):"Thành tích của bạn"}</h3>
-    <div class="lb-stats"><div><b>${hrsShort(myTime())}</b>giờ học</div><div><b>${myPts()}</b>điểm thành tích</div><div><b>${myDone()}</b>bài tập xong</div>${me?`<div><b>${hrsShort(st.weekSec||0)}</b>giờ tuần này</div>`:""}${rank}</div>
+    <div class="lb-mylv">${lbAv(me?me.u:"?")}<div><b>Lv ${lvOf(myPts())} ${lvTitle(lvOf(myPts()))}</b><small>${lvOf(myPts())<30?"Còn "+Math.max(0,Math.pow(lvOf(myPts()),2)*25-myPts())+" điểm nữa lên Lv "+(lvOf(myPts())+1):"Cấp cao nhất"}</small></div></div>
+    <div class="lb-stats"><div><b>${(()=>{try{const m=JSON.parse(localStorage.getItem("xingg-srs-meta")||"{}");const d=new Date(),t=Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);return m.last>=t-1?(m.streak||0):0;}catch(e){return 0;}})()} 🔥</b>ngày ôn thẻ liên tiếp</div><div><b>${hrsShort(myTime())}</b>giờ học</div><div><b>${myPts()}</b>điểm thành tích</div><div><b>${myDone()}</b>bài tập xong</div>${me?`<div><b>${hrsShort(st.weekSec||0)}</b>giờ tuần này</div>`:""}${rank}</div>
     <ul class="lb-break"><li><span>Bài tập ngữ pháp</span><b>${b.g}</b></li><li><span>Đoạn văn điền từ</span><b>${b.cz}</b></li><li><span>Đề thi đã nộp</span><b>${b.ex}</b></li><li><span>Bài thi CAT</span><b>${b.cat}</b></li><li><span>Bài thi thử</span><b>${b.quiz}</b></li></ul>
     ${me?`<small>Tiến độ được lưu vào tài khoản, đăng nhập máy khác vẫn còn.</small>`:`<small>Bạn chưa đăng nhập: tiến độ chỉ lưu trên máy này và chưa lên bảng xếp hạng.</small><button class="btn-s fill" type="button" data-acct="open">Đăng nhập / Đăng ký</button>`}`;
 }
@@ -5350,8 +5524,8 @@ window.XACC = { done, score, sync, open: openDlg, pts: myPts, api: LIVE ? call :
 visit();
 renderAll();
 if(g("lbTable")){
-  if("IntersectionObserver" in window){ new IntersectionObserver(es=>{ lbVisible = es.some(x=>x.isIntersecting); if(lbVisible) lbLoad(false).then(renderMe); }).observe(g("lbTable")); }
-  else { lbVisible = true; lbLoad(false).then(renderMe); }
+  if("IntersectionObserver" in window){ new IntersectionObserver(es=>{ lbVisible = es.some(x=>x.isIntersecting); if(lbVisible){ lbLoad(false).then(renderMe); hallLoad(); } }).observe(g("lbTable")); }
+  else { lbVisible = true; lbLoad(false).then(renderMe); hallLoad(); }
 }
 if(me) setTimeout(sync, 3000);
 })();
@@ -5500,7 +5674,7 @@ if("IntersectionObserver" in window){
 /* ---------- lượt truy cập ---------- */
 const fmt=n=>Number(n||0).toLocaleString("vi-VN");
 document.addEventListener("xingg-stats",e=>{ const s=e.detail||{};
-  [["vcTop",`<b>${fmt(s.total)}</b> lượt truy cập <b>${fmt(s.today)}</b> hôm nay`],["vcFoot",`${fmt(s.total)} lượt truy cập ${fmt(s.visitors)} người đã ghé`],["vcHero",`<em><b>${fmt(s.total)}</b> lượt truy cập</em><i>·</i><em><b>${fmt(s.today)}</b> hôm nay</em><i>·</i><em><b>${fmt(s.visitors)}</b> người đã ghé</em>`]]
+  [["vcTop",`<b>${fmt(s.total)}</b> lượt truy cập <b>${fmt(s.today)}</b> hôm nay`],["vcFoot",`${fmt(s.total)} lượt truy cập ${fmt(s.visitors)} người đã ghé`],["vcHero",`<em><b>${fmt(s.total)}</b> lượt truy cập</em><i aria-hidden="true"></i><em><b>${fmt(s.today)}</b> hôm nay</em><i aria-hidden="true"></i><em><b>${fmt(s.visitors)}</b> người đã ghé</em>`]]
     .forEach(([id,h])=>{ const el=q(id); if(el){ (el.querySelector("span")||el).innerHTML=h; el.hidden=false; } }); });
 if(window.XSTATS) document.dispatchEvent(new CustomEvent("xingg-stats",{detail:window.XSTATS}));
 
@@ -5875,10 +6049,10 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 /* ---------- 1. bản đồ trang ---------- */
 const MAP=[
   {g:"g1",no:"01",name:"Khóa học",han:"課",desc:"Bắt đầu từ lộ trình theo cấp, học bài giảng có slide, đọc tài liệu giáo trình 9 bài đọc văn hóa Đài Loan 17 bài đọc hiểu nâng cao Band C và 13 bài chủ đề đọc hiểu, ngữ pháp C1.",secs:[["lotrinh","1.1","Lộ trình học theo cấp"],["baigiang","1.2","Bài giảng"],["tailieu","1.3","Tài liệu giáo trình"],["vanhoa","1.4","Văn hóa Đài Loan (Band C)"],["dochieu","1.5","Đọc hiểu nâng cao (Band C)"],["chudec1","1.6","Chủ đề đọc hiểu và ngữ pháp C1"]]},
-  {g:"g2",no:"02",name:"Từ vựng",han:"詞",desc:"234 bài học từ vựng theo cấp, kho 7.517 từ TOCFL, thẻ ghi nhớ, 3.443 câu người Đài Loan nói hằng ngày, 223 chữ Hán kèm thứ tự nét, hội thoại karaoke 11 chủ đề, flashcard ôn tập và nhập môn phát âm, viết chữ A1.",secs:[["baihoc","2.1","Bài học từ vựng"],["khotuvung","2.2","Kho từ vựng 8000"],["tuvung","2.3","Thẻ ghi nhớ"],["doisong","2.4","Tiếng Trung đời sống"],["phongian","2.5","Phồn thể và giản thể"],["chuhan","2.6","Câu chuyện chữ Hán"],["karaoke","2.7","Hội thoại karaoke"],["ontap","2.8","Flashcard ôn tập"],["nhapmon","2.9","Nhập môn A1: phát âm và viết chữ"]]},
+  {g:"g2",no:"02",name:"Từ vựng",han:"詞",desc:"234 bài học từ vựng theo cấp, kho 7.517 từ TOCFL, thẻ ghi nhớ, 3.443 câu người Đài Loan nói hằng ngày, 223 chữ Hán kèm thứ tự nét, hội thoại karaoke 11 chủ đề, flashcard ôn tập, nhập môn phát âm và viết chữ A1, tra lượng từ, giấy luyện viết.",secs:[["baihoc","2.1","Bài học từ vựng"],["khotuvung","2.2","Kho từ vựng 8000"],["tuvung","2.3","Thẻ ghi nhớ"],["doisong","2.4","Tiếng Trung đời sống"],["phongian","2.5","Phồn thể và giản thể"],["chuhan","2.6","Câu chuyện chữ Hán"],["karaoke","2.7","Hội thoại karaoke"],["ontap","2.8","Flashcard ôn tập"],["nhapmon","2.9","Nhập môn A1: phát âm và viết chữ"],["luongtu","2.10","Tra lượng từ"],["giayviet","2.11","Giấy luyện viết chữ Hán"]]},
   {g:"g3",no:"03",name:"Ngữ pháp",han:"法",desc:"496 điểm ngữ pháp theo 華語文能力基準, có ví dụ, câu hỏi, sắp xếp câu và dịch.",secs:[["nguphap","3.1","Ngữ pháp theo cấp"]]},
   {g:"g4",no:"04",name:"Luyện thi",han:"考",desc:"Hiểu cấu trúc đề, luyện trên máy theo hình thức CAT, làm đề đọc hiểu, thi thử nhanh, thi thử TOCFL tổng hợp Nghe và Đọc, luyện đọc thành tiếng có máy chấm phát âm.",secs:[["dethi","4.1","Cấu trúc đề TBC và CAT"],["thicat","4.2","Luyện tập trên máy (CAT)"],["khode","4.3","Kho đề đọc hiểu"],["b1de","4.4","Luyện đề theo chủ đề"],["thithu","4.5","Thi thử nhanh"],["docto","4.6","Luyện đọc thành tiếng"],["thitong","4.7","Thi thử TOCFL tổng hợp"]]},
-  {g:"g5",no:"05",name:"Thêm",han:"友",desc:"Bảng xếp hạng học viên, hộp thư góp ý, góc khoe thành tích TOCFL, mời cà phê và liên hệ với cô Hạnh.",secs:[["xephang","5.1","Bảng xếp hạng"],["gopy","5.2","Góp ý"],["chiase","5.3","Thành tích & Trao đổi"],["moicafe","5.4","Mời cà phê & Liên hệ"]]},
+  {g:"g5",no:"05",name:"Thêm",han:"友",desc:"Lịch khai giảng lớp học, bảng xếp hạng học viên, hộp thư góp ý, góc khoe thành tích TOCFL, mời cà phê và liên hệ với cô Hạnh.",secs:[["khaigiang","5.1","Lịch khai giảng"],["xephang","5.2","Bảng xếp hạng"],["gopy","5.3","Góp ý"],["chiase","5.4","Thành tích & Trao đổi"],["moicafe","5.5","Mời cà phê & Liên hệ"]]},
   {g:"g6",no:"06",name:"Vui học",han:"樂",desc:"Vừa học vừa chơi: truyện cổ tích thế giới bằng tiếng Trung phồn thể trò chơi tiệm trà sữa Đài Loan và cờ tỷ phú đường sắt 火車大富翁.",secs:[["truyen","6.1","Truyện cổ tích"],["trasua","6.2","Trò chơi: Tiệm trà sữa"],["huoche","6.3","Trò chơi: 火車大富翁"]]}
 ];
 const ORDER=[]; MAP.forEach(g=>g.secs.forEach(s=>ORDER.push({id:s[0],no:s[1],t:s[2],g})));
@@ -6137,3 +6311,6 @@ if(location.hash&&cur!=="home"){ window.scrollTo(0,0); const h=location.hash.sli
 <script src="ontap.js" defer></script>
 <script src="a1.js" defer></script>
 <script src="thitong.js" defer></script>
+<script src="luongtu.js" defer></script>
+<script src="giayviet.js" defer></script>
+<script src="khaigiang.js" defer></script>
