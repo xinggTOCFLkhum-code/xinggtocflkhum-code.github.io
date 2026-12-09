@@ -2748,7 +2748,7 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
         <img src="linhvat-vit.webp" width="1200" height="961" alt="Linh vật XING.G: chú vịt cầm biển XING.G TOCFL, ôm bạn mèo chạy tới tấm chứng chỉ TOCFL" loading="lazy">
       </figure>
       <div class="mv-card">
-        <div><b data-mv-to="240" data-mv-plus>240+</b><span>học viên đã học cùng XING.G</span></div>
+        <div><b data-mv-live>…</b><span>người đã truy cập website</span></div>
         <div><b data-mv-to="7517" data-mv-plus>7.517+</b><span>từ vựng TOCFL có lộ trình</span></div>
         <div><b data-mv-to="496">496</b><span>điểm ngữ pháp kèm bài tập</span></div>
         <div><b data-mv-to="234" data-mv-plus>234+</b><span>bài học từ vựng theo cấp độ</span></div>
@@ -6344,7 +6344,7 @@ if(location.hash&&cur!=="home"){ window.scrollTo(0,0); const h=location.hash.sli
   if(window.XSTATS&&window.XSTATS.visitors!=null){ live=+window.XSTATS.visitors; }
   const go=()=>{ if(seen) return; seen=true; card.querySelectorAll("[data-mv-to]").forEach(el=>run(el,+el.dataset.mvTo)); liveSet(); };
   if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ go(); io.disconnect(); } },{threshold:.4}); io.observe(card); } else go();
-  setTimeout(()=>{ const el=card.querySelector("[data-mv-live]"); if(el&&live==null&&el.textContent==="…"){ el.removeAttribute("data-mv-live"); el.nextElementSibling.textContent="câu người Đài Loan nói hằng ngày"; run(el,3443); } },12000);
+  setTimeout(()=>{ const el=card.querySelector("[data-mv-live]"); if(el&&live==null&&el.textContent==="…"){ el.removeAttribute("data-mv-live"); el.setAttribute("data-mv-plus",""); el.nextElementSibling.textContent="học viên đã học cùng XING.G"; run(el,240); } },12000);
 })();
 </script>
 <script src="xingg-chiase.js?v=20261206c" defer></script>
