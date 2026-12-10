@@ -722,6 +722,10 @@ body.only #acctFloat .acct-menu{position:absolute}
 .acct-tabs button{flex:1;border:0;background:transparent;color:var(--on-brand-muted);font:600 .95rem var(--f-body);padding:10px;border-radius:10px 10px 0 0;cursor:pointer}
 .acct-tabs button[aria-selected="true"]{background:var(--surface);color:var(--jade)}
 .acct-dlg form{padding:20px;display:grid;gap:12px}
+.acct-link{justify-self:start;border:0;background:none;padding:2px 0;color:var(--jade);font:600 .9rem var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.acct-fg-h{display:grid;gap:4px}.acct-fg-h b{font-size:1.05rem}
+#fgStep2{display:grid;gap:12px}#fgStep2[hidden]{display:none}
+#fgCode{letter-spacing:.4em;font-size:1.3rem;font-weight:700;text-align:center}
 .acct-dlg label,.fb-form label{display:grid;gap:5px;font-size:.86rem;font-weight:600;color:var(--ink)}
 .acct-dlg input,.fb-form input,.fb-form select,.fb-form textarea{font:400 1rem/1.4 var(--f-body);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 .acct-dlg input:focus,.fb-form input:focus,.fb-form select:focus,.fb-form textarea:focus{outline:2px solid var(--jade);outline-offset:1px;border-color:var(--jade)}
@@ -5260,7 +5264,21 @@ renderLevels();
     <label>Mật khẩu<input id="aiPw" type="password" autocomplete="current-password" required></label>
     <button type="submit">Đăng nhập</button>
     <div class="acct-msg" id="aiMsg" role="status"></div>
-    <small class="acct-hint">Quên mật khẩu? Gửi góp ý kèm email đăng ký, giáo viên sẽ đặt lại cho bạn.</small>
+    <button type="button" class="acct-link" id="aiForgot">Quên mật khẩu?</button>
+  </form>
+  <form id="acctFg" novalidate hidden>
+    <div class="acct-fg-h"><b>Lấy lại mật khẩu</b><span class="acct-hint">Nhập email hoặc tên đăng nhập bạn đã dùng khi đăng ký. Hệ thống sẽ gửi một mã 6 số vào email đăng ký.</span></div>
+    <label>Email hoặc tên đăng nhập<input id="fgId" autocomplete="username" required></label>
+    <button type="button" id="fgSend">Gửi mã vào email</button>
+    <div id="fgStep2" hidden>
+      <label>Mã xác nhận (6 số trong email)<input id="fgCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*"></label>
+      <label>Mật khẩu mới <span class="acct-hint">ít nhất 6 ký tự</span><input id="fgPw" type="password" autocomplete="new-password"></label>
+      <label>Nhập lại mật khẩu mới<input id="fgPw2" type="password" autocomplete="new-password"></label>
+      <button type="submit">Đặt mật khẩu mới</button>
+    </div>
+    <div class="acct-msg" id="fgMsg" role="status"></div>
+    <small class="acct-hint">Không thấy email? Xem thêm trong thư mục <b>Thư rác</b> hoặc <b>Quảng cáo</b>. Nếu email đăng ký bị sai, hãy <a href="https://www.facebook.com/share/1Cg684BXvg/" target="_blank" rel="noopener">nhắn cô Hạnh qua Facebook</a> để được hỗ trợ.</small>
+    <button type="button" class="acct-link" id="fgBack">← Quay lại đăng nhập</button>
   </form>
   <form id="acctUp" novalidate hidden>
     <label>Email<input id="auEmail" type="email" autocomplete="email" required></label>
@@ -5438,10 +5456,11 @@ const dlg = g("acctDlg");
 function tab(which){
   g("acctTabIn").setAttribute("aria-selected", which==="in"); g("acctTabUp").setAttribute("aria-selected", which==="up");
   g("acctIn").hidden = which!=="in"; g("acctUp").hidden = which!=="up";
+  const fg=g("acctFg"); if(fg) fg.hidden = which!=="fg";
 }
 function openDlg(which){
   if(!dlg) return;
-  tab(which); ["aiMsg","auMsg"].forEach(i=>{ g(i).textContent=""; g(i).className="acct-msg"; });
+  tab(which); ["aiMsg","auMsg","fgMsg"].forEach(i=>{ g(i).textContent=""; g(i).className="acct-msg"; });
   if(!LIVE){ const m=g(which==="in"?"aiMsg":"auMsg"); m.className="acct-msg err"; m.textContent="Tính năng tài khoản chưa được bật: quản trị viên cần dán địa chỉ máy chủ (Apps Script) vào xingg-config.js."; }
   if(typeof dlg.showModal==="function"){ try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); } } else dlg.setAttribute("open","");
   setTimeout(()=>{ const f=g(which==="in"?"aiId":"auEmail"); f && f.focus(); }, 30);
@@ -5461,6 +5480,38 @@ if(dlg){
     try{ const j=await call("login",{id,pw}); say("aiMsg","Đăng nhập thành công!",true); g("aiPw").value=""; signedIn(j); setTimeout(closeDlg,500); }
     catch(err){ say("aiMsg", err.message); }
     finally{ busy(e.target,false); }
+  });
+  /* ---- quên mật khẩu ---- */
+  const fgIdOf = () => g("fgId").value.trim();
+  g("aiForgot").onclick = ()=>{ tab("fg"); g("fgMsg").textContent=""; g("fgMsg").className="acct-msg"; const v=g("aiId").value.trim(); if(v) g("fgId").value=v; setTimeout(()=>g(g("fgId").value?"fgSend":"fgId").focus(),30); };
+  g("fgBack").onclick = ()=>{ tab("in"); if(fgIdOf()) g("aiId").value=fgIdOf(); g("aiPw").focus(); };
+  let fgWait=0;
+  g("fgSend").onclick = async ()=>{
+    const id=fgIdOf(), b=g("fgSend");
+    if(!id) return say("fgMsg","Nhập email hoặc tên đăng nhập trước nhé.");
+    if(!LIVE) return say("fgMsg","Tính năng tài khoản chưa được bật.");
+    b.disabled=true; say("fgMsg","Đang gửi mã…",true);
+    try{
+      const j=await call("forgot",{id});
+      g("fgStep2").hidden=false;
+      say("fgMsg", j.to ? "Đã gửi mã 6 số tới "+j.to+". Mã có hiệu lực 15 phút." : "Nếu tài khoản này có trong hệ thống, mã 6 số đã được gửi tới email đăng ký. Mã có hiệu lực 15 phút.", true);
+      setTimeout(()=>g("fgCode").focus(),30);
+      let n=60; clearInterval(fgWait); b.textContent="Gửi lại mã ("+n+"s)";
+      fgWait=setInterval(()=>{ n--; if(n<=0){ clearInterval(fgWait); b.disabled=false; b.textContent="Gửi lại mã"; } else b.textContent="Gửi lại mã ("+n+"s)"; },1000);
+    }catch(err){ say("fgMsg", err.message); b.disabled=false; }
+  };
+  g("fgCode").addEventListener("input", e=>{ e.target.value=e.target.value.replace(/\D/g,"").slice(0,6); });
+  g("acctFg").addEventListener("submit", async e=>{
+    e.preventDefault();
+    if(g("fgStep2").hidden) return g("fgSend").click();
+    const id=fgIdOf(), code=g("fgCode").value.trim(), pw=g("fgPw").value, pw2=g("fgPw2").value;
+    if(!/^\d{6}$/.test(code)) return say("fgMsg","Mã xác nhận gồm 6 chữ số trong email.");
+    if(pw.length<6) return say("fgMsg","Mật khẩu mới cần ít nhất 6 ký tự.");
+    if(pw!==pw2) return say("fgMsg","Hai mật khẩu chưa giống nhau.");
+    const sb=e.target.querySelector("button[type=submit]"); sb.disabled=true; say("fgMsg","Đang đặt mật khẩu mới…",true);
+    try{ const j=await call("resetpw",{id,code,pw}); say("fgMsg","Đổi mật khẩu thành công! Bạn đã được đăng nhập.",true); g("fgPw").value=g("fgPw2").value=g("fgCode").value=""; g("fgStep2").hidden=true; clearInterval(fgWait); g("fgSend").disabled=false; g("fgSend").textContent="Gửi mã vào email"; signedIn(j); setTimeout(closeDlg,1200); }
+    catch(err){ say("fgMsg", err.message); }
+    finally{ sb.disabled=false; }
   });
   g("acctUp").addEventListener("submit", async e=>{
     e.preventDefault();
