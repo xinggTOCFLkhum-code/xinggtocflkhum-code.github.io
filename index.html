@@ -1893,12 +1893,12 @@ header.mb .acct-btn:not(.out){max-width:200px;overflow:hidden}
 .promo .wrap{display:flex;padding-block:80px}
 .promo.r .wrap{justify-content:flex-end}
 .promo.has-me .wrap{justify-content:space-between;align-items:center;gap:40px}
-.promo-me{margin:0;flex:none;display:grid;justify-items:center;gap:12px;transform:rotate(2deg)}
+.promo-me{margin:0 clamp(0px,5vw,76px) 0 0;flex:none;display:grid;justify-items:center;gap:12px;transform:rotate(2deg)}
 .promo-me img{display:block;width:clamp(220px,24vw,320px);height:auto;aspect-ratio:560/808;object-fit:cover;border-radius:18px;border:6px solid #fff;box-shadow:0 18px 40px rgb(0 0 0/.45)}
 .promo-me figcaption{display:grid;justify-items:center;gap:2px;transform:rotate(-2deg);text-align:center}
 .promo-me b{color:#fff;font:800 clamp(1.15rem,1.8vw,1.45rem)/1.2 var(--f-han,var(--f-display));letter-spacing:.04em}
 .promo-me span{color:#F6CFC9;font-size:.9rem;font-weight:600}
-@media (max-width:760px){.promo.has-me .wrap{flex-direction:column;align-items:flex-start;gap:28px}.promo-me{align-self:center}.promo-me img{width:min(220px,60vw)}}
+@media (max-width:760px){.promo.has-me .wrap{flex-direction:column;align-items:flex-start;gap:28px}.promo-me{align-self:center;margin:0}.promo-me img{width:min(220px,60vw)}}
 .promo-box{max-width:560px;color:#fff;display:grid;gap:14px;justify-items:start}
 .promo .eyebrow{color:#F6CFC9}
 .promo h3{margin:0;color:#fff;font:800 clamp(1.6rem,3.2vw,2.3rem)/1.2 var(--f-display)}
