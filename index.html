@@ -1892,6 +1892,13 @@ header.mb .acct-btn:not(.out){max-width:200px;overflow:hidden}
 .promo.r::after{background:linear-gradient(270deg,rgb(22 12 12/.82) 0%,rgb(22 12 12/.55) 60%,rgb(22 12 12/.35) 100%)}
 .promo .wrap{display:flex;padding-block:80px}
 .promo.r .wrap{justify-content:flex-end}
+.promo.has-me .wrap{justify-content:space-between;align-items:center;gap:40px}
+.promo-me{margin:0;flex:none;display:grid;justify-items:center;gap:12px;transform:rotate(2deg)}
+.promo-me img{display:block;width:clamp(220px,24vw,320px);height:auto;aspect-ratio:560/808;object-fit:cover;border-radius:18px;border:6px solid #fff;box-shadow:0 18px 40px rgb(0 0 0/.45)}
+.promo-me figcaption{display:grid;justify-items:center;gap:2px;transform:rotate(-2deg);text-align:center}
+.promo-me b{color:#fff;font:800 clamp(1.15rem,1.8vw,1.45rem)/1.2 var(--f-han,var(--f-display));letter-spacing:.04em}
+.promo-me span{color:#F6CFC9;font-size:.9rem;font-weight:600}
+@media (max-width:760px){.promo.has-me .wrap{flex-direction:column;align-items:flex-start;gap:28px}.promo-me{align-self:center}.promo-me img{width:min(220px,60vw)}}
 .promo-box{max-width:560px;color:#fff;display:grid;gap:14px;justify-items:start}
 .promo .eyebrow{color:#F6CFC9}
 .promo h3{margin:0;color:#fff;font:800 clamp(1.6rem,3.2vw,2.3rem)/1.2 var(--f-display)}
@@ -2769,13 +2776,18 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ check()
       <div class="fe-cta"><a class="cv-btn" href="#baigiang">Vào thư viện bài giảng <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M13 8l4 4-4 4"/></svg></a></div>
     </div>
   </section>
-  <div class="promo pg-home" id="pm-ngu" style="--pimg:url(promo-grammar.webp)">
+  <div class="promo pg-home has-me" id="pm-ngu" style="--pimg:url(promo-grammar.webp)">
     <div class="wrap"><div class="promo-box">
       <div class="eyebrow">Ngữ pháp</div>
       <h3>Nâng cao ngữ pháp tiếng Trung</h3>
       <p>496 điểm ngữ pháp theo 華語文能力基準, xếp từ Cấp 1 đến Cấp 5. Mỗi điểm có ví dụ kèm pinyin, câu hỏi chọn đáp án, sắp xếp câu và dịch câu. Cuối mỗi cấp có bài điền đoạn văn tổng hợp.</p>
       <a class="cv-btn" href="#nguphap">Bài tập ngữ pháp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M13 8l4 4-4 4"/></svg></a>
-    </div></div>
+    </div>
+      <figure class="promo-me">
+        <img src="giao-vien-joy.webp?v=2" alt="Cô Ngô Thị Hạnh (吳氏幸), giáo viên XING.G" width="560" height="808" loading="lazy">
+        <figcaption><b lang="zh-Hant-TW">吳氏幸 - JOY</b><span>Giáo viên XING.G TOCFL</span></figcaption>
+      </figure>
+    </div>
   </div>
   <div class="promo pg-home r" id="pm-thi" style="--pimg:url(promo-test.webp)">
     <div class="wrap"><div class="promo-box">
