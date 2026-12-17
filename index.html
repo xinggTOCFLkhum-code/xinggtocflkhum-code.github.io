@@ -210,6 +210,23 @@ section{padding-block:56px;border-top:1px solid var(--line)}
 .cz-text .n{font:700 .7rem/1 var(--f-display);color:var(--muted);vertical-align:super;margin-right:1px}
 .cz-key{font-size:.92rem;color:var(--muted)}
 .cz-key b{color:var(--ink);font-family:var(--f-han)}
+.cz-ex{display:grid;gap:8px;margin-top:4px}
+.cz-ex .it{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline;border:1px solid var(--line);border-left:4px solid var(--jade);border-radius:10px;padding:8px 12px;background:var(--surface)}
+.cz-ex .it.ok{border-left-color:var(--ok)}.cz-ex .it.no{border-left-color:var(--bad)}
+.cz-ex .k{font:700 .8rem/1 var(--f-display);color:var(--muted);min-width:1.4em}
+.cz-ex .a{font:700 1.05rem var(--f-han);color:var(--ink)}
+.cz-ex .a s{color:var(--bad);font-weight:500;margin-right:6px}
+.cz-ex .a .tick{color:var(--ok);font:700 .85rem var(--f-body);margin-left:6px}
+.cz-ex .w{grid-column:2;font-size:.92rem;line-height:1.55;color:var(--ink)}
+.cz-ex .w b{font-family:var(--f-han)}
+.cz-tr{display:grid;gap:10px;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.cz-tr .czs{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:start}
+.cz-tr .czb{grid-column:1;grid-row:1/4;border:0;background:none;cursor:pointer;font-size:1rem;padding:2px;line-height:1.4}
+.cz-tr .czz,.cz-tr .czp,.cz-tr .czv{grid-column:2}
+.cz-tr .czz{font:500 1.08rem/1.6 var(--f-han)}
+.cz-tr .czz b{color:var(--jade);text-decoration:underline;text-underline-offset:3px}
+.cz-tr .czp{font-size:.88rem;color:var(--muted);font-style:italic;margin:0;padding:0;border:0}
+.cz-tr .czv{font-size:.92rem}
 .gl-prog{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .gl-prog b{color:var(--jade)}
 .gl-back{display:none}
@@ -4108,7 +4125,7 @@ render();
 <script src="exams-data.js?v=h"></script>
 <script src="extext.js?v=6"></script>
 <script src="vocab-data.js?v=tw"></script>
-<script src="grammar-data.js?v=tw"></script>
+<script src="grammar-data.js?v=20261217"></script>
 <script>
 const VOCAB = {
   "Ăn uống":[
@@ -5215,29 +5232,57 @@ function setTab(t){
 $("glTabs").addEventListener("click",ev=>{ const b=ev.target.closest("[data-t]"); if(b) setTab(b.dataset.t); });
 
 /* cloze */
+let czLoad=null;
+function czGiai(){ if(window.CLOZE_GIAI) return Promise.resolve(window.CLOZE_GIAI); if(!czLoad) czLoad=new Promise((ok,no)=>{ const sc=document.createElement("script"); sc.src="cloze-giai.js?v=20261217"; sc.onload=()=>ok(window.CLOZE_GIAI); sc.onerror=()=>{czLoad=null; no(new Error("load"));}; document.head.appendChild(sc); }); return czLoad; }
+function czSay(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="zh-TW"; const v=speechSynthesis.getVoices().find(x=>/zh[-_]TW/i.test(x.lang)); if(v) u.voice=v; u.rate=.85; speechSynthesis.speak(u); }catch(e){} }
+function czExplain(i, withPicked){
+  const c=G.cloze[i], k=$("glCloze").querySelector(`[data-czk="${i}"]`), sels=$("glCloze").querySelectorAll(`select[data-cz="${i}"]`);
+  k.hidden=false; k.innerHTML='<span class="fb">Đang tải giải thích…</span>';
+  czGiai().then(GI=>{
+    const g=GI&&GI[i];
+    k.innerHTML='<div class="cz-ex">'+c.b.map((bl,j)=>{
+      const sel=sels[j], pick=sel&&sel.value!==""? +sel.value : null, ok=pick===bl.a;
+      const cls= withPicked&&pick!=null ? (ok?" ok":" no") : "";
+      const wrong= withPicked&&pick!=null&&!ok ? `<s>${esc(bl.o[pick])}</s>` : "";
+      return `<div class="it${cls}"><span class="k">${j+1}</span><span class="a">${wrong}${esc(bl.o[bl.a])}${withPicked&&ok?'<span class="tick">✓ đúng</span>':""}</span><span class="w">${g?esc(g.e[j]).replace(/([\u3400-\u9fff][\u3400-\u9fff…，、]*)/g,"<b>$1</b>"):""}</span></div>`;
+    }).join("")+'</div>';
+  }).catch(()=>{ k.innerHTML="Đáp án: "+c.b.map((bl,j)=>`${j+1}. <b>${esc(bl.o[bl.a])}</b>`).join(", ")+' <span class="fb no">(chưa tải được phần giải thích)</span>'; });
+}
+function czTrans(i){
+  const r=$("glCloze").querySelector(`[data-czr="${i}"]`);
+  if(!r.hidden){ r.hidden=true; return; }
+  r.hidden=false; r.innerHTML='<span class="fb">Đang tải…</span>';
+  czGiai().then(GI=>{
+    const g=GI&&GI[i]; if(!g){ r.innerHTML=""; return; }
+    r.innerHTML='<div><b>Đoạn văn hoàn chỉnh</b> <span class="fb">(chữ gạch chân là đáp án, bấm 🔊 để nghe)</span></div>'+g.s.map((x,j)=>`<div class="czs"><button class="czb" type="button" data-czsay="${i}-${j}" aria-label="Nghe câu ${j+1}">🔊</button><span class="czz">${esc(x[0]).replace(/【(.*?)】/g,"<b>$1</b>")}</span><span class="czp">${esc(x[1])}</span><span class="czv">${esc(x[2])}</span></div>`).join("");
+  }).catch(()=>{ r.innerHTML='<span class="fb no">Chưa tải được bản dịch. Thử lại nhé.</span>'; });
+}
 function renderCloze(){
+  czGiai().catch(()=>{});
   const list=G.cloze.map((c,i)=>({...c,i})).filter(c=>c.lv===st.lv);
   if(!list.length){ $("glCloze").innerHTML=`<div class="gl-card">Chưa có bài điền đoạn văn cho ${LVNAME[st.lv]}.</div>`; return; }
   $("glCloze").innerHTML = `<p class="lead" style="margin:0">Chọn từ phù hợp cho từng chỗ trống. Mỗi đoạn văn ôn lại nhiều điểm ngữ pháp của ${LVNAME[st.lv]}.</p>` + list.map((c,k)=>{
     let bi=0;
     const html = esc(c.text).replace(/＿＿/g,()=>{ const b=c.b[bi]; const idx=bi++; return `<span class="n">${idx+1}</span><select data-cz="${c.i}" data-b="${idx}" aria-label="Chỗ trống ${idx+1}"><option value="">……</option>${b.o.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join("")}</select>`; }).replace(/\n/g,"<br>");
     return `<div class="gl-card"><h4>Đoạn văn ${k+1} ${esc(c.title)} <span class="tag">${c.b.length} chỗ trống</span></h4><div class="cz-text">${html}</div>
-      <div class="row-btns" style="margin-top:12px"><button class="btn-s fill" type="button" data-czc="${c.i}">Kiểm tra</button><button class="btn-s" type="button" data-czs="${c.i}">Xem đáp án</button><span class="fb" data-czf="${c.i}"></span></div>
-      <div class="cz-key" data-czk="${c.i}" hidden></div></div>`;
+      <div class="row-btns" style="margin-top:12px"><button class="btn-s fill" type="button" data-czc="${c.i}">Kiểm tra</button><button class="btn-s" type="button" data-czs="${c.i}">Xem đáp án và giải thích</button><button class="btn-s" type="button" data-czt="${c.i}">Pinyin và bản dịch</button><span class="fb" data-czf="${c.i}"></span></div>
+      <div class="cz-key" data-czk="${c.i}" hidden></div><div class="cz-tr" data-czr="${c.i}" hidden></div></div>`;
   }).join("");
 }
 $("glCloze").addEventListener("click",ev=>{
   const b=ev.target.closest("button"); if(!b) return;
+  if(b.dataset.czsay){ const [a,j]=b.dataset.czsay.split("-"); const g=window.CLOZE_GIAI&&CLOZE_GIAI[+a]; if(g) czSay(g.s[+j][0].replace(/[【】]/g,"").replace(/^[AB]：/,"")); return; }
+  if(b.dataset.czt!=null){ czTrans(+b.dataset.czt); return; }
   const i = b.dataset.czc ?? b.dataset.czs; if(i==null) return;
   const c=G.cloze[+i], sels=$("glCloze").querySelectorAll(`select[data-cz="${i}"]`);
   if(b.dataset.czc!=null){
     let s=0, empty=0;
     sels.forEach(sel=>{ const bl=c.b[+sel.dataset.b]; sel.classList.remove("ok","no"); if(sel.value===""){ empty++; return; } const ok=+sel.value===bl.a; if(ok) s++; sel.classList.add(ok?"ok":"no"); });
     const f=$("glCloze").querySelector(`[data-czf="${i}"]`); f.className="fb "+(s===c.b.length?"ok":"no");
-    if(s===c.b.length) window.XACC&&XACC.done("cz-"+c.lv+"-"+c.title.slice(0,24)); f.textContent = `Đúng ${s}/${c.b.length}` + (empty?` còn ${empty} chỗ trống chưa chọn`:"");
+    if(s===c.b.length) window.XACC&&XACC.done("cz-"+c.lv+"-"+c.title.slice(0,24)); f.textContent = `Đúng ${s}/${c.b.length}` + (empty?`, còn ${empty} chỗ trống chưa chọn`:"") + (empty<c.b.length?". Xem giải thích bên dưới.":"");
+    if(empty<c.b.length) czExplain(+i,true);
   } else {
-    const k=$("glCloze").querySelector(`[data-czk="${i}"]`); k.hidden=false;
-    k.innerHTML = "Đáp án: " + c.b.map((bl,j)=>`${j+1}. <b>${esc(bl.o[bl.a])}</b>`).join(" ");
+    czExplain(+i,true);
   }
 });
 
