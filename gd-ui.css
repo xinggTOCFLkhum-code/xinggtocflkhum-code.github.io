@@ -1,0 +1,62 @@
+/* Giao diện thanh công cụ XING.G: trang luôn nằm gọn giữa hai thanh, chữ không bị đè */
+:root{--wine:#8e1b22;--cream2:#fffaf4;--line:#eadfd8}
+/* thanh trên */
+#head{gap:12px;position:relative}
+#title{min-width:0;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
+#head .ansbtn{position:static;min-height:46px;font-size:20px;padding:2px 20px;flex:none}
+#stars,#head .no,#head .btn{flex:none}
+#route button{background:#fffffff0;font-size:16px}
+#route button.on{background:#fff;box-shadow:0 0 0 3px var(--wine) inset,var(--sh);color:var(--wine)}
+/* thanh dưới */
+#bot{left:0;right:0;height:80px;background:var(--cream2);border-top:2px solid var(--line);padding:0 14px;gap:14px}
+#bot:before,#bot:after{content:"";position:absolute;top:-2px;bottom:-400px;width:3000px;background:var(--cream2);border-top:2px solid var(--line);z-index:-1}
+#bot:before{right:50%}#bot:after{left:50%}
+#stage{overflow:visible!important}
+#bot .tools{gap:9px;margin-left:auto;flex:none}
+#bot .brand{max-width:none;flex:1 1 0;min-width:0}
+#bot .brand img{height:56px}
+#bot .brand span{font-size:18px!important}
+#bot .btn{min-height:56px;height:56px;font-size:20px;padding:0 18px;gap:10px;background:#fff;color:#46343c;border:2px solid transparent;box-shadow:0 5px 0 #e6dad3,0 8px 16px rgba(110,60,50,.13)}
+#bot .btn svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#bot .btn.ico{width:56px;padding:0;border-radius:50%}
+#bot .btn.nx{background:var(--wine);color:#fff;box-shadow:0 5px 0 #5f0f15,0 8px 16px rgba(110,30,30,.25)}
+#bot .btn.tg{padding:0 17px;border-color:var(--wine);color:var(--wine);background:#fff}
+#bot .btn.tg.off2{border-color:#e3cdd0;color:#8c7d83;background:transparent;box-shadow:none}
+#bot .btn.zt{font-family:"Kai","VN",serif;font-size:22px}
+#page{font-size:22px;font-weight:900;min-width:88px;white-space:nowrap}
+.btn.pri{background:var(--wine);color:#fff}
+.volpop{bottom:96px;right:190px;flex-direction:column;align-items:stretch;gap:14px;border:2px solid var(--line)}
+.volpop .btn{min-height:50px;font-size:20px}
+/* bìa: chữ tự vừa khung */
+.slide.cover{gap:56px}
+.slide.cover .badge{width:470px;height:470px;flex:none}
+.slide.cover .txt{gap:12px;max-width:920px;flex:0 1 auto}
+.slide.cover h1{line-height:1.22;text-wrap:balance}
+.slide.cover .txt .no{white-space:nowrap}
+.slide.cover .py,.slide.cover .vi{text-wrap:balance;line-height:1.3}
+.slide.cover.l2 .badge{width:420px;height:420px}
+.slide.cover.l2 .py{font-size:34px}.slide.cover.l2 .vi{font-size:28px}
+.slide.cover.l3 .badge{width:380px;height:380px}
+.slide.cover.l3 .py{font-size:29px}.slide.cover.l3 .vi{font-size:25px}
+/* chú âm */
+.py.zy{display:none;font-family:"Kai","Kid",serif;color:#6b4f8f;font-weight:400;letter-spacing:.02em;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
+body.zyon .py.zy{display:block}
+body.zyon span.py.zy{display:inline-block;margin-right:.5em}
+body.nopy .py.zy{visibility:visible}
+/* tắt pinyin, nghĩa: giữ nguyên chỗ, không xê dịch; phần là đề bài thì luôn hiện */
+body.nopy .py.keep,body.novi .vi.keep{visibility:visible}
+body.nopy.zyon rt{visibility:visible;font-family:"Kai",serif;color:#6b4f8f;font-weight:400}
+/* giãn chữ, cỡ chữ */
+body[data-gs="1"] .slide .zh,body[data-gs="1"] .slide ruby{letter-spacing:.04em}
+body[data-gs="2"] .slide .zh,body[data-gs="2"] .slide ruby{letter-spacing:.13em}
+.slide .zh.hz,.slide .hz .zh,.slide .mizi,.slide .scell{letter-spacing:0!important}
+body[data-fs="0"] .slide :is(.zh,.py,.vi):not(:is(.zh,.py,.vi) *){zoom:.88}
+body[data-fs="2"] .slide:not(.nz) :is(.zh,.py,.vi):not(:is(.zh,.py,.vi) *){zoom:1.15}
+/* thẻ ôn từ: hình tự nhỏ lại khi nghĩa dài, không tràn thẻ */
+.wcard .vis{flex:0 1 130px;min-height:0;object-fit:contain}
+.wcard .vi,.wcard .zh,.wcard .py{flex:none;max-width:100%}
+.wcard .vi{line-height:1.2}
+.grid>.sc,.grid>.wcard{height:auto!important;min-height:100%}.sc{padding-top:14px;padding-bottom:14px}
+.wcard .vis{flex:none;max-height:120px}.sc .vis{flex:none}
+.tw .twl{align-self:center;align-items:center;text-align:center}.tw .twl>*{text-align:center;max-width:100%}
+.tw{display:flex;flex-direction:column;align-items:center}.ff .vis img{width:100%;height:100%;object-fit:contain}

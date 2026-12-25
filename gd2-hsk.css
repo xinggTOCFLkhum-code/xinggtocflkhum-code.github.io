@@ -1,0 +1,43 @@
+/* bổ sung cho 當代中文 1 (dựa trên mẫu HSK 1) */
+.strokebox{display:flex;flex-direction:column;align-items:center;gap:22px;padding:10px 20px}
+.scell{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+.scell .mizi{position:absolute;inset:0;width:100%;height:100%}
+.scell .stgt{position:absolute;inset:0}
+.scell .scount{position:absolute;right:10px;bottom:6px;font-size:20px;font-weight:800;color:var(--soft)}
+/* ngữ pháp */
+.slide.gram{justify-content:flex-start;padding-top:10px;gap:22px}
+.gcard{width:1380px;padding:26px 44px;gap:14px}
+.gtitle{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.gno{background:var(--coral);color:#fff;border-radius:30px;padding:2px 20px;font-size:28px;font-weight:900}
+.gtitle .zh{font-size:50px}
+.gvi{font-size:30px;font-weight:800;color:var(--ink)}
+.grule{align-self:flex-start;background:var(--lemon);border-radius:24px;padding:10px 30px;font-size:34px;font-weight:900;font-family:"Kai","VN",serif}
+.grule b{color:var(--coral)}
+.gnote{font-size:26px;font-weight:600;color:var(--soft);line-height:1.45}
+.gex{display:grid;grid-template-columns:repeat(2,680px);gap:18px}
+.gx{width:680px;padding:16px 26px;gap:4px;align-items:flex-start;text-align:left;transition:opacity .3s}
+.gx .zh{font-size:40px}
+.gx .py{font-size:22px}
+.gx .vi{font-size:22px}
+.gx b,.gx .zh em{color:var(--coral);font-style:normal}
+/* đọc theo */
+.tw{width:1250px;padding:30px 50px;gap:12px}
+.twl{display:flex;flex-direction:column;align-items:center;border-radius:24px;padding:8px 20px;transition:background .25s,transform .25s}
+.twl .zh{font-size:66px}
+.twl .py{font-size:28px}
+.twl .vi{font-size:24px}
+.twl.on{background:var(--lemon);transform:scale(1.04)}
+.twvi{text-align:center;font-size:22px;color:var(--soft);font-weight:600}
+/* bìa HSK: ảnh tròn */
+.cover .badge{border-radius:50%;object-fit:cover;border:12px solid #fff;box-shadow:var(--sh)}
+.bub .who rt{display:none}
+
+/* 當代中文 1: câu thoại dài */
+.bub.long{max-width:860px}
+.bub.long .zh{font-size:40px}
+.bub.long .py{font-size:21px}
+.bub.long .vi{font-size:19px}
+.bub.xlong{max-width:900px;padding:12px 20px}
+.bub.xlong .zh{font-size:32px}
+.bub.xlong .py{font-size:17px}
+.bub.xlong .vi{font-size:16px}
