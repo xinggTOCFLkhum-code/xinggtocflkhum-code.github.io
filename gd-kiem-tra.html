@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><script src="gd-kt-cong.js"></script><link rel="icon" href="icon-192.png"><title>Kiểm tra cuối khóa Đương Đại 1 và 2</title>
+<meta name="claude:search" content="Bài kiểm tra tổng hợp cuối khóa tiếng Trung theo giáo trình 當代中文課程 1 và 2. Người học chọn đề, nghe, làm trắc nghiệm, điền từ, ghép câu, viết và nói, rồi nộp để chấm điểm và xem đáp án. Giao diện nền trắng, màu đỏ đậm và đen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif+TC:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#8b1220;--ink:#1b1516;--pink:#f9eaec;--line:#dcc3c6;--ok:#1d6b3a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}.bk{text-decoration:none;border-bottom:1.5px solid;margin:0 3px;white-space:nowrap}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.zh{font-family:"Noto Serif TC","Songti TC",PMingLiU,"Noto Serif CJK TC",serif}
+.wrap{max-width:900px;margin:auto;padding-inline:18px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:0 0 12px;text-wrap:balance}
+h2{font-size:29px;line-height:1.2;margin:34px 0 8px;color:var(--red)}h2 .zh{margin-right:6px}
+h3{font-size:21px;margin:0 0 2px}h3 small{font-weight:400;font-size:14px;color:#6b5557;margin-left:6px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #d9667a;outline-offset:2px}
+.btn{min-height:44px;padding:9px 20px;border:2px solid var(--red);background:var(--red);color:#fff;font-weight:600;cursor:pointer;border-radius:4px}
+.btn:hover{background:#6d0d18}.btn.alt{background:#fff;color:var(--red)}.btn.alt:hover{background:var(--pink)}.btn.sm{padding:6px 14px;font-size:15px}.btn.big{font-size:18px;padding:13px 30px}
+.hero{background:var(--red);color:#fff;padding:44px 0}.hero .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center}.hero p{margin:0;font-size:17px}
+.grids{display:grid;grid-template-columns:repeat(2,116px)}
+.grids span{height:116px;display:grid;place-items:center;font-size:82px;line-height:1;font-weight:700;color:var(--ink);background:linear-gradient(#e2a5ad,#e2a5ad) 50%/1px 100% no-repeat,linear-gradient(#e2a5ad,#e2a5ad) 50%/100% 1px no-repeat,#fff;border:1px solid var(--red)}
+.start{padding-block:28px 50px}.who{display:grid;grid-template-columns:2fr 1fr;gap:16px}.who label{font-weight:600}
+input[type=text],input[type=number],textarea,select{border:1.5px solid #a98d90;border-radius:4px;background:#fff;padding:9px 12px;min-height:44px;font-size:17px}
+.who input,.tx,textarea{display:block;width:100%;margin-top:4px}
+fieldset{border:0;padding:0;margin:24px 0}legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick{display:flex;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);cursor:pointer}.pick:last-child{border-bottom:1px solid var(--line)}
+.pick:has(:checked){background:var(--pink)}.pick span{display:grid;grid-template-columns:1fr auto;flex:1;column-gap:12px}.pick b{font-size:18px}.pick em{font-style:normal;font-size:18px;color:var(--red)}.pick small{grid-column:1/-1;font-size:15px;color:#5c4749}
+input[type=radio]{accent-color:var(--red);width:20px;height:20px;margin:0;flex:none}
+.note{font-size:15px;color:#5c4749}.resume{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;padding:12px 18px;margin-bottom:22px}.resume p{margin:0}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--red)}.bar>.wrap:first-child{display:flex;align-items:center;gap:14px;padding-block:8px}.bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lnk{background:none;border:0;color:var(--red);text-decoration:underline;padding:10px 0;cursor:pointer}
+#clock{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}#clock.low{color:var(--red)}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.tabs button{border:0;background:none;padding:6px 4px;cursor:pointer;border-bottom:4px solid transparent;line-height:1.25}.tabs span{display:block;font-size:18px;font-weight:700}.tabs small{font-size:13px}.tabs [aria-current]{background:var(--pink);border-color:var(--red);color:var(--red)}
+main{padding-bottom:60px}.blk{padding:22px 0 26px;border-bottom:1px solid var(--line)}.ins{margin:0 0 14px;color:#4b393b}
+.items{list-style:none;padding:0;margin:0;counter-reset:none}.items>li{padding:12px 0 12px 44px;position:relative;break-inside:avoid}.items>li::before{content:counter(list-item);position:absolute;left:0;top:13px;width:30px;height:30px;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:50%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));column-gap:24px}
+.q{font-size:20px;margin:2px 0 8px}.g{margin:4px 0 6px;font-size:15px}.g b{font-size:17px;color:var(--red)}
+.opts{display:grid;gap:6px}.opts.in{display:flex;flex-wrap:wrap}.opts label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:4px;cursor:pointer;font-size:19px;line-height:1.4}.opts i{font-style:normal;font-family:"Be Vietnam Pro",sans-serif;font-weight:600;color:var(--red);margin-right:8px;font-size:16px}
+.opts label:hover{background:var(--pink)}.opts label:has(:checked){border-color:var(--red);background:var(--pink)}.opts label.right,.opts label.right:has(:checked){border-color:var(--ok);background:#e6f3ea}.opts .wrong{border-color:var(--red);text-decoration:line-through}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px 6px 14px;border:0;border-radius:22px;background:var(--red);color:#fff;font-weight:600;cursor:pointer;margin:0 0 8px}.play svg{width:18px;fill:currentColor}.play.on{background:var(--ink)}.play:disabled{background:#e9dcdd;color:#5c4749;cursor:default}
+.two .opts{margin-top:2px}.two select{margin-left:10px;min-width:92px}
+.pass,.script{background:var(--pink);padding:14px 20px;font-size:19px;line-height:1.95;margin:0 0 12px}.pass p{margin:0 0 8px}.script{font-size:17px;line-height:1.7;padding:10px 16px;font-family:"Noto Serif TC",PMingLiU,serif}
+.cloze{line-height:2.7}.gap{white-space:nowrap}.gap sup{font:600 13px "Be Vietnam Pro",sans-serif;color:var(--red);margin:0 3px}.gap select{min-height:40px;padding:3px 6px;width:104px;font-size:17px}.gap.ok select{border-color:var(--ok);background:#e6f3ea}.gap.no select{border-color:var(--red);text-decoration:line-through}.gap b{color:var(--ok);margin:0 4px;border-bottom:2px solid}
+.words,.ess{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;font-size:19px}.words .used{color:#8f7c7e;text-decoration:line-through}
+.ess{font-size:15px;margin-top:8px;align-items:baseline}.ess b{font-weight:400;font-size:17px}.ess .has{color:var(--ok);font-weight:700}
+.bank{list-style:none;padding:12px 18px;margin:0 0 8px;background:var(--pink);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 20px;font-size:18px}.bank b{color:var(--red);margin-right:10px;font-family:"Be Vietnam Pro",sans-serif}
+.ads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2px;margin-bottom:12px;font-size:18px}.ads>div{background:var(--pink);padding:14px 18px 14px 60px;position:relative}.ads b{position:absolute;left:18px;top:8px;font-size:28px;color:var(--red)}
+.map{display:block;width:100%;max-width:680px;margin-bottom:12px}
+.sch{border-collapse:collapse;width:100%;max-width:620px;margin-bottom:12px;font-size:18px;text-align:center}.sch caption{background:var(--red);color:#fff;font-weight:700;font-size:21px;padding:8px}.sch th{background:var(--ink);color:#fff;padding:6px}.sch td{padding:6px;border-bottom:1px solid var(--line)}
+.line{min-height:52px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px;padding:4px 0;align-items:center}.line em{color:#6b5557;font:15px "Be Vietnam Pro",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}.line button,.chips button{min-height:44px;font-size:19px;padding:4px 14px;border:1.5px solid var(--red);background:#fff;border-radius:4px;cursor:pointer}.line button{background:var(--red);color:#fff}.chips button:disabled{opacity:.3}
+.exp{background:#eef6f0;padding:8px 14px;margin:8px 0 0;font-size:15px}.exp .zh{font-size:18px}.exp p{margin:4px 0}
+.mk,.gm{display:inline-block;font-weight:600;margin-top:6px;font-size:15px}.ok{color:var(--ok)}.half{color:#8a5a00}.no{color:var(--red)}.gm input{width:84px}
+.rec{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.rec .play{margin:0}audio{max-width:100%;height:44px}.rec a{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:12px;padding-top:26px}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;background:var(--pink);padding:24px 26px;margin-top:22px}.score strong{font-size:84px;line-height:1;color:var(--red);display:block}.score{max-width:190px}.who2{margin:0 0 8px}
+.bars>div{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:15px}.bars i{height:12px;background:#fff}.bars u{display:block;height:100%;background:var(--red)}.bars b{text-align:right}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+dialog{border:0;border-top:8px solid var(--red);padding:22px 24px;max-width:420px}dialog::backdrop{background:#1b1516b0}dialog div{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:640px){.hero{padding:26px 0}.hero .wrap,.res{grid-template-columns:minmax(0,1fr);gap:18px}.grids{grid-template-columns:repeat(4,minmax(0,1fr))}.grids span{height:auto;aspect-ratio:1;font-size:15vw}.who{grid-template-columns:1fr}.pick span{grid-template-columns:1fr}.tabs span{font-size:15px}.tabs small{font-size:13px;display:block;overflow-wrap:break-word}.items>li{padding-left:40px}.pass{padding:12px 14px}.bars>div{grid-template-columns:104px minmax(0,1fr) 56px}.score{display:flex;align-items:end;gap:10px;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.bar,.nav,.acts,.play,.note,.chips,dialog{display:none!important}body{font-size:12pt}.items>li,.ads>div,.map,.sch,.exp{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}h2,h3{break-after:avoid}}
+.home{background:#fff;border-bottom:1px solid var(--line)}.home a{display:inline-flex;align-items:center;gap:10px;min-height:52px;color:var(--ink);font-weight:600;text-decoration:none}.home img{width:34px;height:34px;border-radius:7px}@media print{.home{display:none}}
+</style></head><body>
+<div id="app"></div><dialog id="dlg"></dialog>
+<script>{
+const TEACHER=false, TITLE='Kiểm tra cuối khóa Đương Đại 1 và 2';
+// m: nam, f: nữ. a = chỉ số đáp án. e = giải thích
+const B1 = {id:'b1', zh:'當代中文課程 1', vi:'Cuối khóa Quyển 1', minutes:60, scope:'Bài 1 đến 15', blocks:{
+IA:{sec:0,type:'mc',pt:1,zh:'聽音選拼音',vi:'Nghe từ, chọn phiên âm đúng.',inline:1,items:[
+ {au:[['f','怕']],o:['bà','pà','tà'],a:1,e:'怕 đọc là pà, âm bật hơi.'},
+ {au:[['f','吃']],o:['shī','cī','chī'],a:2,e:'吃 đọc là chī, âm uốn lưỡi, bật hơi.'},
+ {au:[['f','如']],o:['nú','rú','lú'],a:1,e:'如 đọc là rú.'},
+ {au:[['f','銀行']],o:['yǐnhàng','yǐnháng','yínháng'],a:2,e:'銀行 đọc là yínháng, hai thanh 2.'},
+ {au:[['f','以前']],o:['yǐqián','yíqián','yǐqiǎn'],a:0,e:'以前 đọc là yǐqián.'}]},
+IB:{sec:0,type:'mc',pt:2,zh:'聽對話',vi:'Nghe đối thoại, chọn câu trả lời đúng.',items:[
+ {au:[['f','電影是九點開始嗎？'],['m','不是。我們要看的電影不是從九點到十一點，是從一點到三點。']],q:'他們要看的電影幾點開始？',o:['一點','三點','九點'],a:0,e:'從一點到三點: phim bắt đầu lúc 1 giờ.'},
+ {au:[['m','我要去參觀故宮博物院，可以怎麼去？'],['f','到故宮沒有捷運，你可以坐公車去。']],q:'他可以怎麼去故宮？',o:['坐捷運','坐公車','坐高鐵'],a:1,e:'沒有捷運, 可以坐公車去.'},
+ {au:[['m','你喜歡喝便利商店的咖啡還是咖啡店的咖啡？'],['f','我喜歡喝便利商店的咖啡。'],['m','你不喜歡喝咖啡店的咖啡嗎？'],['f','不喜歡，咖啡店的咖啡又不便宜又不好喝。']],q:'她為什麼不喜歡咖啡店的咖啡？',o:['因為太遠了','因為又貴又不好喝','因為太熱了'],a:1,e:'又不便宜又不好喝: vừa đắt vừa không ngon.'},
+ {au:[['f','爸爸，媽媽明天會做飯嗎？']],q:'請選出合適的回答。',o:['她做飯做得很好，我們都很喜歡吃。','我會做飯，可是做得不太好。','我不知道，你可以打電話問問看。'],a:2,e:'會 ở đây chỉ khả năng xảy ra trong tương lai, không hỏi về kỹ năng nấu ăn.'},
+ {au:[['m','你中文學多久了？'],['f','大概一個月左右。'],['m','一個月就說得這麼好？']],q:'女生應該怎麼回答？',o:['哪裡，哪裡。','好久不見！','不必客氣！'],a:0,e:'哪裡，哪裡 là câu khiêm tốn khi được khen.'},
+ {au:[['f','電視新聞說，今天大家都放颱風假，為什麼你還要去上班？'],['m','因為我們跟美國人做生意，他們沒放假，所以我們還是得去公司。']],q:'他今天為什麼得去上班？',o:['因為今天沒有颱風','因為他想賺錢','因為美國人沒放假'],a:2,e:'跟美國人做生意，他們沒放假 nên anh ấy vẫn phải đi làm.'}]},
+IC:{sec:0,type:'tf',pt:2,zh:'聽短文',vi:'Nghe đoạn văn, câu đúng chọn O, câu sai chọn X.',
+ au:[['m','我和我的女朋友計畫一起到台東旅行。我們打算到了台東以後，和去年教我們中文的老師見面。這個星期五，我們一下班，就要坐公車去台北車站坐火車。我的老師很熱心，昨天幫我買了我們的車票。旅行的時候，我得買禮物給她。']],items:[
+ {q:'他們會在台東跟老師見面。',a:1,e:'到了台東以後，和去年教我們中文的老師見面.'},
+ {q:'他們下班以後坐公車去台東。',a:0,e:'Họ đi xe buýt ra ga Đài Bắc, rồi mới đi tàu hỏa.'},
+ {q:'車票是老師幫他們買的。',a:1,e:'老師很熱心，昨天幫我買了我們的車票.'},
+ {q:'老師替他買禮物給女朋友。',a:0,e:'Anh ấy phải mua quà tặng cô giáo.'}]},
+IIA:{sec:1,type:'mc',pt:1,zh:'選擇題',vi:'Chọn từ thích hợp điền vào chỗ trống.',items:[
+ {q:'這＿＿手機太大了。',o:['塊','支','杯'],a:1,e:'Lượng từ của 手機 là 支.'},
+ {q:'那些房子，你想買＿＿還是＿＿？',o:['大；小','大；小的','大的；小的'],a:2,e:'Tính từ + 的 thay cho danh từ đã biết: 大的、小的.'},
+ {q:'這種烏龍茶賣得＿＿。',o:['很貴','很熱','很好喝'],a:0,e:'Bổ ngữ sau 賣得 nói về giá bán: 賣得很貴.'},
+ {q:'學校後面有山，所以學校在山的＿＿。',o:['前面','後面','上面'],a:0,e:'Núi ở sau trường, vậy trường ở trước núi.'},
+ {q:'坐捷運＿＿騎機車快。',o:['跟','比','更'],a:1,e:'A 比 B + Vs.'},
+ {q:'要是今天放假，我們＿＿出去玩。',o:['比','得','就'],a:2,e:'要是…，就…: nếu… thì….'},
+ {q:'因為他有事，所以昨天＿＿來上課。',o:['不','沒','別'],a:1,e:'Phủ định việc đã xảy ra dùng 沒.'},
+ {q:'我學中文＿＿。',o:['學了三個月了','三個月學了','學三個月的了'],a:0,e:'V 了 + thời lượng + 了: đã học được 3 tháng và vẫn đang học.'},
+ {q:'他一下課，＿＿去打工。',o:['再','就','先'],a:1,e:'一…就…: vừa… là… ngay.'},
+ {q:'醫生說的，我都做了，我已經＿＿藥吃了。',o:['把','比','替'],a:0,e:'把 + tân ngữ + V 了.'}]},
+IIB:{sec:1,type:'cloze',pt:1,zh:'短文填空',vi:'Chọn từ trong khung điền vào đoạn văn. Mỗi từ dùng một lần.',
+ bank:['滑雪','臉色','月底','冷','新聞','把','更','比','春天','喉嚨'],
+ text:'台灣的夏天有很多水果，又香又甜，比美國的{6}好吃。台灣的冬天沒有美國那麼冷，我記得去年大概十一{2}就開始冷了，今年到了十二月還是很熱。要是在美國，十二月已經開始下雪了。那個時候，我常常和朋友一起去山上{0}。我覺得台灣沒有{8}，冬天一過，感覺夏天就來了。\n電視{4}說，這幾天的天氣有時候{3}，有時候熱，所以很多人都生病了。我前幾天胃口一直很差，什麼東西都不想吃，{9}也有一點發炎。去公司上了兩個小時的班，我的朋友覺得我的{1}很難看。他先陪我去看醫生，再替我去藥局買幾包藥。我回到家{5}藥吃了，就去休息。現在臉色好一點了，今天晚飯，吃得{7}昨天多了。'},
+IIIA:{sec:2,type:'mc',pt:2,zh:'租房子廣告',vi:'Đọc bốn quảng cáo cho thuê nhà, chọn nhà hợp với từng người.',
+ html:`<div class="ads"><div><b>A</b>新大樓，雅房<br>近學校、有網路、有線電視、廚房<br><strong>月租 13000 元</strong>，包水不包電</div><div><b>B</b>舊大樓，雅房<br>近捷運站、房間大、有網路、廚房<br><strong>月租 8700 元</strong>，不包水電</div><div><b>C</b>舊大樓，套房<br>近火車站、超市、有網路、廚房、房間大<br><strong>月租 10000 元</strong>，不包水電</div><div><b>D</b>新大樓，套房<br>新傢俱、房間大、有網路、廚房、有線電視、近公車站<br><strong>月租 15000 元</strong>，包水電</div></div>`,inline:1,items:[
+ {q:'我不喜歡舊大樓。週末的時候，我非常喜歡在家裡看電視、做飯。房租便宜一點比較好！',o:['A','B','C','D'],a:0,e:'新大樓, có 有線電視 và 廚房: A và D. A rẻ hơn.'},
+ {q:'我想要住在大房間裡，晚上喜歡上網，我還想要新傢俱。',o:['A','B','C','D'],a:3,e:'Chỉ D có 新傢俱.'},
+ {q:'我喜歡大房間，也常常上網。因為我要坐捷運去上學，所以離捷運站近一點比較好。',o:['A','B','C','D'],a:1,e:'Chỉ B ghi 近捷運站.'}]},
+IIIB:{sec:2,type:'mc',pt:2,zh:'閱讀短文（一）',vi:'Đọc đoạn văn, chọn câu trả lời đúng.',
+ text:'今天早上我跟爸爸媽媽一起坐火車從台南到台北來。我們在火車上吃午餐，又便宜又好吃。台北非常方便，有捷運和很多公車，可以載我們去想去的地方。我們下午坐公車去陽明山上喝咖啡，那裡的風景很漂亮，我覺得很舒服。晚上的時候，爸爸覺得坐高鐵比坐火車快，但是媽媽覺得高鐵票有一點貴，所以我們還是坐火車回台南。',items:[
+ {q:'他們在哪裡吃午餐？',o:['在陽明山上','在台南','在火車上'],a:2,e:'我們在火車上吃午餐.'},
+ {q:'他們今天沒做什麼？',o:['喝咖啡','坐高鐵','坐公車'],a:1,e:'Vé 高鐵 hơi đắt nên họ vẫn đi tàu hỏa về.'},
+ {q:'寫這篇文章的人覺得台北怎麼樣？',o:['台北的捷運和公車很方便','台北的午餐又便宜又好吃','台北的東西有一點貴'],a:0,e:'台北非常方便，有捷運和很多公車. Bữa trưa rẻ và ngon là ở trên tàu.'}]},
+IIIC:{sec:2,type:'tf',pt:2,zh:'閱讀短文（二）',vi:'Đọc đoạn văn, câu đúng chọn O, câu sai chọn X.',
+ text:'去年新年，我跟我的朋友白安去日本旅行了半個月。日本的冬天比台灣的冬天冷多了，我們去的時候，每天都下雪。我們要回國的那一天，白安感冒了。那天早上，我們一起吃早餐的時候，她的臉色很難看，一直流鼻水，頭也痛得不得了。我想先陪她去看病，可是沒有健康保險，看病一定很貴，所以她只去藥局拿藥。我們到了台灣，她就去看醫生。醫生說她發燒了，可是沒什麼關係，油的和冰的都別吃，回家多休息就好了。她回家以後，把藥吃了就睡了八個小時的覺，起來以後，覺得舒服多了！',items:[
+ {q:'白安快回台灣的時候生病了。',a:1,e:'我們要回國的那一天，白安感冒了.'},
+ {q:'他們在日本的時候，沒下幾天雪。',a:0,e:'每天都下雪.'},
+ {q:'白安在日本沒去看醫生，因為她覺得自己沒生病。',a:0,e:'Lý do là 沒有健康保險，看病一定很貴.'},
+ {q:'醫生說白安不可以吃冰的東西。',a:1,e:'油的和冰的都別吃.'}]},
+IVA:{sec:3,type:'pinyin',pt:2,zh:'看漢字寫拼音',vi:'Viết phiên âm cả câu. Có thể gõ dấu thanh (lǎobǎn) hoặc gõ số (lao3ban3). Đúng chữ cái nhưng sai thanh điệu được 1 điểm.',items:[
+ {q:'老闆說一共一萬塊錢。',acc:['Lǎobǎn shuō yígòng yíwàn kuài qián','Lǎobǎn shuō yīgòng yīwàn kuài qián','Lǎobǎn shuō yígòng yīwàn kuài qián','Lǎobǎn shuō yīgòng yíwàn kuài qián'],e:'一 đứng trước thanh 4 biến thành yí. Viết yī theo thanh gốc cũng được tính đúng.'},
+ {q:'台灣的夜市很有名，你們應該去逛逛。',acc:['Táiwān de yèshì hěn yǒumíng, nǐmen yīnggāi qù guàngguàng','Táiwān de yèshì hěn yǒumíng, nǐmen yīnggāi qù guàngguang'],e:'的 và 們 là thanh nhẹ, không đánh dấu.'}]},
+IVB:{sec:3,type:'order',pt:1,zh:'句子重組',vi:'Bấm các từ theo thứ tự để ghép thành câu đúng. Bấm từ đã chọn để bỏ ra.',items:[
+ {w:['圖書館','我','看書','朋友','跟','在'],acc:['我跟朋友在圖書館看書','我在圖書館跟朋友看書','朋友跟我在圖書館看書','朋友在圖書館跟我看書'],e:'S + 跟 + người + 在 + nơi chốn + V.'},
+ {w:['比','坐捷運','快','騎機車'],acc:['坐捷運比騎機車快','騎機車比坐捷運快'],e:'A 比 B + Vs.'},
+ {w:['比較','說得','中文','好','他的'],acc:['他的中文說得比較好'],e:'V 得 + bổ ngữ.'},
+ {w:['就','我們','要是','放假','出去玩','今天'],acc:['要是今天放假我們就出去玩','今天要是放假我們就出去玩','要是我們今天放假就出去玩','要是今天我們放假就出去玩','我們要是今天放假就出去玩','我們今天要是放假就出去玩'],e:'要是…，S 就….'},
+ {w:['有一點','兩個','辣','那','包子'],acc:['那兩個包子有一點辣'],e:'那 + số + lượng từ + N.'}]},
+IVC:{sec:3,type:'write',pt:2,zh:'改寫句子',vi:'Viết lại câu với cấu trúc trong ngoặc.',items:[
+ {q:'我今天下課以後，打了電話給媽媽。',g:'一…就…',re:['^(我今天|今天我)一下課(我)?就(打了?電話給媽媽|給媽媽打了?電話)了?$'],m:'我今天一下課，就打了電話給媽媽。'},
+ {q:'那個人長得很高。那個人穿藍衣服。',g:'gộp thành một câu, dùng …的 + N',re:['^那個長得很高的人穿(著)?藍(色的?)?衣服$','^那個穿(著)?藍(色的?)?衣服的人長得很高$'],m:'那個長得很高的人穿藍衣服。 / 那個穿藍衣服的人長得很高。'},
+ {q:'這件衣服，媽媽穿不好看，妹妹穿也不好看。',g:'誰…都…',re:['^這件衣服誰穿都不好看$','^誰穿這件衣服都不好看$'],m:'這件衣服，誰穿都不好看。'}]},
+IVD:{sec:3,type:'essay',pt:10,zh:'寫卡片',vi:'Bạn của bạn là 如玉 mời bạn đến nhà mừng sinh nhật vào thứ Sáu tuần sau, nhưng bạn bận. Hãy viết một tấm thiệp: nói bạn không đến được, giải thích lý do và chúc mừng sinh nhật.',min:50,
+ pats:[['一…就…','一.{1,8}就'],['V + 了','了'],['禮物','禮物'],['祝','祝'],['萬事如意','萬事如意'],['心想事成','心想事成']],
+ rub:'Nội dung đủ ý 4 điểm, dùng đúng mẫu câu và từ gợi ý 3 điểm, câu chữ chính xác và mạch lạc 3 điểm.',
+ m:'如玉，你好：\n我很開心你問我要不要去你家一起過生日。但是不好意思，下星期五我沒空，因為我一下課，就要去工作，所以我不能去你家。我已經買了禮物，下個星期給你。祝你生日快樂，萬事如意，心想事成！\n朋友 安同'},
+V:{sec:4,type:'speak',zh:'回答問題',vi:'Trả lời thành câu hoàn chỉnh. Có thể ghi âm rồi nghe lại.',items:[
+ {pt:3,q:'你學中文學了多久了？你覺得中文難不難？',h:'V 了 + thời lượng + 了',m:'我學中文學了八個月了。我覺得說中文不太難，可是寫漢字很難。'},
+ {pt:3,q:'請比較台灣和你國家的天氣。',h:'比…更…, 沒有…那麼…, 比…得多',m:'越南南部比台灣更熱。那裡的冬天沒有台灣的冬天那麼冷，一年都很熱。'},
+ {pt:4,q:'你上次生病是什麼時候？你怎麼了？你做了什麼，病就好了？',h:'是…的, 把藥吃了, 先…再…',m:'我上次生病是上個月。我發燒了，喉嚨也很痛。我先去看醫生，再去藥局拿藥。我把藥吃了，多休息，兩天以後就好了。'}]}
+}};
+
+const B2 = {id:'b2', zh:'當代中文課程 2', vi:'Cuối khóa Quyển 2', minutes:60, scope:'Bài 1 đến 14', blocks:{
+IA:{sec:0,type:'match',pt:1,zh:'聽句子選回答',vi:'Nghe từng câu, chọn câu đáp phù hợp trong khung. Mỗi câu đáp dùng một lần.',
+ bank:['捷運站不遠，就在前面。','一點也不麻煩，捷運比較快。','別急，捷運的班次很多。','世貿展覽館。','因為坐公車可以直接到，不必換車。'],items:[
+ {au:[['f','你要去哪裡看電腦展？']],a:3,e:'Hỏi nơi chốn: 世貿展覽館.'},
+ {au:[['m','你怎麼不坐捷運呢？']],a:4,e:'怎麼不…: hỏi lý do, đáp bằng 因為….'},
+ {au:[['f','捷運站遠嗎？']],a:0,e:'Hỏi xa hay gần.'},
+ {au:[['m','謝謝！我得趕快走了。']],a:2,e:'趕快走 đáp lại bằng 別急.'},
+ {au:[['f','聽起來坐捷運比較麻煩。']],a:1,e:'一點也不麻煩 phản bác 比較麻煩.'}]},
+IB:{sec:0,type:'mc',pt:2,zh:'聽對話',vi:'Nghe đối thoại, chọn câu trả lời đúng.',items:[
+ {au:[['f','你家離學校那麼遠，應該很不方便吧？'],['m','不會，我家離巴士站很近，巴士可以直接到學校。']],q:'男生的家在哪裡？',o:['學校附近','巴士站附近','捷運站附近'],a:1,e:'我家離巴士站很近.'},
+ {au:[['m','你下個月是不是要去美國玩一個月？'],['f','對啊，飛機票已經訂了。'],['m','那你準備得怎麼樣？'],['f','都差不多了，但是還沒訂旅館。']],q:'下面哪一個是對的？',o:['她已經去了美國。','她還沒訂飛機票。','她去美國以前得找住的地方。'],a:2,e:'還沒訂旅館: chưa đặt khách sạn.'},
+ {au:[['f','李先生，要出去啊？'],['m','是啊！垃圾車快來了，我要去倒垃圾。'],['f','可是今天沒有垃圾車啊！'],['m','啊！對！今天是星期三，不收垃圾。']],q:'李先生本來要去做什麼？',o:['倒垃圾','收垃圾','開垃圾車'],a:0,e:'我要去倒垃圾. 收垃圾 là việc của xe rác. 垃圾 ở Đài Loan đọc là lèsè.'},
+ {au:[['m','安妮，你可以教我怎麼包餃子嗎？'],['f','可以啊！餡兒有大白菜跟牛肉。餃子皮要包好，要是沒包好，一煮就破了。'],['m','謝謝！我現在包包看。']],q:'如果餃子皮沒有包好，會怎麼樣？',o:['會太酸','會煮破','會吃不飽'],a:1,e:'一煮就破了.'},
+ {au:[['m','對不起，你等很久了嗎？'],['f','你讓我等了一個多小時，你怎麼了？'],['m','昨天比較晚睡覺，不好意思，我們趕快走吧！']],q:'下面哪一個是對的？',o:['這位小姐等了很久。','這位小姐昨天很晚睡覺。','這位先生等了一個多小時。'],a:0,e:'你讓我等了一個多小時: người chờ là cô gái.'},
+ {au:[['f','你畢業了嗎？'],['m','我就要畢業了。']],q:'男生說的話是什麼意思？',o:['他已經畢業了。','他畢業很久了。','他還沒畢業。'],a:2,e:'就要…了: sắp, nhưng chưa xảy ra.'}]},
+IC:{sec:0,type:'tf',pt:2,zh:'聽短文',vi:'Nghe đoạn văn, câu đúng chọn O, câu sai chọn X.',
+ au:[['f','十二歲的時候，我沒有手機，但是我們班上的同學們都有手機了。爸爸說只要我的成績進步五分，就給我買手機，所以我十四歲的時候有了第一支手機。從那個時候開始，我就離不開手機了。每天早上手機叫我起床，上完課以後，我打電話請父母來接我。透過手機上網，我可以立刻知道世界上發生的事情。手機也是我最好的老師，比方說，念書的時候，可以立刻查資料。']],items:[
+ {q:'十二歲的時候，班上只有我沒有手機。',a:1,e:'同學們都有手機了, chỉ 我 chưa có.'},
+ {q:'爸爸說，如果考試得到五分，就給我買手機。',a:0,e:'進步五分 là tiến bộ thêm 5 điểm, không phải được 5 điểm.'},
+ {q:'從十四歲開始，我就習慣有手機的生活了。',a:1,e:'我就離不開手機了.'},
+ {q:'每天早上父母叫我起床。',a:0,e:'每天早上手機叫我起床.'}]},
+IIA:{sec:1,type:'mc',pt:1,zh:'選擇題',vi:'Chọn từ thích hợp điền vào chỗ trống.',items:[
+ {q:'如玉從台灣坐飛機到日本，再＿＿到歐洲。',o:['走路','搭車','轉機'],a:2,e:'轉機: nối chuyến bay.'},
+ {q:'大家都想做＿＿的工作，沒有人想做很累的工作。',o:['輕鬆','乾淨','傳統'],a:0,e:'輕鬆 (nhẹ nhàng) trái nghĩa với 累 trong câu này.'},
+ {q:'我＿＿西班牙，可是沒去過法國。',o:['去著','去過','去完'],a:1,e:'V 過 chỉ kinh nghiệm.'},
+ {q:'小明＿＿會游泳，還會打網球。',o:['除了','為了','按照'],a:0,e:'除了…，還…: ngoài… còn….'},
+ {q:'他喜歡＿＿音樂寫功課。',o:['聽過','聽著','聽完'],a:1,e:'V 著 + VP: hành động nền đi kèm hành động chính.'},
+ {q:'請你＿＿照相機放在桌子上。',o:['被','把','對'],a:1,e:'把 + O + V 在 + nơi chốn.'},
+ {q:'這個字太難了，我＿＿。',o:['看不起','看不完','看不懂'],a:2,e:'看不懂: đọc không hiểu.'},
+ {q:'這輛車太小了，＿＿五個人。',o:['坐不起','坐不下','坐不到'],a:1,e:'V 不下: không đủ chỗ chứa.'},
+ {q:'這件衣服破了，請給我＿＿一件。',o:['其他','別的','另外'],a:2,e:'另外 + số + lượng từ. 其他, 別的 không đứng trước 一件.'},
+ {q:'＿＿有空，我就會去公園騎自行車。',o:['只要','只有','不但'],a:0,e:'只要…就…. 只有 đi với 才.'}]},
+IIB:{sec:1,type:'cloze',pt:1,zh:'短文填空（一）',vi:'Chọn từ trong khung điền vào đoạn văn. Mỗi từ dùng một lần.',
+ bank:['正式','喜酒','祝福','結婚','敬酒'],
+ text:'傑克的台灣朋友今天要{3}，請他去參加婚禮。傑克很緊張，因為這是他在台灣第一次去吃{1}，不知道要準備什麼。他的同學告訴傑克，如果要去喜宴，衣服要穿得{0}一點，而且記得要帶紅包。新郎和新娘會到處{4}，這個時候客人可以說些話{2}新人，例如：「早生貴子」、「百年好合」，新郎和新娘聽了，一定會很高興。'},
+IIC:{sec:1,type:'cloze',pt:1,zh:'短文填空（二）',vi:'Chọn từ trong khung điền vào đoạn văn. Mỗi từ dùng một lần.',
+ bank:['透過','立刻','節省','現代人','比方說'],
+ text:'網路讓{3}的生活變得很便利。{4}，想要查資料的時候，只要上網，就能{1}查到。{0}網路，可以直接上傳照片、資料，也可以檢查郵件。網路能{2}我們的時間，很多事都能做到。'},
+IIIA:{sec:2,type:'match',pt:1,zh:'完成地圖',vi:'Đọc đoạn văn, tìm tên của từng địa điểm từ 1 đến 5 trên bản đồ.',
+ text:'白如玉要去故宮博物院，她在藥局對面的公車站等公車，但是公車一直沒來，所以她決定搭捷運。因為下雨了，所以她先回去師範大學拿雨傘。她從師範大學往羅斯福路走，先經過了超商，過了和平東路看見一間麵店，她正好肚子餓了，就吃了碗麵，再到麵店旁邊的郵局提錢，最後走到羅斯福路上的捷運站搭捷運。',
+ html:`<svg class="map" viewBox="0 0 640 400" role="img" aria-label="Bản đồ khu vực Đại học Sư phạm"><rect width="640" height="400" fill="#f7e9ea"/><g fill="#fff"><rect width="640" height="70"/><rect y="196" width="640" height="48"/><rect x="292" y="22" width="60" height="300"/></g><g fill="none" stroke="#c9a3a6" stroke-dasharray="10 9" stroke-width="2"><path d="M112 46H640M112 220H640M322 172V322"/></g><g font-size="19" fill="#3a2024"><text x="20" y="53">羅斯福路</text><text x="20" y="227">和平東路</text><text x="313" y="112">師</text><text x="313" y="136">大</text><text x="313" y="160">路</text></g><g font-size="21" text-anchor="middle"><rect x="202" y="322" width="240" height="66" fill="#241a1b"/><text x="322" y="362" fill="#fff">師範大學</text><rect x="460" y="140" width="100" height="50" fill="#241a1b"/><text x="510" y="172" fill="#fff">藥局</text><g fill="#8b1220"><rect x="40" y="76" width="84" height="46"/><rect x="106" y="144" width="84" height="46"/><rect x="200" y="144" width="84" height="46"/><rect x="200" y="250" width="84" height="46"/><rect x="468" y="250" width="84" height="46"/></g><g fill="#fff" font-weight="700" font-size="25"><text x="82" y="108">1</text><text x="148" y="176">2</text><text x="242" y="176">3</text><text x="242" y="282">4</text><text x="510" y="282">5</text></g></g></svg>`,
+ bank:['超商','郵局','麵店','捷運站','公車站'],items:[
+ {q:'地點 1',a:3,e:'羅斯福路上的捷運站.'},{q:'地點 2',a:1,e:'麵店旁邊的郵局.'},{q:'地點 3',a:2,e:'過了和平東路看見一間麵店.'},{q:'地點 4',a:0,e:'Trước khi qua 和平東路 đã đi qua 超商.'},{q:'地點 5',a:4,e:'藥局對面的公車站.'}]},
+IIIB:{sec:2,type:'mc',pt:2,zh:'看時間表',vi:'Đọc bảng giờ thu rác, chọn câu trả lời đúng.',
+ html:`<table class="sch"><caption>新年收垃圾時間</caption><thead><tr><th>日期</th><th>星期</th><th>垃圾</th><th>資源回收</th></tr></thead><tbody>${[['1月28日','日','休息','休息'],['1月29日','一','休息','18:30'],['1月30日','二','17:30','17:30'],['1月31日','三','休息','19:00'],['2月1日','四','19:00','17:30'],['2月2日','五','休息','19:00'],['2月3日','六','20:00','休息']].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')}</tbody></table>`,items:[
+ {q:'哪一天可以丟垃圾，也可以丟資源回收？',o:['星期日','星期一','星期二'],a:2,e:'1月30日: cả hai cột đều là 17:30.'},
+ {q:'下面哪一個是對的？',o:['星期日能倒垃圾。','星期一晚上能把資源回收拿出去丟。','星期六晚上垃圾車不會來。'],a:1,e:'Thứ Hai 18:30 có thu đồ tái chế.'}]},
+IIIC:{sec:2,type:'mc',pt:2,zh:'閱讀短文（一）',vi:'Đọc đoạn văn, chọn câu trả lời đúng.',
+ text:'那些大部分時間都低著頭用手機的人，在台灣叫「低頭族」。低頭族坐車、等車、走路、吃飯、去洗手間，或和別人吃飯、聊天，都不願意放下手機。你看到他們的時候，手裡總是拿著手機。\n低頭族拿著手機做什麼呢？玩遊戲、和別人用簡訊「聊天」、看電影、看看網站，這些事不是很重要，但是他們總是一邊做事情一邊玩手機，好像很忙，這樣的生活正常嗎？\n各國都有低頭族，但是好像在台灣特別嚴重。你討厭低頭族嗎？還是你也是低頭族呢？',items:[
+ {q:'哪一個是錯的？',o:['低頭族真的都很忙。','常常低著頭用手機的人，叫低頭族。','低頭族用手機做的事，常常不太重要。'],a:0,e:'Bài viết 好像很忙, chỉ có vẻ bận.'},
+ {q:'哪一個是對的？',o:['低頭族最喜歡用手機談工作。','低頭族和別人吃飯的時候，願意放下手機。','低頭族去洗手間的時候，可能也拿著手機。'],a:2,e:'去洗手間…都不願意放下手機.'},
+ {q:'關於各國的低頭族，哪一個是對的？',o:['只有台灣有低頭族。','各國都有，但好像在台灣比較嚴重。','各國的人都不討厭低頭族。'],a:1,e:'各國都有低頭族，但是好像在台灣特別嚴重.'}]},
+IIID:{sec:2,type:'tf',pt:1,zh:'閱讀短文（二）',vi:'Đọc đoạn văn, câu đúng chọn O, câu sai chọn X.',
+ text:'烏來是台灣北部非常有名的風景區，這裡總是有很多觀光客。「烏來」這個地方的名字，本來是泰雅族原住民語，用華語說就是「很熱的水」，因為這裡有很多溫泉，非常有名，所以一到冬天，就有很多人來這裡泡溫泉。\n從政治大學開車到烏來，大概四十五分鐘就到了。如果你沒有車，可以先在政治大學搭公車，然後在三福街口站換車，再搭另外一號公車，一直坐到最後一站，就到烏來了。雖然要花兩個半小時的時間，但是很便宜，只要四十五塊錢就可以了。',items:[
+ {q:'很多觀光客喜歡去烏來，因為那裡的溫泉很有名。',a:1,e:'這裡有很多溫泉，非常有名.'},
+ {q:'「烏來」是觀光客給的名字。',a:0,e:'Tên này là tiếng của người nguyên trú 泰雅族.'},
+ {q:'從政治大學開車到烏來要兩個半小時。',a:0,e:'Lái xe khoảng 45 phút, đi xe buýt mới mất hai tiếng rưỡi.'},
+ {q:'從政治大學坐公車去烏來得換車。',a:1,e:'在三福街口站換車.'},
+ {q:'坐公車去烏來比開車慢。',a:1,e:'Hai tiếng rưỡi so với 45 phút.'}]},
+IVB:{sec:3,type:'order',pt:1,zh:'句子重組',vi:'Bấm các từ theo thứ tự để ghép thành câu đúng. Bấm từ đã chọn để bỏ ra.',items:[
+ {w:['國家','去過','我','二十個','已經'],acc:['我已經去過二十個國家','二十個國家我已經去過'],e:'V 過 đứng trước tân ngữ.'},
+ {w:['都','賣的東西','那幾家','差不多','小吃店'],acc:['那幾家小吃店賣的東西都差不多'],e:'都差不多: đều gần như nhau.'},
+ {w:['給','法國蛋糕','大家','法國同學','帶了','有名的'],acc:['法國同學給大家帶了有名的法國蛋糕','大家給法國同學帶了有名的法國蛋糕'],e:'給 + người + V: làm gì cho ai.'},
+ {w:['情形','對','很了解','張主任','公司的'],acc:['張主任對公司的情形很了解','對公司的情形張主任很了解'],e:'S + 對 + N + Vs.'},
+ {w:['媽媽','學','我','做麵包','跟','想'],acc:['我想跟媽媽學做麵包','媽媽想跟我學做麵包'],e:'跟 + người + 學: học từ ai.'}]},
+IVC:{sec:3,type:'write',pt:2,zh:'改寫句子',vi:'Viết lại câu với cấu trúc trong ngoặc.',items:[
+ {q:'我先吃完飯，再寫功課。',g:'等…，就…',re:['^等我吃完飯(以後|了)?(我)?就(去)?寫功課$','^我等吃完飯(以後)?就(去)?寫功課$'],m:'等我吃完飯，就寫功課。'},
+ {q:'如玉覺得功夫課太難了，她以後不學功夫了。',g:'V 不下去',re:['^如玉覺得功夫課?太難了(所以)?(她)?學不下去了?$','^因為如玉覺得功夫課?太難了所以(她)?學不下去了?$'],m:'如玉覺得功夫課太難了，她學不下去了。'},
+ {q:'我的朋友吃光了冰箱裡的蛋糕。',g:'被',re:['^(放在)?冰箱裡的蛋糕被我的?朋友(給)?吃光了$'],m:'冰箱裡的蛋糕被我的朋友吃光了。'},
+ {q:'夏天的西瓜大一點，就會甜一點。',g:'越…越…',re:['^夏天的西瓜越大(就)?越甜$'],m:'夏天的西瓜越大越甜。'},
+ {q:'她學中文學了一個月，已經能和別人聊天了。',g:'才…就…',re:['^她學中文才學了?一個月(她)?就(已經)?能[和跟]別人聊天了$','^她才學了?一個月(的)?中文(她)?就(已經)?能[和跟]別人聊天了$','^她中文才學了?一個月就(已經)?能[和跟]別人聊天了$'],m:'她學中文才學了一個月，就能和別人聊天了。'}]},
+IVD:{sec:3,type:'essay',pt:10,zh:'寫求職信',vi:'Đọc quảng cáo tuyển dụng rồi viết email xin việc: nêu mục đích viết thư, giới thiệu chuyên môn và cho thấy bạn quan tâm đến công việc. Dùng ít nhất 3 mẫu câu gợi ý.',min:80,
+ html:`<div class="ads one"><div><b>徵</b><strong>香港分公司徵求翻譯人員</strong><br>工作內容：把英文資料翻譯成中文<br>條件：大學畢業，中文發音準，語法好<br>有興趣的人請寫電子郵件給經理</div></div>`,
+ pats:[['就要…了','就要.*了'],['說到／談到','[說談]到'],['對…有…','對.{1,14}有'],['連…都…','連.{1,14}都'],['不但…而且…','不但[\\s\\S]*而且'],['把…忘了','把.{1,10}忘']],
+ rub:'Đủ ba nội dung 3 điểm, ba mẫu câu đúng 4 điểm, diễn đạt mạch lạc và chữ viết chính xác 3 điểm.',
+ m:'經理，您好：\n我對貴公司的翻譯工作很有興趣。我在台灣念的是國際關係系，再過兩個月就要畢業了。在台灣念書的這幾年，不但讓我更了解台灣文化，而且讓我的中文說得更流利。說到將來的計畫，我希望找跟中文有關的工作，因為我不想把學過的中文忘了。希望有機會跟您面談，謝謝您！\n白如玉 敬上'},
+V:{sec:4,type:'speak',zh:'回答問題',vi:'Trả lời thành đoạn ngắn, mỗi câu nói ít nhất ba ý. Có thể ghi âm rồi nghe lại.',items:[
+ {pt:3,q:'如果你要搬家，你想找什麼樣的房子？為什麼？',h:'光線、房租、離…近、而且',m:'我想找光線好、房租便宜的房子，最好離捷運站近一點，而且附近有超市，這樣生活比較方便。'},
+ {pt:3,q:'你喜歡做什麼運動？你覺得運動有什麼好處？',h:'為了、讓、越…越…、對…有…',m:'我喜歡跑步。為了身體健康，我每個星期跑三次。運動對身體有很多好處，讓我的精神越來越好。'},
+ {pt:4,q:'請介紹你的家鄉或國家一個好玩的地方。那裡有什麼特色？去那裡要注意什麼？',h:'V 過、值得、跟…比起來、別的',m:'我去過會安很多次。那裡有很多老房子，晚上非常漂亮，很值得去看一看。跟別的城市比起來，會安比較安靜。夏天很熱，要記得多喝水。'}]}
+}};
+
+const pick=(b,ks)=>ks.map(k=>[b,k]);
+const EXAMS={
+ b1:{...B1,list:pick(B1,Object.keys(B1.blocks))},
+ b2:{...B2,list:pick(B2,Object.keys(B2.blocks))},
+ mix:{id:'mix',zh:'當代中文課程 1、2',vi:'Tổng hợp Quyển 1 và Quyển 2',minutes:70,scope:'Rút câu từ cả hai quyển',
+  list:[...pick(B1,['IB','IC']),...pick(B2,['IB']),...pick(B1,['IIA']),...pick(B2,['IIA']),...pick(B1,['IIIA']),...pick(B2,['IIIC']),...pick(B1,['IVC']),...pick(B2,['IVC','IVD','V'])]}
+};
+const SECS=[['聽力','Nghe'],['詞彙語法','Từ vựng và ngữ pháp','Từ vựng'],['閱讀','Đọc hiểu'],['寫作','Viết'],['口說','Nói']];
+
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const framed=(()=>{try{return self!==top}catch{return true}})();
+const KEY='dangdai-final-v1';
+let S={name:'',cls:'',ex:null,ans:{},plays:{},sec:0,end:0,done:false,marks:{},used:0};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&!TEACHER)S={...S,...o}}catch{}
+const save=()=>{if(!TEACHER)try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const show=()=>TEACHER||S.done;
+const rec={};
+
+/* ---------- đọc tiếng Đài Loan ---------- */
+const syn=window.speechSynthesis;let voices=[],talking=null,tok=0;
+const lang=v=>v.lang.replace('_','-');
+const loadV=()=>{voices=(syn?.getVoices()||[]).filter(v=>/^(zh|cmn)/i.test(v.lang));const n=$('#vnote');if(n)n.innerHTML=voiceNote()};
+if(syn){loadV();syn.addEventListener?.('voiceschanged',loadV)}
+const MALE=/yunjhe|zhiwei|yunxi|yunyang|kangkang|\bmale|男/i;
+const tw=()=>voices.filter(v=>/TW|Hant(?!-HK)/i.test(lang(v)));
+function voiceOf(g){const t=tw(),pool=t.length?t:voices,m=pool.find(v=>MALE.test(v.name));return g==='m'?(m||pool[0]):(pool.find(v=>!MALE.test(v.name))||pool[0])}
+function voiceNote(){
+ if(!syn)return 'Trình duyệt này không có giọng đọc. Giáo viên hãy đọc lời thoại trong bản giáo viên.';
+ if(tw().length)return 'Giọng đọc Đài Loan đã sẵn sàng. Mỗi bài nghe được phát tối đa 2 lần.';
+ if(voices.length)return 'Máy chưa có giọng Đài Loan, đang dùng giọng tiếng Trung khác nên một số từ có thể đọc khác. Nên mở bằng Chrome hoặc Edge.';
+ return 'Chưa tìm thấy giọng đọc tiếng Trung. Hãy mở bằng Chrome hoặc Edge trên máy tính, hoặc để giáo viên đọc lời thoại.'}
+function stop(){tok++;syn?.cancel();if(talking){talking.classList.remove('on');talking=null}}
+function play(btn,id,au){
+ if(talking===btn){stop();paintPlay(btn,id);return}
+ if(!syn)return;
+ stop();const my=++tok,free=show();
+ if(!free&&(S.plays[id]||0)>=2)return;
+ const parts=au.flatMap(([g,t])=>t.match(/[^。！？]+[。！？]?/g).map(x=>[g,x]));
+ let started=false;talking=btn;btn.classList.add('on');btn.querySelector('span').textContent='Dừng';
+ const end=()=>{if(my!==tok)return;talking=null;btn.classList.remove('on');paintPlay(btn,id)};
+ const next=i=>{if(my!==tok)return;if(i>=parts.length)return end();
+  const u=new SpeechSynthesisUtterance(parts[i][1]),v=voiceOf(parts[i][0]);u.lang='zh-TW';if(v){u.voice=v;u.lang=lang(v)}
+  u.rate=.82;if(parts[i][0]==='m'&&!(v&&MALE.test(v.name)))u.pitch=.7;
+  u.onstart=()=>{if(!started){started=true;if(!free){S.plays[id]=(S.plays[id]||0)+1;save()}}};
+  u.onend=()=>setTimeout(()=>next(i+1),parts[i+1]&&parts[i+1][0]!==parts[i][0]?450:120);
+  u.onerror=()=>{end();const n=$('#vnote');if(n&&!started)n.textContent='Không phát được âm thanh trên trình duyệt này. Hãy mở bằng Chrome hoặc Edge.'};
+  window._u=u;syn.speak(u)};
+ next(0)}
+function paintPlay(b,id){const n=S.plays[id]||0;b.querySelector('span').textContent=show()?'Nghe':n>=2?'Đã nghe 2 lần':n?'Nghe lần 2':'Nghe';b.disabled=!show()&&n>=2}
+const auBtn=(id,k)=>{const n=S.plays[id]||0,d=!show()&&n>=2;return `<button type="button" class="play" data-play="${id}" data-k="${k}" ${d?'disabled':''}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z"/></svg><span>${show()?'Nghe':d?'Đã nghe 2 lần':n?'Nghe lần 2':'Nghe'}</span></button>`};
+const script=au=>show()?`<p class="script">${au.map(([g,t])=>`${au.length>1?(g==='m'?'男：':'女：'):''}${esc(t)}`).join('<br>')}</p>`:'';
+
+/* ---------- chấm ---------- */
+const E=()=>EXAMS[S.ex];
+const bl=([b,k])=>({...b.blocks[k],id:b.id+'-'+k,book:b});
+const items=B=>B.type==='cloze'?[...B.text.matchAll(/\{(\d+)\}/g)].map(m=>({a:+m[1],pt:B.pt})):B.type==='essay'?[B]:B.items;
+const qid=(B,i)=>B.id+'-'+i;
+const norm=s=>String(s||'').replace(/臺/g,'台').replace(/[^\u3400-\u9fff]/g,'');
+const T={'\u0304':1,'\u0301':2,'\u030c':3,'\u0306':3,'\u0300':4};
+function py(s){let l='',t='';for(const c of String(s||'').toLowerCase().replace(/v|u:/g,'ü').normalize('NFD')){if(T[c])t+=T[c];else if(/[1-4]/.test(c))t+=c;else if(/[a-z]/.test(c))l+=c}return[l,t]}
+function grade(B,q,i){const id=qid(B,i),v=S.ans[id],pt=q.pt??B.pt;
+ if(['mc','tf','match','cloze'].includes(B.type))return{pt,got:v!=null&&+v===+q.a?pt:0,auto:1};
+ if(B.type==='order')return{pt,got:q.acc.includes((v||[]).map(n=>q.w[n]).join(''))?pt:0,auto:1};
+ if(B.type==='pinyin'){const[l,t]=py(v);let g=0;for(const a of q.acc){const[x,y]=py(a);if(x===l)g=Math.max(g,y===t?pt:pt/2)}return{pt,got:g,auto:1}}
+ if(B.type==='write'){const n=norm(v);if(q.re.some(r=>new RegExp(r).test(n)))return{pt,got:pt,auto:1};if(!n)return{pt,got:0,auto:1};return{pt,got:S.marks[id]??null,man:1}}
+ return{pt,got:S.marks[id]??null,man:1}}
+function totals(){const r=SECS.map(()=>({got:0,pt:0,wait:0}));for(const x of E().list){const B=bl(x);items(B).forEach((q,i)=>{const g=grade(B,q,i),s=r[B.sec];s.pt+=g.pt;if(g.got==null)s.wait+=g.pt;else s.got+=+g.got})}
+ const all=r.reduce((a,s)=>({got:a.got+s.got,pt:a.pt+s.pt,wait:a.wait+s.wait}),{got:0,pt:0,wait:0});return{r,all}}
+const fmt=n=>String(Math.round(n*10)/10).replace('.',',');
+function answered(sec){let n=0,t=0;for(const x of E().list){const B=bl(x);if(B.type==='speak'||(sec!=null&&B.sec!==sec))continue;items(B).forEach((q,i)=>{t++;const v=S.ans[qid(B,i)];if(v!=null&&v!==''&&(!Array.isArray(v)||v.length===q.w.length))n++})}return[n,t]}
+
+/* ---------- vẽ câu hỏi ---------- */
+const para=t=>t.split('\n').map(p=>`<p>${esc(p)}</p>`).join('');
+function mark(B,q,i){if(!S.done||TEACHER)return'';const g=grade(B,q,i);
+ if(g.man)return `<label class="gm">Điểm chấm <input type="number" min="0" max="${g.pt}" step="0.5" id="m-${qid(B,i)}" data-mark="${qid(B,i)}" data-max="${g.pt}" value="${S.marks[qid(B,i)]??''}"> / ${g.pt}</label>`;
+ return `<span class="mk ${g.got===g.pt?'ok':g.got?'half':'no'}">${g.got===g.pt?'Đúng':g.got?'Đúng một phần':'Sai'}, ${fmt(g.got)}/${g.pt}</span>`}
+const exp=(ans,e)=>show()?`<p class="exp"><b>Đáp án:</b> <span class="zh">${ans}</span>${e?`<br>${esc(e)}`:''}</p>`:'';
+const L='ABCDEFGHIJ';
+function sel(id,bank,letters){const v=S.ans[id];return `<select id="s-${id}" data-sel="${id}" aria-label="Chọn đáp án" ${show()?'disabled':''}><option value="">${letters?'Chọn':'　'}</option>${bank.map((w,n)=>`<option value="${n}" ${v!=null&&+v===n?'selected':''}>${letters?L[n]:esc(w)}</option>`).join('')}</select>`}
+function item(B,q,i,num){const id=qid(B,i),dis=show()?'disabled':'';let h='';
+ if(q.au)h+=auBtn(id,B.id+'|'+i)+script(q.au);
+ if(q.q)h+=`<p class="q zh">${esc(q.q).replace(/＿＿/g,'<u class="bk">　　</u>')}</p>`;
+ if(B.type==='mc'||B.type==='tf'){const o=B.type==='tf'?[['1','O'],['0','X']]:q.o.map((t,n)=>[String(n),t]);
+  h+=`<div class="opts ${B.type==='tf'||B.inline?'in':''}" role="radiogroup">`+o.map(([v,t],n)=>{const c=show()?(+v===+q.a?'right':S.ans[id]===v?'wrong':''):'';return `<label class="${c}"><input type="radio" name="${id}" id="${id}-${v}" value="${v}" ${S.ans[id]===v?'checked':''} ${dis}><span class="${/[\u3400-\u9fff]/.test(t)?'zh':''}">${B.type==='mc'&&t!==L[n]?`<i>${L[n]}</i>`:''}${esc(t)}</span></label>`}).join('')+'</div>'+
+  exp(B.type==='tf'?(q.a?'O':'X'):(q.o[q.a]!==L[q.a]?L[q.a]+'. ':'')+esc(q.o[q.a]),q.e)}
+ else if(B.type==='match')h+=(TEACHER?'':sel(id,B.bank,1))+exp(L[q.a]+'. '+esc(B.bank[q.a]),q.e);
+ else if(B.type==='order'){const v=S.ans[id]||[];h+=`<div class="line zh" ${TEACHER?'hidden':''} aria-live="polite">${v.map((n,p)=>`<button type="button" data-un="${id}|${p}" ${dis}>${q.w[n]}</button>`).join('')||'<em>Câu của bạn</em>'}</div><div class="chips zh">${q.w.map((w,n)=>`<button type="button" data-add="${id}|${n}" ${v.includes(n)||show()?'disabled':''}>${w}</button>`).join('')}</div>`+exp(q.acc.slice(0,2).map(x=>x+'。').join(' / '),q.e)}
+ else if(B.type==='pinyin')h+=(TEACHER?'':`<input type="text" class="tx" id="t-${id}" data-tx="${id}" value="${esc(S.ans[id])}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Phiên âm" ${dis}>`)+exp(esc(q.acc[0])+'.',q.e);
+ else if(B.type==='write')h+=`<p class="g">Dùng: <b class="zh">${esc(q.g)}</b></p>`+(TEACHER?'':`<input type="text" class="tx zh" id="t-${id}" data-tx="${id}" value="${esc(S.ans[id])}" autocomplete="off" placeholder="Viết câu của bạn" ${dis}>`)+exp(esc(q.m));
+ else if(B.type==='speak'){h+=`<p class="g">Gợi ý: <b class="zh">${esc(q.h)}</b> <small>(${q.pt} điểm)</small></p>`;if(!TEACHER)h+=recUI(id);h+=show()?`<p class="exp"><b>Câu trả lời mẫu:</b> <span class="zh">${esc(q.m)}</span></p>`:''}
+ return `<li value="${num}" id="q-${id}">${h}${mark(B,q,i)}</li>`}
+function recUI(id){if(framed||!navigator.mediaDevices||!window.MediaRecorder)return '<p class="g">Nói trực tiếp với giáo viên.</p>';
+ const r=rec[id];return `<div class="rec">${S.done?'':`<button type="button" class="play ${r?.on?'on':''}" data-rec="${id}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg><span>${r?.on?'Dừng ghi':r?.url?'Ghi lại':'Ghi âm'}</span></button>`}${r?.url?`<audio controls src="${r.url}"></audio><a download="noi-${id}.${r.ext}" href="${r.url}">Tải về</a>`:''}</div>`}
+const han=s=>(String(s||'').match(/[\u3400-\u9fff]/g)||[]).length;
+const essInfo=(B,v)=>`<span>${han(v)} / ${B.min} chữ</span>`+B.pats.map(([l,r])=>`<b class="zh ${new RegExp(r).test(v||'')?'has':''}">${l}</b>`).join('');
+function block(B,num){const its=items(B);let h=`<section class="blk"><h3><span class="zh">${B.zh}</span> <small>${its.length>1?`${its.length} câu, `:''}${its.reduce((a,q)=>a+(q.pt??B.pt),0)} điểm</small></h3><p class="ins">${esc(B.vi)}</p>`;
+ if(B.au)h+=auBtn(B.id,B.id)+script(B.au);
+ if(B.type!=='cloze'&&B.text)h+=`<div class="pass zh">${para(B.text)}</div>`;
+ if(B.html)h+=`<div class="zh">${B.html}</div>`;
+ if(B.bank&&B.type==='match')h+=`<ol class="bank zh">${B.bank.map((w,n)=>`<li><b>${L[n]}</b>${esc(w)}</li>`).join('')}</ol>`;
+ if(B.type==='cloze'){const used=its.map((q,i)=>S.ans[qid(B,i)]).filter(v=>v!=null&&v!=='').map(Number);let i=-1;
+  h+=`<p class="words zh" id="w-${B.id}">${B.bank.map((w,n)=>`<b class="${used.includes(n)?'used':''}">${w}</b>`).join('')}</p><div class="pass cloze zh">${para(B.text).replace(/\{(\d+)\}/g,(m,a)=>{i++;const id=qid(B,i),g=show()?(TEACHER?'':(+S.ans[id]===+a&&S.ans[id]!=null?'ok':'no')):'';return `<span class="gap ${g}"><sup>${num+i}</sup>${TEACHER?`<b>${B.bank[a]}</b>`:sel(id,B.bank)+(S.done&&g==='no'?`<b>${B.bank[a]}</b>`:'')}</span>`})}</div>`;
+  if(S.done&&!TEACHER)h+=`<p class="exp"><b>Được ${its.filter((q,k)=>grade(B,q,k).got).length}/${its.length} chỗ trống.</b> Đáp án đúng in cạnh chỗ điền sai.</p>`}
+ else if(B.type==='essay'){const id=qid(B,0);h+=`<textarea id="t-${id}" ${TEACHER?'hidden':''} class="zh" data-tx="${id}" data-ess="${B.id}" rows="8" placeholder="Viết ở đây" ${show()?'disabled':''}>${esc(S.ans[id])}</textarea><p class="ess" id="e-${B.id}">${essInfo(B,S.ans[id])}</p>`+(show()?`<div class="exp"><b>Thang chấm:</b> ${esc(B.rub)}<br><b>Bài mẫu:</b><div class="zh">${para(B.m)}</div></div>`:'')+mark(B,B,0)}
+ else h+=`<ol class="items ${B.type==='match'||(B.id==='b1-IA')?'two':''}">${its.map((q,i)=>item(B,q,i,num+i)).join('')}</ol>`;
+ return h+'</section>'}
+function sectionHTML(s){let n=1,h='';for(const x of E().list){const B=bl(x),c=items(B).length;if(B.sec===s)h+=block(B,n);n+=c}return h}
+
+/* ---------- màn hình ---------- */
+function cover(){stop();document.title=TITLE;$('#app').innerHTML=`
+<div class="home"><div class="wrap"><a href="index.html#duongdai-kt"><img src="icon-192.png" alt="">← Về XING.G TOCFL</a></div></div>
+<header class="hero"><div class="wrap"><div class="grids zh" aria-hidden="true">${'期末測驗'.split('').map(c=>`<span>${c}</span>`).join('')}</div><div><h1>Bài kiểm tra tổng hợp cuối khóa</h1><p>Giáo trình <span class="zh">當代中文課程</span> 1 và 2${TEACHER?'. Bản giáo viên: đề, lời thoại, đáp án và thang chấm.':'. Đủ nghe, từ vựng ngữ pháp, đọc, viết, nói, thang 100 điểm.'}</p></div></div></header>
+<main class="wrap start">${S.ex&&!TEACHER?`<div class="resume"><p>${S.done?'Bạn có một bài đã nộp':'Bạn đang làm dở'}: <b>${EXAMS[S.ex].vi}</b>.</p><button type="button" class="btn" data-go="resume">${S.done?'Xem kết quả':'Làm tiếp'}</button></div>`:''}
+<form id="f">${TEACHER?'':`<div class="who"><label>Họ tên<input id="name" type="text" value="${esc(S.name)}" autocomplete="name" required></label><label>Lớp<input id="cls" type="text" value="${esc(S.cls)}" autocomplete="off"></label></div>`}
+<fieldset><legend>Chọn đề</legend>${Object.values(EXAMS).map((e,i)=>`<label class="pick"><input type="radio" name="ex" id="ex-${e.id}" value="${e.id}" ${i===0?'checked':''}><span><b>${e.vi}</b><em class="zh">${e.zh}</em><small>${e.scope}, ${e.minutes} phút, ${e.list.reduce((a,x)=>a+items(bl(x)).length,0)} câu</small></span></label>`).join('')}</fieldset>
+<button class="btn big">${TEACHER?'Mở đề và đáp án':'Bắt đầu làm bài'}</button></form>
+<p class="note" id="vnote">${voiceNote()}</p>
+<p class="note">Câu hỏi biên soạn lại từ bộ đề <span class="zh">《當代中文課程》</span> trên trang của cô <span class="zh">張莉萍</span> (<span class="zh">台師大國語中心</span>), do học viên cao học <span class="zh">政大</span> và <span class="zh">師大</span> soạn.</p></main>`}
+function bar(){const t=E();return `<div class="bar"><div class="wrap"><button type="button" class="lnk" data-go="home">Trang đầu</button><b>${t.vi}</b>${TEACHER?`<button type="button" class="btn sm" data-go="print">In</button>`:S.done?'':`<span id="clock" role="timer"></span><button type="button" class="btn sm" data-go="ask">Nộp bài</button>`}</div>${TEACHER?'':`<nav class="wrap tabs">${SECS.map((s,i)=>`<button type="button" data-sec="${i}" ${i===S.sec?'aria-current="step"':''}><span class="zh">${s[0]}</span><small id="c-${i}">${s[2]||s[1]}</small></button>`).join('')}</nav>`}</div>`}
+function counts(){if(S.done||TEACHER)return;SECS.forEach((s,i)=>{const[a,t]=answered(i),e=$('#c-'+i);if(e)e.textContent=t?`${s[2]||s[1]} ${a}/${t}`:s[1]})}
+function test(top){stop();const s=S.sec;$('#app').innerHTML=bar()+(TEACHER?`<main class="wrap">${SECS.map((x,i)=>`<h2><span class="zh">${x[0]}</span> ${x[1]}</h2>${sectionHTML(i)}`).join('')}</main>`:
+ `<main class="wrap">${S.done?result():''}<h2><span class="zh">${SECS[s][0]}</span> ${SECS[s][1]}</h2>${s===0?`<p class="note" id="vnote">${voiceNote()}</p>`:''}${sectionHTML(s)}<div class="nav">${s?`<button type="button" class="btn alt" data-sec="${s-1}">Phần trước</button>`:'<i></i>'}${s<4?`<button type="button" class="btn" data-sec="${s+1}">Phần tiếp theo</button>`:S.done?'':'<button type="button" class="btn" data-go="ask">Nộp bài</button>'}</div></main>`);
+ counts();tick();if(top)scrollTo(0,top===2&&S.done?($('main h2').offsetTop-130):0)}
+function result(){const{r,all}=totals();return `<section class="res"><div class="score"><strong id="tot">${fmt(all.got)}</strong><span>/ ${all.pt} điểm<br><small id="wt">${waitTxt(all)}</small></span></div><div><p class="who2"><b>${esc(S.name)}</b>${S.cls?', lớp '+esc(S.cls):''}. Thời gian làm ${Math.max(1,Math.round(S.used/60))} phút.</p><div class="bars" id="bars">${barsHTML(r)}</div><p class="acts"><button type="button" class="btn sm" data-go="copy">Chép kết quả gửi giáo viên</button>${framed?'':'<button type="button" class="btn sm alt" data-go="print">In hoặc lưu PDF</button>'}<button type="button" class="btn sm alt" data-go="again">Làm lại từ đầu</button></p><textarea id="cp" hidden readonly rows="6"></textarea></div></section><p class="note">Bấm từng phần ở trên để xem đáp án và giải thích. Bài viết, bài nói và câu viết lại khác mẫu cần giáo viên chấm: nhập điểm ngay dưới bài, tổng điểm tự cập nhật.</p>`}
+const waitTxt=a=>a.wait?`Còn ${fmt(a.wait)} điểm chờ giáo viên chấm`:'Đã chấm đủ';
+const barsHTML=r=>r.map((s,i)=>`<div><span>${SECS[i][1]}</span><i><u style="width:${s.pt?s.got/s.pt*100:0}%"></u></i><b>${fmt(s.got)}/${s.pt}</b></div>`).join('');
+function report(){const{r,all}=totals();let o=`KẾT QUẢ: ${E().vi} (${E().zh})\nHọ tên: ${S.name}${S.cls?'\nLớp: '+S.cls:''}\nTổng: ${fmt(all.got)}/${all.pt}. ${waitTxt(all)}\n`+r.map((s,i)=>`${SECS[i][1]}: ${fmt(s.got)}/${s.pt}`).join('\n')+'\n';let n=1;
+ for(const x of E().list){const B=bl(x);items(B).forEach((q,i)=>{const id=qid(B,i),v=S.ans[id],g=grade(B,q,i);
+  if(B.type==='write'||B.type==='pinyin')o+=`\nCâu ${n}. ${q.q}\n→ ${v||'(bỏ trống)'}\n`;
+  else if(B.type==='essay')o+=`\nCâu ${n}. ${B.zh}\n${v||'(bỏ trống)'}\n`;
+  else if(g.auto&&!g.got)o+=`\nCâu ${n}: sai`;n++})}return o}
+function submit(){S.used=Math.min(E().minutes*60,Math.round((Date.now()-S.end+E().minutes*60000)/1000));Object.values(rec).forEach(r=>r.on&&r.mr.stop());S.done=true;S.sec=0;save();$('#dlg').close?.();test(1)}
+function ask(kind){const d=$('#dlg');if(kind==='again')d.innerHTML='<p>Làm lại từ đầu sẽ xóa bài làm và điểm hiện tại.</p><div><button class="btn alt" data-go="close">Giữ lại</button><button class="btn" data-go="wipe">Xóa và làm lại</button></div>';
+ else{const[a,t]=answered();d.innerHTML=`<p>${a<t?`Bạn còn <b>${t-a} câu</b> chưa trả lời.`:'Bạn đã trả lời hết các câu.'} Sau khi nộp sẽ không sửa được bài.</p><div><button class="btn alt" data-go="close">Làm tiếp</button><button class="btn" data-go="submit">Nộp bài</button></div>`}d.showModal()}
+function tick(){const c=$('#clock');if(!c||S.done)return;const s=Math.max(0,Math.ceil((S.end-Date.now())/1000));c.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;c.classList.toggle('low',s<300);if(!s)submit()}
+setInterval(tick,1000);
+
+/* ---------- sự kiện ---------- */
+const findB=k=>{for(const b of[B1,B2])for(const n in b.blocks)if(b.id+'-'+n===k)return bl([b,n])};
+async function record(id){const r=rec[id];if(r?.on){r.mr.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),mr=new MediaRecorder(st),ch=[];mr.ondataavailable=e=>ch.push(e.data);
+  mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const ty=mr.mimeType||'audio/webm';if(r?.url)URL.revokeObjectURL(r.url);rec[id]={url:URL.createObjectURL(new Blob(ch,{type:ty})),ext:/mp4/.test(ty)?'m4a':'webm'};redraw(id)};
+  rec[id]={...r,on:true,mr};mr.start();redraw(id)}catch{const e=document.getElementById('q-'+id)?.querySelector('.rec');if(e)e.innerHTML='<p class="g">Không mở được micro. Hãy cho phép micro, hoặc nói trực tiếp với giáo viên.</p>'}}
+function redraw(id){const li=document.getElementById('q-'+id);if(!li)return;const i=+id.split('-').pop(),B=findB(id.slice(0,id.lastIndexOf('-')));li.outerHTML=item(B,B.items[i],i,li.value)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.play){const[k,i]=d.k.split('|'),B=findB(k);play(b,d.play,i==null?B.au:B.items[i].au)}
+ else if(d.rec)record(d.rec);
+ else if(d.sec){S.sec=+d.sec;save();test(2)}
+ else if(d.add||d.un){const[id,n]=(d.add||d.un).split('|');const v=[...(S.ans[id]||[])];d.add?v.push(+n):v.splice(+n,1);S.ans[id]=v;save();redraw(id);counts()}
+ else if(d.go==='home')cover();
+ else if(d.go==='resume')test(1);
+ else if(d.go==='ask')ask();
+ else if(d.go==='again')ask('again');
+ else if(d.go==='close')$('#dlg').close();
+ else if(d.go==='submit')submit();
+ else if(d.go==='wipe'){S={...S,ex:null,ans:{},plays:{},marks:{},done:false,sec:0};save();$('#dlg').close();cover()}
+ else if(d.go==='print'){if(TEACHER)print();else printAll()}
+ else if(d.go==='copy'){const t=report(),c=$('#cp');const fb=()=>{c.hidden=false;c.value=t;c.select()};(navigator.clipboard?.writeText(t)||Promise.reject()).then(()=>{b.textContent='Đã chép'},fb)}});
+function printAll(){const h=$('main').innerHTML;$('main').innerHTML=result()+SECS.map((x,i)=>`<h2><span class="zh">${x[0]}</span> ${x[1]}</h2>${sectionHTML(i)}`).join('');print();$('main').innerHTML=h}
+document.addEventListener('submit',e=>{e.preventDefault();const ex=new FormData(e.target).get('ex');
+ if(!TEACHER){S.name=$('#name').value.trim();S.cls=$('#cls').value.trim()}
+ S={...S,ex,ans:{},plays:{},marks:{},done:false,sec:0,end:Date.now()+EXAMS[ex].minutes*60000};save();test(1)});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(t.type==='radio'&&/^b\d-/.test(t.name)){S.ans[t.name]=t.value;save();counts()}
+ else if(d.sel){if(t.value==='')delete S.ans[d.sel];else S.ans[d.sel]=t.value;save();counts();const k=d.sel.slice(0,d.sel.lastIndexOf('-')),w=document.getElementById('w-'+k);if(w){const B=findB(k),u=items(B).map((q,i)=>S.ans[qid(B,i)]);[...w.children].forEach((x,n)=>x.classList.toggle('used',u.includes(String(n))))}}});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.tx){S.ans[d.tx]=t.value;save();counts();if(d.ess)$('#e-'+d.ess).innerHTML=essInfo(findB(d.ess),t.value)}
+ else if(d.mark){if(t.value==='')delete S.marks[d.mark];else S.marks[d.mark]=Math.min(+d.max,Math.max(0,+t.value||0));save();const{r,all}=totals();$('#tot').textContent=fmt(all.got);$('#wt').textContent=waitTxt(all);$('#bars').innerHTML=barsHTML(r)}});
+addEventListener('pagehide',stop);
+if(S.ex&&!S.done&&!TEACHER)test(1);else cover();
+}</script></body></html>
